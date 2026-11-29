@@ -1,0 +1,12 @@
+id = "sqrt_three_irrational"
+kind = "prove"
+theorem = "Fixture.sqrt_three_irrational"
+statement = "Fixture.sqrt_three_irrational.Statement"
+level = "warm-up"
+places = 1
+uses = []
+fidelity = "unreviewed"
+note = ""
+
+[source]
+in_words = "The square root of three is irrational."

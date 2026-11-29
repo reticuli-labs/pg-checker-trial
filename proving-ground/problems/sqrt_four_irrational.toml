@@ -1,0 +1,12 @@
+id = "sqrt_four_irrational"
+kind = "settle"
+theorem = "Fixture.sqrt_four_irrational"
+statement = "Fixture.sqrt_four_irrational.Statement"
+level = "warm-up"
+places = 1
+uses = []
+fidelity = "unreviewed"
+note = ""
+
+[source]
+in_words = "The square root of four is irrational. It is not: this one is there to be refuted."

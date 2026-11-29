@@ -1,0 +1,4 @@
+id = "two_lt_three_by_exp"
+parent = "two_lt_three"
+children = ["exp_pos", "pi_gt_three"]
+theorem = "Fixture.two_lt_three_by_exp"

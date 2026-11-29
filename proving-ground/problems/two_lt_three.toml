@@ -1,0 +1,12 @@
+id = "two_lt_three"
+kind = "prove"
+theorem = "Fixture.two_lt_three"
+statement = "Fixture.two_lt_three.Statement"
+level = "warm-up"
+places = 1
+uses = []
+fidelity = "unreviewed"
+note = ""
+
+[source]
+in_words = "Two is less than three, as real numbers."

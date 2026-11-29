@@ -1,0 +1,12 @@
+id = "pi_gt_three"
+kind = "prove"
+theorem = "Fixture.pi_gt_three"
+statement = "Fixture.pi_gt_three.Statement"
+level = "warm-up"
+places = 1
+uses = []
+fidelity = "unreviewed"
+note = ""
+
+[source]
+in_words = "Pi is greater than three."

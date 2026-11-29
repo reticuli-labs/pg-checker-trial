@@ -1,0 +1,12 @@
+id = "primes_unbounded"
+kind = "prove"
+theorem = "Fixture.primes_unbounded"
+statement = "Fixture.primes_unbounded.Statement"
+level = "warm-up"
+places = 1
+uses = []
+fidelity = "unreviewed"
+note = ""
+
+[source]
+in_words = "Above every natural number there is a prime."

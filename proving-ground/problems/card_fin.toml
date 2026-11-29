@@ -1,0 +1,12 @@
+id = "card_fin"
+kind = "prove"
+theorem = "Fixture.card_fin"
+statement = "Fixture.card_fin.Statement"
+level = "warm-up"
+places = 1
+uses = []
+fidelity = "unreviewed"
+note = ""
+
+[source]
+in_words = "The type of numbers below n has n elements."
