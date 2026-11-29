@@ -1,3 +1,4 @@
+# SCRATCH COPY of colpg/proving-ground-checker's workflow. Believe nothing that runs here.
 # Checks ONE goal at one commit, in three jobs on three machines that are thrown away afterwards.
 # It judges nothing: every judgement of an answer is a run of the check workflow.
 #
