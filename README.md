@@ -1,3 +1,9 @@
+> **This is a scratch copy, not the checker.** It exists to run a workflow of
+> [colpg/proving-ground-checker](https://github.com/colpg/proving-ground-checker) before that workflow
+> is merged there, since a workflow started by hand cannot run until its file is on a default branch.
+> Believe nothing that runs here. The branches named `goal-…` are copies of the goal template that
+> were broken on purpose, as controls.
+
 # Proving Ground checker
 
 The judge of Proving Ground: a workflow that takes one answer to one problem and says whether it
