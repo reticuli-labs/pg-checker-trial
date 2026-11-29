@@ -1,7 +1,7 @@
 id = "and2_le_1"
 kind = "construct"
 theorem = "Example.and2_le_1"
-statement = "Example.and2_le_1.Statement"
+statement = "Example.and2_le_1.Statement.NoSuchStatement"
 level = "warm-up"
 places = 1
 uses = []
