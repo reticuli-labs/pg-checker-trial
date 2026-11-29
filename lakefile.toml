@@ -1,0 +1,34 @@
+name = "bridge_goal"
+# A bare `lake build` builds only the statements. Answers are built by tools/build.sh, inside a
+# sandbox, because an answer can run code while it builds.
+defaultTargets = ["Bridge"]
+
+[[require]]
+name = "mathlib"
+scope = "leanprover-community"
+rev = "v4.36.0"
+
+# This organisation's definitions, copied unchanged from its sorting goal.
+[[lean_lib]]
+name = "Sorting"
+globs = ["Sorting.+"]
+
+# The registry's statements, copied unchanged from its repository.
+[[lean_lib]]
+name = "LeapsInBounds"
+globs = ["LeapsInBounds.+"]
+
+[[lean_lib]]
+name = "Bridge"
+
+[[lean_lib]]
+name = "Problems"
+globs = ["Problems.+"]
+
+[[lean_lib]]
+name = "Proofs"
+globs = ["Proofs.+"]
+
+[[lean_lib]]
+name = "Cuts"
+globs = ["Cuts.+"]

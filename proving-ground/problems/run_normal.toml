@@ -1,0 +1,14 @@
+id = "run_normal"
+kind = "prove"
+theorem = "Bridge.run_normal"
+statement = "Bridge.run_normal.Statement"
+level = "warm-up"
+places = 1
+uses = ["normal_form"]
+fidelity = "unreviewed"
+note = "In the registry's model a network runs on a function from wires to values, and a comparator puts the smaller value on the lower-numbered of its two wires, whichever is written first."
+
+[source]
+id = "Sorting/Defs.lean of the sorting goal at 8d25e79, and SortingNetwork.lean of Leaps in Bounds at 819c422"
+address = "https://github.com/daniel-munro/leaps-in-bounds/blob/819c422b1908109fa934f1a4f6164bc3b989fc32/formal/LeapsInBounds/Statements/SortingNetwork.lean"
+in_words = "In the registry's model a network does not change when every comparator's wires are written in order."

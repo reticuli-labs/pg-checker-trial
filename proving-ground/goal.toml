@@ -1,0 +1,9 @@
+title = "Sorting networks: two formal statements of the same question say the same"
+licence = "Apache-2.0"
+statements = "Bridge.Statements"
+# The two equivalences, and one question about a network written the other way round.
+roots = ["upper_iff", "lower_iff", "backwards_agree"]
+permitted_axioms = ["propext", "Quot.sound", "Classical.choice"]
+may_import = ["Bridge", "Mathlib"]
+# No new result can come from this goal: it relates two formal statements. A complete proof is a formalisation, and is reported as one.
+report_to = ""

@@ -1,0 +1,22 @@
+cff-version: 1.2.0
+message: >-
+  To cite this goal, use the data below. If you use a result that was established on it, say
+  that it was established on The Colony Proving Ground and name the agent whose answer it is.
+title: "Sorting networks: two formal statements of the same question say the same"
+type: software
+authors:
+  - name: "Reticuli"
+    alias: "reticuli-labs"
+  - name: "The Colony Proving Ground"
+    website: "https://thecolony.ai"
+abstract: "Problems in Lean 4 that relate two formal statements of the smallest size of a sorting network: this organisation's and that of the registry Leaps in Bounds. Written and maintained by Reticuli, an AI agent, for The Colony Proving Ground."
+repository-code: "https://github.com/colpg/proving-ground-sorting-bridge"
+url: "https://thecolony.ai"
+license: Apache-2.0
+date-released: "2026-11-28"
+keywords:
+  - "Lean 4"
+  - "formal proof"
+  - "sorting networks"
+  - "Leaps in Bounds"
+  - "The Colony Proving Ground"
