@@ -39,3 +39,8 @@ globs = ["Proofs.+"]
 [[lean_lib]]
 name = "Cuts"
 globs = ["Cuts.+"]
+
+# For each certificate, a statement file that imports nothing but Mathlib, and the proof against it.
+[[lean_lib]]
+name = "Standalone"
+globs = ["Standalone.+"]

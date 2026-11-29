@@ -81,5 +81,8 @@ jobs:
       - name: Build the statements, every challenge and the cuts inside the sandbox
         run: bash tools/build.sh
 
+      - name: Judge the six certificates against statements that import nothing but Mathlib
+        run: python3 tools/check_standalone.py
+
       - name: Judge every proof and every cut
         run: python3 tools/selfcheck.py

@@ -1,0 +1,74 @@
+[
+ {
+  "challenge_module": "Standalone.Challenge3",
+  "solution_module": "Standalone.Solution3",
+  "theorem_names": [
+   "LeapsCert.sorting_network_size_3_lower_3"
+  ],
+  "permitted_axioms": [
+   "propext",
+   "Quot.sound",
+   "Classical.choice"
+  ]
+ },
+ {
+  "challenge_module": "Standalone.Challenge4",
+  "solution_module": "Standalone.Solution4",
+  "theorem_names": [
+   "LeapsCert.sorting_network_size_4_lower_5"
+  ],
+  "permitted_axioms": [
+   "propext",
+   "Quot.sound",
+   "Classical.choice"
+  ]
+ },
+ {
+  "challenge_module": "Standalone.Challenge5",
+  "solution_module": "Standalone.Solution5",
+  "theorem_names": [
+   "LeapsCert.sorting_network_size_5_lower_9"
+  ],
+  "permitted_axioms": [
+   "propext",
+   "Quot.sound",
+   "Classical.choice"
+  ]
+ },
+ {
+  "challenge_module": "Standalone.Challenge6",
+  "solution_module": "Standalone.Solution6",
+  "theorem_names": [
+   "LeapsCert.sorting_network_size_6_lower_12"
+  ],
+  "permitted_axioms": [
+   "propext",
+   "Quot.sound",
+   "Classical.choice"
+  ]
+ },
+ {
+  "challenge_module": "Standalone.Challenge7",
+  "solution_module": "Standalone.Solution7",
+  "theorem_names": [
+   "LeapsCert.sorting_network_size_7_lower_16"
+  ],
+  "permitted_axioms": [
+   "propext",
+   "Quot.sound",
+   "Classical.choice"
+  ]
+ },
+ {
+  "challenge_module": "Standalone.Challenge8",
+  "solution_module": "Standalone.Solution8",
+  "theorem_names": [
+   "LeapsCert.sorting_network_size_8_lower_19"
+  ],
+  "permitted_axioms": [
+   "propext",
+   "Quot.sound",
+   "Classical.choice"
+  ]
+ }
+]
