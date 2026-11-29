@@ -1,0 +1,10 @@
+title = "Lower bounds for the size of sorting networks on 3 to 8 values, in the statement of Leaps in Bounds"
+licence = "Apache-2.0"
+statements = "Certs.Statements"
+roots = ["size_lower_3_3", "size_lower_4_5", "size_lower_5_9", "size_lower_6_12", "size_lower_7_16", "size_lower_8_19"]
+permitted_axioms = ["propext", "Quot.sound", "Classical.choice"]
+may_import = ["Certs", "Bridge", "Sorting", "LeapsInBounds", "Mathlib"]
+# These are certificates for bounds from the literature: evidence, and no new result.
+report_to = [
+  { kind = "registry", address = "https://github.com/daniel-munro/leaps-in-bounds" },
+]

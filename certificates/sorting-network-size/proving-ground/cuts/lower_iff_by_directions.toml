@@ -1,0 +1,4 @@
+id = "lower_iff_by_directions"
+parent = "lower_iff"
+children = ["to_theirs", "to_ours"]
+theorem = "Bridge.lower_iff_by_directions"

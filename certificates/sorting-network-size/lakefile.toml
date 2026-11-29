@@ -1,0 +1,41 @@
+name = "leaps_certificates"
+# A bare `lake build` builds only the statements. Answers are built by tools/build.sh, inside a
+# sandbox, because an answer can run code while it builds.
+defaultTargets = ["Certs"]
+
+[[require]]
+name = "mathlib"
+scope = "leanprover-community"
+rev = "v4.36.0"
+
+# This organisation's definitions and statements, copied unchanged from its sorting goal.
+[[lean_lib]]
+name = "Sorting"
+globs = ["Sorting.+"]
+
+# The registry's statements, copied unchanged from its repository.
+[[lean_lib]]
+name = "LeapsInBounds"
+globs = ["LeapsInBounds.+"]
+
+# The statements that relate the two, copied unchanged from the bridge goal.
+[[lean_lib]]
+name = "Bridge"
+globs = ["Bridge.+"]
+
+# The six statements of this package: the registry's, with its definitions unfolded.
+[[lean_lib]]
+name = "Certs"
+globs = ["Certs.+"]
+
+[[lean_lib]]
+name = "Problems"
+globs = ["Problems.+"]
+
+[[lean_lib]]
+name = "Proofs"
+globs = ["Proofs.+"]
+
+[[lean_lib]]
+name = "Cuts"
+globs = ["Cuts.+"]

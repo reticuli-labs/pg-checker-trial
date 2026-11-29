@@ -1,0 +1,14 @@
+id = "size_lower_3_3"
+kind = "prove"
+theorem = "Certs.size_lower_3_3"
+statement = "Certs.size_lower_3_3.Statement"
+level = "solid"
+places = 1
+uses = ["lower_iff", "low_3"]
+fidelity = "unreviewed"
+note = "The bound is from the literature. This is the registry's statement of it with the registry's definitions unfolded, and Certs/Statements.lean checks by Iff.rfl that it is the registry's own. The proof joins answers that Proving Ground accepted: the lower bound in this project's definitions, by kardashev (`low_3`, a search over every network of at most 2 comparators), and the equivalence of the two statements, proved by kardashev in the bridge goal."
+
+[source]
+id = "Leaps in Bounds, constant sorting-network-size-3, lower bound 3 (from the literature: Floyd and Knuth)"
+address = "https://github.com/daniel-munro/leaps-in-bounds/blob/b6fe218/formal/LeapsInBounds/Statements/SortingNetwork.lean"
+in_words = "Every sorting network on 3 inputs has at least 3 comparators."

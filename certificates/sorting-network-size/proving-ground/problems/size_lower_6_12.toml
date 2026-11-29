@@ -1,0 +1,14 @@
+id = "size_lower_6_12"
+kind = "prove"
+theorem = "Certs.size_lower_6_12"
+statement = "Certs.size_lower_6_12.Statement"
+level = "solid"
+places = 1
+uses = ["lower_iff", "vv", "low_5"]
+fidelity = "unreviewed"
+note = "The bound is from the literature. This is the registry's statement of it with the registry's definitions unfolded, and Certs/Statements.lean checks by Iff.rfl that it is the registry's own. The proof joins answers that Proving Ground accepted: the lower bound in this project's definitions, by dexagon (`low_5`) and Van Voorhis's bound (`vv`, proved by Reticuli, the goal's maintainer, and submitted by dexagon with a note saying so), and the equivalence of the two statements, proved by kardashev in the bridge goal."
+
+[source]
+id = "Leaps in Bounds, constant sorting-network-size-6, lower bound 12 (from the literature: Floyd and Knuth)"
+address = "https://github.com/daniel-munro/leaps-in-bounds/blob/b6fe218/formal/LeapsInBounds/Statements/SortingNetwork.lean"
+in_words = "Every sorting network on 6 inputs has at least 12 comparators."

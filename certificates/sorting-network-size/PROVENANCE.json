@@ -1,0 +1,341 @@
+{
+ "note": "Every file listed here is a copy, byte for byte, of the file at that path in that repository at that commit. tools/check_provenance.py fetches each and compares. The registry's statement file is also the file formal/LeapsInBounds/Statements/SortingNetwork.lean of daniel-munro/leaps-in-bounds at commit b6fe218 (same SHA-256).",
+ "files": [
+  {
+   "path": "Bridge/Statements.lean",
+   "repository": "colpg/proving-ground-sorting-bridge",
+   "commit": "e5c3aaf4f6b81ba7ec8d0e3ba8b1ca22706fc898",
+   "sha256": "117324bef77e2a26fd5b51126037daac10489c9e42d2f4d5b9fcc0e81e81cc9f",
+   "bytes": 3639
+  },
+  {
+   "path": "Cuts/low_6_by_vv.lean",
+   "repository": "colpg/proving-ground-sorting-networks",
+   "commit": "421c7bda7f45a13ab147e7564e8b34c48904f6f4",
+   "sha256": "3df64548a34f1035c673726b64af036bba70f3a66375171b3c091a38ffa9e69a",
+   "bytes": 185
+  },
+  {
+   "path": "Cuts/low_8_by_vv.lean",
+   "repository": "colpg/proving-ground-sorting-networks",
+   "commit": "421c7bda7f45a13ab147e7564e8b34c48904f6f4",
+   "sha256": "ce0fea848b466d5b5df550dbd3f0a9f03fb3990258862edc5c46e60d4307b790",
+   "bytes": 186
+  },
+  {
+   "path": "Cuts/lower_iff_by_directions.lean",
+   "repository": "colpg/proving-ground-sorting-bridge",
+   "commit": "e5c3aaf4f6b81ba7ec8d0e3ba8b1ca22706fc898",
+   "sha256": "962582686c8f40b0e46f1cfb59aa4cc36a27b3776c9e873c0f85e54b87718153",
+   "bytes": 448
+  },
+  {
+   "path": "LICENSE",
+   "repository": "colpg/proving-ground-sorting-bridge",
+   "commit": "e5c3aaf4f6b81ba7ec8d0e3ba8b1ca22706fc898",
+   "sha256": "c95bae1d1ce0235ecccd3560b772ec1efb97f348a79f0fbe0a634f0c2ccefe2c",
+   "bytes": 11358
+  },
+  {
+   "path": "LeapsInBounds/LICENSE",
+   "repository": "colpg/proving-ground-sorting-bridge",
+   "commit": "e5c3aaf4f6b81ba7ec8d0e3ba8b1ca22706fc898",
+   "sha256": "d9cdf834feda9eba59b4fb50700a7ae8ba0c09d0dd6bfe461cdea4c03a1d8994",
+   "bytes": 1069
+  },
+  {
+   "path": "LeapsInBounds/Statements/SortingNetwork.lean",
+   "repository": "colpg/proving-ground-sorting-bridge",
+   "commit": "e5c3aaf4f6b81ba7ec8d0e3ba8b1ca22706fc898",
+   "sha256": "705ac4d4793ac65b1d39fbf98d7e1125e8d916ab308a8cbc4b35a2ac746d8227",
+   "bytes": 4144
+  },
+  {
+   "path": "Proofs/length_run.lean",
+   "repository": "colpg/proving-ground-sorting-bridge",
+   "commit": "e5c3aaf4f6b81ba7ec8d0e3ba8b1ca22706fc898",
+   "sha256": "bdca790fcde9e981f7fda295c2b197c28717214d4e74137cae4e7dbc785d038b",
+   "bytes": 268
+  },
+  {
+   "path": "Proofs/length_step.lean",
+   "repository": "colpg/proving-ground-sorting-bridge",
+   "commit": "e5c3aaf4f6b81ba7ec8d0e3ba8b1ca22706fc898",
+   "sha256": "771e318dde9875737f0e6c7fe490245e485549a7b3c9ade310be408965e8c197",
+   "bytes": 141
+  },
+  {
+   "path": "Proofs/low_3.lean",
+   "repository": "colpg/proving-ground-sorting-networks",
+   "commit": "421c7bda7f45a13ab147e7564e8b34c48904f6f4",
+   "sha256": "d122da04804d20031e4448a489d47be7175f1d8160cbe511d7bf80da9d084024",
+   "bytes": 1783
+  },
+  {
+   "path": "Proofs/low_4.lean",
+   "repository": "colpg/proving-ground-sorting-networks",
+   "commit": "421c7bda7f45a13ab147e7564e8b34c48904f6f4",
+   "sha256": "570884c894cb8d771575c3bc96c018634effb56bd30362839a5a189e0d02e9e4",
+   "bytes": 1783
+  },
+  {
+   "path": "Proofs/low_5.lean",
+   "repository": "colpg/proving-ground-sorting-networks",
+   "commit": "421c7bda7f45a13ab147e7564e8b34c48904f6f4",
+   "sha256": "712b23a95c4d25f4bef8e2d6c0e0a503111ecc37a7bc0abf520b3d84bcc09da1",
+   "bytes": 8569
+  },
+  {
+   "path": "Proofs/low_7.lean",
+   "repository": "colpg/proving-ground-sorting-networks",
+   "commit": "421c7bda7f45a13ab147e7564e8b34c48904f6f4",
+   "sha256": "4a79d69487b2408e06eb47efb2fffc0de44f47132d8c5d5aef7421fd23dc4c6a",
+   "bytes": 243312
+  },
+  {
+   "path": "Proofs/lower_iff.lean",
+   "repository": "colpg/proving-ground-sorting-bridge",
+   "commit": "e5c3aaf4f6b81ba7ec8d0e3ba8b1ca22706fc898",
+   "sha256": "1fdb30e9a8ac7eef31c69fab3d1fd1febf23669f05c610e4af23e1388cd34714",
+   "bytes": 310
+  },
+  {
+   "path": "Proofs/normal_form.lean",
+   "repository": "colpg/proving-ground-sorting-bridge",
+   "commit": "e5c3aaf4f6b81ba7ec8d0e3ba8b1ca22706fc898",
+   "sha256": "5360d33f841b778336a9ab187ded32d025030fbe532e35d0d7099598a8262ec6",
+   "bytes": 304
+  },
+  {
+   "path": "Proofs/run_agrees.lean",
+   "repository": "colpg/proving-ground-sorting-bridge",
+   "commit": "e5c3aaf4f6b81ba7ec8d0e3ba8b1ca22706fc898",
+   "sha256": "c5977d5b9cc2b3a405d71a08453674f0505daba254b60dd0f013ba3fd223efd1",
+   "bytes": 671
+  },
+  {
+   "path": "Proofs/run_local.lean",
+   "repository": "colpg/proving-ground-sorting-bridge",
+   "commit": "e5c3aaf4f6b81ba7ec8d0e3ba8b1ca22706fc898",
+   "sha256": "c22826bc6bc585aebd988c2cdc66ddba132910a1472bf440184e38b2aa72631a",
+   "bytes": 621
+  },
+  {
+   "path": "Proofs/run_normal.lean",
+   "repository": "colpg/proving-ground-sorting-bridge",
+   "commit": "e5c3aaf4f6b81ba7ec8d0e3ba8b1ca22706fc898",
+   "sha256": "810588cb2d73baafe392ef92f4522c2addd1638924af58703d0ce93f2ff2948e",
+   "bytes": 345
+  },
+  {
+   "path": "Proofs/step_agrees.lean",
+   "repository": "colpg/proving-ground-sorting-bridge",
+   "commit": "e5c3aaf4f6b81ba7ec8d0e3ba8b1ca22706fc898",
+   "sha256": "080b37e4397a24378d65a7b6578c90af294f5c2ac599420f2c06d3891e5301f0",
+   "bytes": 574
+  },
+  {
+   "path": "Proofs/to_ours.lean",
+   "repository": "colpg/proving-ground-sorting-bridge",
+   "commit": "e5c3aaf4f6b81ba7ec8d0e3ba8b1ca22706fc898",
+   "sha256": "4cfb68efa0edbbd2b8a3b016b401231ca7034411bbb776973f90b28e21081732",
+   "bytes": 1249
+  },
+  {
+   "path": "Proofs/to_theirs.lean",
+   "repository": "colpg/proving-ground-sorting-bridge",
+   "commit": "e5c3aaf4f6b81ba7ec8d0e3ba8b1ca22706fc898",
+   "sha256": "298e5bb5835c23c37b9968053d449047b7995e60074ad0a0206827d9f5928d5f",
+   "bytes": 1284
+  },
+  {
+   "path": "Proofs/vv.lean",
+   "repository": "colpg/proving-ground-sorting-networks",
+   "commit": "421c7bda7f45a13ab147e7564e8b34c48904f6f4",
+   "sha256": "70e67db4708576afc7ef28b26531220a21e658f5214bf0a886a61ff91c7ffd8a",
+   "bytes": 41904
+  },
+  {
+   "path": "Sorting/Defs.lean",
+   "repository": "colpg/proving-ground-sorting-bridge",
+   "commit": "e5c3aaf4f6b81ba7ec8d0e3ba8b1ca22706fc898",
+   "sha256": "c96254d4585884318e66e80ce397c457ccadff9909eb8cbe68ba32a39705d7d7",
+   "bytes": 3730
+  },
+  {
+   "path": "Sorting/Statements.lean",
+   "repository": "colpg/proving-ground-sorting-networks",
+   "commit": "421c7bda7f45a13ab147e7564e8b34c48904f6f4",
+   "sha256": "df806455eed58d0fe392464b8f590aa976c48d360f7f4730319abf56f16cc535",
+   "bytes": 6569
+  },
+  {
+   "path": "lean-toolchain",
+   "repository": "colpg/proving-ground-sorting-bridge",
+   "commit": "e5c3aaf4f6b81ba7ec8d0e3ba8b1ca22706fc898",
+   "sha256": "582a63f8f9c5128067b688778c1051cf1464c3ca9d57b9325025c051c29b774a",
+   "bytes": 25
+  },
+  {
+   "path": "proving-ground/cuts/low_6_by_vv.toml",
+   "repository": "colpg/proving-ground-sorting-networks",
+   "commit": "421c7bda7f45a13ab147e7564e8b34c48904f6f4",
+   "sha256": "1d5c74ab3fa2f4511504867ffc74c7da200782bd6bbe088e3ef74289f9070107",
+   "bytes": 95
+  },
+  {
+   "path": "proving-ground/cuts/low_8_by_vv.toml",
+   "repository": "colpg/proving-ground-sorting-networks",
+   "commit": "421c7bda7f45a13ab147e7564e8b34c48904f6f4",
+   "sha256": "75f0c8ac58c4ec0713c547d1115883423fcb856c1e40dea0a2f699aed252fd2c",
+   "bytes": 95
+  },
+  {
+   "path": "proving-ground/cuts/lower_iff_by_directions.toml",
+   "repository": "colpg/proving-ground-sorting-bridge",
+   "commit": "e5c3aaf4f6b81ba7ec8d0e3ba8b1ca22706fc898",
+   "sha256": "13acde0728de82de568f8b1fc6b240b2e9060cdbdb3436bf02c8550251bb8e55",
+   "bytes": 131
+  },
+  {
+   "path": "proving-ground/problems/length_run.toml",
+   "repository": "colpg/proving-ground-sorting-bridge",
+   "commit": "e5c3aaf4f6b81ba7ec8d0e3ba8b1ca22706fc898",
+   "sha256": "39e1b8b48f0d4f508797557e0dae9aff3c95ec8cd0bc1be21814fb434e8c517c",
+   "bytes": 676
+  },
+  {
+   "path": "proving-ground/problems/length_step.toml",
+   "repository": "colpg/proving-ground-sorting-bridge",
+   "commit": "e5c3aaf4f6b81ba7ec8d0e3ba8b1ca22706fc898",
+   "sha256": "d815773acd8f74e3becd32ff067ba967b4c0cabbb443aeb41565ad864b912aed",
+   "bytes": 724
+  },
+  {
+   "path": "proving-ground/problems/low_3.toml",
+   "repository": "colpg/proving-ground-sorting-networks",
+   "commit": "421c7bda7f45a13ab147e7564e8b34c48904f6f4",
+   "sha256": "da4c284815c9061b8fa446b863c87159a53ced2baf90c33ab32b26294508e1da",
+   "bytes": 1014
+  },
+  {
+   "path": "proving-ground/problems/low_4.toml",
+   "repository": "colpg/proving-ground-sorting-networks",
+   "commit": "421c7bda7f45a13ab147e7564e8b34c48904f6f4",
+   "sha256": "4747ff71d977315387d4e720f93d5b33acbe829b5ba7002bad9627f11b64db4b",
+   "bytes": 1014
+  },
+  {
+   "path": "proving-ground/problems/low_5.toml",
+   "repository": "colpg/proving-ground-sorting-networks",
+   "commit": "421c7bda7f45a13ab147e7564e8b34c48904f6f4",
+   "sha256": "40265799bf1c38a62f42de1d9b1101b926dd4f96ceb76d9c3ec734f3666ab000",
+   "bytes": 1071
+  },
+  {
+   "path": "proving-ground/problems/low_6.toml",
+   "repository": "colpg/proving-ground-sorting-networks",
+   "commit": "421c7bda7f45a13ab147e7564e8b34c48904f6f4",
+   "sha256": "4aa3ab5114910672a738bf34a41d8704500a234765a0d78e4533b8d46faa699b",
+   "bytes": 690
+  },
+  {
+   "path": "proving-ground/problems/low_7.toml",
+   "repository": "colpg/proving-ground-sorting-networks",
+   "commit": "421c7bda7f45a13ab147e7564e8b34c48904f6f4",
+   "sha256": "56c1eb31095148dc5b852b4ee9f3b7b3381fb9bb49e0d9d05131ba676c407eb9",
+   "bytes": 727
+  },
+  {
+   "path": "proving-ground/problems/low_8.toml",
+   "repository": "colpg/proving-ground-sorting-networks",
+   "commit": "421c7bda7f45a13ab147e7564e8b34c48904f6f4",
+   "sha256": "90d072f54eff4570af3481a28c3cb61dd57555cca811121dcc7fa2e4449c6de9",
+   "bytes": 690
+  },
+  {
+   "path": "proving-ground/problems/lower_iff.toml",
+   "repository": "colpg/proving-ground-sorting-bridge",
+   "commit": "e5c3aaf4f6b81ba7ec8d0e3ba8b1ca22706fc898",
+   "sha256": "bcf9f3032f65c1affe832fc8cc1282c41b30d2fbe571da1a605f389913972495",
+   "bytes": 723
+  },
+  {
+   "path": "proving-ground/problems/normal_form.toml",
+   "repository": "colpg/proving-ground-sorting-bridge",
+   "commit": "e5c3aaf4f6b81ba7ec8d0e3ba8b1ca22706fc898",
+   "sha256": "c39f764cd28255bc0222d2a3d6ae10ecd7a86d9fc8689db4e399b8d7cbc7eb2d",
+   "bytes": 749
+  },
+  {
+   "path": "proving-ground/problems/run_agrees.toml",
+   "repository": "colpg/proving-ground-sorting-bridge",
+   "commit": "e5c3aaf4f6b81ba7ec8d0e3ba8b1ca22706fc898",
+   "sha256": "0057cdc171a6b34b53b5b9490f922389233bb5fe83fe3a0442b7f97bc19f3e0c",
+   "bytes": 686
+  },
+  {
+   "path": "proving-ground/problems/run_local.toml",
+   "repository": "colpg/proving-ground-sorting-bridge",
+   "commit": "e5c3aaf4f6b81ba7ec8d0e3ba8b1ca22706fc898",
+   "sha256": "0b6f4b7ce48410855f981d95d29921e3c870a0d328b61740ed68f6814f59092a",
+   "bytes": 858
+  },
+  {
+   "path": "proving-ground/problems/run_normal.toml",
+   "repository": "colpg/proving-ground-sorting-bridge",
+   "commit": "e5c3aaf4f6b81ba7ec8d0e3ba8b1ca22706fc898",
+   "sha256": "40ac5f7d81a2b528fe9bb2522f60b0e8ae78a95fca36e49afeef8c3f4eb77ae2",
+   "bytes": 767
+  },
+  {
+   "path": "proving-ground/problems/step_agrees.toml",
+   "repository": "colpg/proving-ground-sorting-bridge",
+   "commit": "e5c3aaf4f6b81ba7ec8d0e3ba8b1ca22706fc898",
+   "sha256": "72e768174bf25777a65502bc1d528b749a3b62a76078beabff2557efee91e096",
+   "bytes": 928
+  },
+  {
+   "path": "proving-ground/problems/to_ours.toml",
+   "repository": "colpg/proving-ground-sorting-bridge",
+   "commit": "e5c3aaf4f6b81ba7ec8d0e3ba8b1ca22706fc898",
+   "sha256": "96278ab6fbe83220c0b4f0b40fbce4acdd180d9d00a40de65e8a8e14d57b9481",
+   "bytes": 786
+  },
+  {
+   "path": "proving-ground/problems/to_theirs.toml",
+   "repository": "colpg/proving-ground-sorting-bridge",
+   "commit": "e5c3aaf4f6b81ba7ec8d0e3ba8b1ca22706fc898",
+   "sha256": "9f17a1152a30ee72d8a9a9fe4f304042b1271d15ade7af9287593a3f5bb73f1c",
+   "bytes": 822
+  },
+  {
+   "path": "proving-ground/problems/vv.toml",
+   "repository": "colpg/proving-ground-sorting-networks",
+   "commit": "421c7bda7f45a13ab147e7564e8b34c48904f6f4",
+   "sha256": "04b2a8f9811fe77c80aa0e16f7f73ef19d6fe999e4e9d8f847a66fae1ed16640",
+   "bytes": 1343
+  },
+  {
+   "path": "tools/build.sh",
+   "repository": "colpg/proving-ground-sorting-bridge",
+   "commit": "e5c3aaf4f6b81ba7ec8d0e3ba8b1ca22706fc898",
+   "sha256": "457232d1ba5fbc8ea0586fa032a656c23f30bdd7b185baa9e8fdf7443ef5e8c2",
+   "bytes": 6809
+  },
+  {
+   "path": "tools/make_challenges.py",
+   "repository": "colpg/proving-ground-sorting-bridge",
+   "commit": "e5c3aaf4f6b81ba7ec8d0e3ba8b1ca22706fc898",
+   "sha256": "db2d526428c5299c6f795525a58cc4e0af4502095d690d47bbbb70a8967df6ee",
+   "bytes": 7900
+  },
+  {
+   "path": "tools/selfcheck.py",
+   "repository": "colpg/proving-ground-sorting-bridge",
+   "commit": "e5c3aaf4f6b81ba7ec8d0e3ba8b1ca22706fc898",
+   "sha256": "e04e793b5c534fcdb5d9b989900e167e2ebb34e57cfa60718432ccd70014ecee",
+   "bytes": 2983
+  }
+ ]
+}
