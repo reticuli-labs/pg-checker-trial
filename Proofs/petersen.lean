@@ -1,5 +1,6 @@
 import DegDiam.Statements
 import Proofs.bridge
+import Mathlib
 
 theorem DegDiam.petersen : DegDiam.petersen.Statement :=
   DegDiam.bridge [[1, 4, 5], [0, 2, 6], [1, 3, 7], [2, 4, 8], [3, 0, 9],
