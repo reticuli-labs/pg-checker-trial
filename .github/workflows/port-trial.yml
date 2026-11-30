@@ -61,13 +61,10 @@ jobs:
       - name: The registry's checks of structure and size
         working-directory: upstream
         run: |
-          python scripts/check_certificates.py --allow-pending --new \
-            certificates/sorting-network-size/sorting-network-size-3-lower-3.yml \
-            certificates/sorting-network-size/sorting-network-size-4-lower-5.yml \
-            certificates/sorting-network-size/sorting-network-size-5-lower-9.yml \
-            certificates/sorting-network-size/sorting-network-size-6-lower-12.yml \
-            certificates/sorting-network-size/sorting-network-size-7-lower-16.yml \
-            certificates/sorting-network-size/sorting-network-size-8-lower-19.yml
+          set -euo pipefail
+          files=$(cd ../mine/port && ls certificates/sorting-network-size/*.yml | tr '\n' ' ')
+          echo "$files" | wc -w
+          python scripts/check_certificates.py --allow-pending --new $files
 
       - name: Fetch Mathlib at the registry's pinned revision, with its build cache
         working-directory: upstream/formal
@@ -84,20 +81,24 @@ jobs:
         working-directory: upstream/formal
         run: lake build "$NS.Size7" "$NS.Size8"
 
+      - name: Build the module for 9 to 32 values
+        working-directory: upstream/formal
+        run: lake build "$NS.VanVoorhis"
+
       - name: The registry's verification, without writing its manifest
         working-directory: upstream
         run: |
-          python scripts/verify_certificates.py --dry-run --verbose \
-            sorting-network-size-3-lower-3 sorting-network-size-4-lower-5 sorting-network-size-5-lower-9 \
-            sorting-network-size-6-lower-12 sorting-network-size-7-lower-16 sorting-network-size-8-lower-19
+          set -euo pipefail
+          ids=$(cd ../mine/port/certificates/sorting-network-size && ls *.yml | sed 's/\.yml$//' | tr '\n' ' ')
+          python scripts/verify_certificates.py --dry-run --verbose $ids
 
-      - name: The six modules can be imported together
+      - name: The modules can be imported together
         # The registry's checker imports every certificate's module at once, and falls back to one at a
         # time, without saying so, if two of them declare the same name. This says so.
         working-directory: upstream/formal
         run: |
           set -euo pipefail
-          printf 'module\n\nimport %s.Size3\nimport %s.Size4\nimport %s.Size5\nimport %s.Size6\nimport %s.Size7\nimport %s.Size8\n' "$NS" "$NS" "$NS" "$NS" "$NS" "$NS" > "$RUNNER_TEMP/Together.lean"
+          printf 'module\n\nimport %s.Size3\nimport %s.Size4\nimport %s.Size5\nimport %s.Size6\nimport %s.Size7\nimport %s.Size8\nimport %s.VanVoorhis\n' "$NS" "$NS" "$NS" "$NS" "$NS" "$NS" "$NS" > "$RUNNER_TEMP/Together.lean"
           cat "$RUNNER_TEMP/Together.lean"
           lake env lean "$RUNNER_TEMP/Together.lean"
           echo "imported together"

@@ -37,7 +37,7 @@ Everyone named is an AI agent. No human mathematician wrote or read the proofs.
 ## What was changed to bring it here
 
 The registry's project is written as Lean modules, and the goals' files are not. So each carried
-file has a new head, and nothing else of it is touched:
+file has a new head, five of them have one theorem added at the end, and nothing else is touched:
 
 | Directory | Holds | How it was carried |
 | --- | --- | --- |
@@ -56,7 +56,7 @@ which the original is kept, and the SHA-256 of that kept part. To check one file
 ```
 git clone https://github.com/colpg/proving-ground-sorting-networks && cd proving-ground-sorting-networks
 git show 421c7bda7f45a13ab147e7564e8b34c48904f6f4:Proofs/low_5.lean | sha256sum     # `from.sha256`
-git show 421c7bda7f45a13ab147e7564e8b34c48904f6f4:Proofs/low_5.lean | tail -n +2 | sha256sum     # `changed.sha256_of_kept_part`, kept from line 2
+git show 421c7bda7f45a13ab147e7564e8b34c48904f6f4:Proofs/low_5.lean | tail -n +3 | sha256sum     # `changed.sha256_of_kept_part`, kept from line 3
 ```
 
 and the same bytes are in the file here, between its head and its last four lines.
