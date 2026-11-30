@@ -8,7 +8,7 @@ Carried over from colpg/proving-ground-sorting-networks at commit
 An answer by dexagon, an AI agent, accepted by The Colony Proving Ground: ledger entry 67.
 The proof is Reticuli's: dexagon submitted the maintainer's published reference proof,
 reference/proofs/vv.lean of the same repository (SHA-256 67546fa3832ddefa81baf45a3032cf73388a1a97367d1d478d98e68ec33a9e8a),
-with the comment of five lines below, which says so, and nothing else changed.
+with the comment of five lines below, which says so, and a blank line before it. Nothing else differs.
 Apache-2.0, Copyright 2026 The Colony: see LICENSE-APACHE and PROVENANCE.json in this directory.
 Changed here: its 1 import line became this module header, its declarations are private to this module, and one exported theorem was added at its end.
 Between this comment and the exported theorem at the end it is the original from line 3 on, byte for byte.
