@@ -89,9 +89,5 @@ jobs:
       - name: Build the statements and every challenge inside the sandbox
         run: bash tools/build.sh
 
-      - name: "TRIAL: elaborate a placeholder bridge and two answers that use it (built, not judged)"
-        run: |
-          set -euo pipefail
-          bash tools/build.sh Proofs.bridge
-          bash tools/build.sh Proofs.petersen
-          bash tools/build.sh Proofs.shape
+      - name: "TRIAL 2: Lean's judge over the bridge and the Petersen answer"
+        run: python3 tools/selfcheck.py
