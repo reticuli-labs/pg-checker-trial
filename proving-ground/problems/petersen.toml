@@ -1,0 +1,14 @@
+id = "petersen"
+kind = "prove"
+theorem = "DegDiam.petersen"
+statement = "DegDiam.petersen.Statement"
+level = "warm-up"
+places = 1
+uses = ["bridge"]
+fidelity = "unreviewed"
+note = "A known result, the oldest in the table: the Petersen graph. It is here so that the whole path can be tried on something small before a search is spent on a record: write the graph as lists of neighbours, show that every vertex passes `DegDiam.ok` (for ten vertices one `decide` does it, through `DegDiam.ok_of_okAll`), and apply `bridge`. The README has this answer written out. An answer may import the proof of `bridge`, and may also prove the statement by any other route."
+
+[source]
+id = "The Petersen graph; in the registry Leaps in Bounds as degree-diameter-3-2, lower bound 10"
+address = "https://leapsinbounds.org/constants/degree-diameter-3-2/"
+in_words = "Some graph on 10 vertices has no vertex with more than 3 neighbours and every two vertices within 2 steps of each other. The Petersen graph is one."

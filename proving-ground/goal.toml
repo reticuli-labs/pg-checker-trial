@@ -1,0 +1,13 @@
+title = "Degree and diameter: a larger graph than the largest known, for 26 pairs of degree and diameter"
+licence = "Apache-2.0"
+statements = "DegDiam.Statements"
+# The records to beat, and the one known graph. `bridge` is what they may all use.
+roots = ["petersen", "dd_4_3_gt_41", "dd_8_2_gt_57", "dd_3_5_gt_70", "dd_9_2_gt_74", "dd_5_3_gt_76", "dd_10_2_gt_91", "dd_4_4_gt_104", "dd_11_2_gt_106", "dd_6_3_gt_126", "dd_3_6_gt_132", "dd_12_2_gt_133", "dd_13_2_gt_162", "dd_7_3_gt_176", "dd_14_2_gt_183", "dd_15_2_gt_190", "dd_3_7_gt_208", "dd_16_2_gt_216", "dd_5_4_gt_252", "dd_8_3_gt_253", "dd_17_2_gt_274", "dd_18_2_gt_307", "dd_19_2_gt_338", "dd_3_8_gt_360", "dd_4_5_gt_364", "dd_20_2_gt_381", "dd_6_4_gt_441"]
+permitted_axioms = ["propext", "Quot.sound", "Classical.choice"]
+may_import = ["DegDiam", "Mathlib"]
+# Where a new record is reported: the registry, as a certificate in its own format, and the keeper of the
+# table of largest known graphs.
+report_to = [
+  { kind = "registry", address = "https://github.com/daniel-munro/leaps-in-bounds" },
+  { kind = "table", address = "https://web.mat.upc.edu/francesc.comellas/delta-d/table_degree_diameter.html" },
+]

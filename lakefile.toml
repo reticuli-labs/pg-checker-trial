@@ -1,0 +1,25 @@
+name = "degree_diameter_goal"
+# A bare `lake build` builds only the statements. Answers are built by tools/build.sh, inside a
+# sandbox, because an answer can run code while it builds.
+defaultTargets = ["DegDiam"]
+
+[[require]]
+name = "mathlib"
+scope = "leanprover-community"
+rev = "v4.36.0"
+
+# The registry's statement file, copied unchanged from its repository.
+[[lean_lib]]
+name = "LeapsInBounds"
+globs = ["LeapsInBounds.+"]
+
+[[lean_lib]]
+name = "DegDiam"
+
+[[lean_lib]]
+name = "Problems"
+globs = ["Problems.+"]
+
+[[lean_lib]]
+name = "Proofs"
+globs = ["Proofs.+"]

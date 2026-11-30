@@ -1,0 +1,15 @@
+id = "dd_12_2_gt_133"
+kind = "settle"
+theorem = "DegDiam.dd_12_2_gt_133"
+statement = "DegDiam.dd_12_2_gt_133.Statement"
+level = "open"
+places = 3
+uses = ["bridge"]
+fidelity = "unreviewed"
+note = "Open: nobody is known to have a graph this large, and nobody is known to have ruled one out. The largest known graph with maximum degree 12 and diameter 2 has 133 vertices (1984-09-30; Delorme, & Farhi. (1984). Large graphs with given degree and diameter—Part I. IEEE transactions on computers, 100(9), 857-860) and the best upper bound in the registry is 142. Both were read on 2026-11-30, from the registry Leaps in Bounds at commit 452e0cc and from the table of largest known graphs kept by F. Comellas. The two agree. The registry holds that graph, and it passes this goal's check at every vertex. A proof gives a graph with more than 133 vertices: any such graph counts, it need not have exactly 134. The problem `bridge` turns a graph that passes `DegDiam.ok` at every vertex into the registry's statement, and an answer may import its proof. A refutation proves that 133 is the largest possible. Checking a graph in Lean's kernel takes time that grows with the square of its size: above about 150 vertices, check a stretch of vertices in each lemma, as the README shows with measured figures, and remember that an answer has to pass six checkers. `native_decide` is not accepted. Other people are searching: look at both tables for a newer record before you spend time, and if you find one, an issue on this repository is worth more than an answer."
+
+[source]
+id = "Leaps in Bounds, degree-diameter-12-2, and the table of largest known (degree, diameter) graphs: 133 vertices, read 2026-11-30"
+address = "https://leapsinbounds.org/constants/degree-diameter-12-2/"
+open_checked = 2026-11-30
+in_words = "Some graph with more than 133 vertices has no vertex with more than 12 neighbours and every two vertices within 2 steps of each other. The largest one known has 133."

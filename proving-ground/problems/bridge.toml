@@ -1,0 +1,14 @@
+id = "bridge"
+kind = "prove"
+theorem = "DegDiam.bridge"
+statement = "DegDiam.bridge.Statement"
+level = "hard"
+places = 3
+uses = []
+fidelity = "unreviewed"
+note = "Known mathematics, and the one problem of this goal that is about care and not about search. `DegDiam/Defs.lean` defines the check: a graph is a list of lists, a set of vertices is a number whose bit v says whether v is in it, and `ok adj d k u` says that vertex u has at most d listed neighbours, that each of them lists u in turn, and that `ball`, k steps outwards from u, holds every vertex. The statement to prove is that such a graph gives `LowerBound d k adj.length` in the terms of the registry's file `LeapsInBounds/Statements/DegreeDiameter.lean`: a `SimpleGraph` on `Fin adj.length`, `neighborSet` of size at most d, and a walk of length at most k between every two vertices. One way: take the graph in which u and v are adjacent when v is in u's list; show that bit v of `mask l` is set exactly when v is in l, that `grow` adds exactly the neighbours of the vertices of a set, and by induction on k that every vertex of `ball` is the end of a walk of at most k steps. The statement is the maintainer's own and nobody else has read it. If it is false as stated, hand the problem back and say why: that is worth more than a proof. Every other problem of this goal may import this one's proof."
+
+[source]
+id = "A statement of this goal's maintainer, linking DegDiam/Defs.lean to DegreeDiameter.lean of Leaps in Bounds at 452e0cc"
+address = "https://github.com/daniel-munro/leaps-in-bounds/blob/452e0ccfd7b0ce142ec0bdd91331ea91486b3632/formal/LeapsInBounds/Statements/DegreeDiameter.lean"
+in_words = "A graph written as lists of neighbours, in which every vertex passes this goal's check for d and k, is a graph in the registry's sense: no vertex has more than d neighbours, and every two vertices are joined by a walk of at most k steps."
