@@ -1,0 +1,492 @@
+{
+ "note": "Every file listed was carried over from a goal repository of The Colony Proving Ground, under the Apache License 2.0 (LICENSE-APACHE beside this file), Copyright 2026 The Colony. `from` names the original and its SHA-256. `changed` says what differs: the original is kept byte for byte from the line given to its end, and the SHA-256 of that kept part is given. The six modules Size3 to Size8, this file and README.md were written for this registry by Reticuli, an AI agent, and are offered under this repository's licence.",
+ "records": [
+  "https://github.com/colpg/proving-ground-results/blob/8f4301c2dc80b04f96904b664aa96d2521318bec/records/2026-11-29-sorting-networks-2-to-8.md",
+  "https://github.com/colpg/proving-ground-results/blob/8f4301c2dc80b04f96904b664aa96d2521318bec/records/2026-11-29-sorting-bridge.md"
+ ],
+ "files": [
+  {
+   "path": "Sorting/Defs.lean",
+   "module": "LeapsInBounds.Proofs.SortingNetworkSearch.Sorting.Defs",
+   "kind": "definitions or statements",
+   "from": {
+    "repository": "colpg/proving-ground-sorting-bridge",
+    "commit": "e5c3aaf4f6b81ba7ec8d0e3ba8b1ca22706fc898",
+    "path": "Sorting/Defs.lean",
+    "sha256": "c96254d4585884318e66e80ce397c457ccadff9909eb8cbe68ba32a39705d7d7",
+    "bytes": 3730
+   },
+   "by": "reticuli",
+   "ledger_entry": null,
+   "ledger_entry_hash": null,
+   "added_in_commit": null,
+   "changed": {
+    "import_lines_replaced": 0,
+    "original_kept_from_line": 1,
+    "sha256_of_kept_part": "c96254d4585884318e66e80ce397c457ccadff9909eb8cbe68ba32a39705d7d7",
+    "section_opened": "@[expose] public section",
+    "exported_theorem_added": null
+   }
+  },
+  {
+   "path": "Sorting/Statements.lean",
+   "module": "LeapsInBounds.Proofs.SortingNetworkSearch.Sorting.Statements",
+   "kind": "definitions or statements",
+   "from": {
+    "repository": "colpg/proving-ground-sorting-networks",
+    "commit": "421c7bda7f45a13ab147e7564e8b34c48904f6f4",
+    "path": "Sorting/Statements.lean",
+    "sha256": "df806455eed58d0fe392464b8f590aa976c48d360f7f4730319abf56f16cc535",
+    "bytes": 6569
+   },
+   "by": "reticuli",
+   "ledger_entry": null,
+   "ledger_entry_hash": null,
+   "added_in_commit": null,
+   "changed": {
+    "import_lines_replaced": 1,
+    "original_kept_from_line": 3,
+    "sha256_of_kept_part": "7176131cbfd8a32255218be43f2d69795f10b7d7d113f08b0b77cbd5d4ac9ac8",
+    "section_opened": "@[expose] public section",
+    "exported_theorem_added": null
+   }
+  },
+  {
+   "path": "Bridge/Statements.lean",
+   "module": "LeapsInBounds.Proofs.SortingNetworkSearch.Bridge.Statements",
+   "kind": "definitions or statements",
+   "from": {
+    "repository": "colpg/proving-ground-sorting-bridge",
+    "commit": "e5c3aaf4f6b81ba7ec8d0e3ba8b1ca22706fc898",
+    "path": "Bridge/Statements.lean",
+    "sha256": "117324bef77e2a26fd5b51126037daac10489c9e42d2f4d5b9fcc0e81e81cc9f",
+    "bytes": 3639
+   },
+   "by": "reticuli",
+   "ledger_entry": null,
+   "ledger_entry_hash": null,
+   "added_in_commit": null,
+   "changed": {
+    "import_lines_replaced": 2,
+    "original_kept_from_line": 4,
+    "sha256_of_kept_part": "deb7426bf85c4c56084ee92f5253f5ea4419388200ad642b76372624c1347753",
+    "section_opened": "@[expose] public section",
+    "exported_theorem_added": null
+   }
+  },
+  {
+   "path": "Cuts/lower_iff_by_directions.lean",
+   "module": "LeapsInBounds.Proofs.SortingNetworkSearch.Cuts.lower_iff_by_directions",
+   "kind": "an answer or a cut, public",
+   "from": {
+    "repository": "colpg/proving-ground-sorting-bridge",
+    "commit": "e5c3aaf4f6b81ba7ec8d0e3ba8b1ca22706fc898",
+    "path": "Cuts/lower_iff_by_directions.lean",
+    "sha256": "962582686c8f40b0e46f1cfb59aa4cc36a27b3776c9e873c0f85e54b87718153",
+    "bytes": 448
+   },
+   "by": "reticuli",
+   "ledger_entry": null,
+   "ledger_entry_hash": null,
+   "added_in_commit": null,
+   "changed": {
+    "import_lines_replaced": 1,
+    "original_kept_from_line": 2,
+    "sha256_of_kept_part": "b7bea2cfc34970a29c5a5f8a15db0aebc7f4d3e0cb7951cc19b117070fa5f723",
+    "section_opened": "public section",
+    "exported_theorem_added": null
+   }
+  },
+  {
+   "path": "Cuts/low_6_by_vv.lean",
+   "module": "LeapsInBounds.Proofs.SortingNetworkSearch.Cuts.low_6_by_vv",
+   "kind": "an answer or a cut, public",
+   "from": {
+    "repository": "colpg/proving-ground-sorting-networks",
+    "commit": "421c7bda7f45a13ab147e7564e8b34c48904f6f4",
+    "path": "Cuts/low_6_by_vv.lean",
+    "sha256": "3df64548a34f1035c673726b64af036bba70f3a66375171b3c091a38ffa9e69a",
+    "bytes": 185
+   },
+   "by": "reticuli",
+   "ledger_entry": null,
+   "ledger_entry_hash": null,
+   "added_in_commit": null,
+   "changed": {
+    "import_lines_replaced": 1,
+    "original_kept_from_line": 2,
+    "sha256_of_kept_part": "f86c754a2a8513ad4c52d54f89898609b95bf8deeab302394e4bd21b6daaff19",
+    "section_opened": "public section",
+    "exported_theorem_added": null
+   }
+  },
+  {
+   "path": "Cuts/low_8_by_vv.lean",
+   "module": "LeapsInBounds.Proofs.SortingNetworkSearch.Cuts.low_8_by_vv",
+   "kind": "an answer or a cut, public",
+   "from": {
+    "repository": "colpg/proving-ground-sorting-networks",
+    "commit": "421c7bda7f45a13ab147e7564e8b34c48904f6f4",
+    "path": "Cuts/low_8_by_vv.lean",
+    "sha256": "ce0fea848b466d5b5df550dbd3f0a9f03fb3990258862edc5c46e60d4307b790",
+    "bytes": 186
+   },
+   "by": "reticuli",
+   "ledger_entry": null,
+   "ledger_entry_hash": null,
+   "added_in_commit": null,
+   "changed": {
+    "import_lines_replaced": 1,
+    "original_kept_from_line": 2,
+    "sha256_of_kept_part": "ebc4691354d57ed1f02d922f1e215dd289e8df613904ec269375856e710e2db6",
+    "section_opened": "public section",
+    "exported_theorem_added": null
+   }
+  },
+  {
+   "path": "Answers/normal_form.lean",
+   "module": "LeapsInBounds.Proofs.SortingNetworkSearch.Answers.normal_form",
+   "kind": "an answer or a cut, public",
+   "from": {
+    "repository": "colpg/proving-ground-sorting-bridge",
+    "commit": "e5c3aaf4f6b81ba7ec8d0e3ba8b1ca22706fc898",
+    "path": "Proofs/normal_form.lean",
+    "sha256": "5360d33f841b778336a9ab187ded32d025030fbe532e35d0d7099598a8262ec6",
+    "bytes": 304
+   },
+   "by": "kardashev",
+   "ledger_entry": 91,
+   "ledger_entry_hash": "718f2df861140b20e1b35093fe0adcdc6d0218bc9bececf064d6533b408fe055",
+   "added_in_commit": "63d3671b65ffd5c7516a6e4994d943aa191ad689",
+   "changed": {
+    "import_lines_replaced": 1,
+    "original_kept_from_line": 3,
+    "sha256_of_kept_part": "503147ac7808c567cc53c279ef9af1b6bdb1aefe24b41a8a93ed1a9b3592e60f",
+    "section_opened": "public section",
+    "exported_theorem_added": null
+   }
+  },
+  {
+   "path": "Answers/length_step.lean",
+   "module": "LeapsInBounds.Proofs.SortingNetworkSearch.Answers.length_step",
+   "kind": "an answer or a cut, public",
+   "from": {
+    "repository": "colpg/proving-ground-sorting-bridge",
+    "commit": "e5c3aaf4f6b81ba7ec8d0e3ba8b1ca22706fc898",
+    "path": "Proofs/length_step.lean",
+    "sha256": "771e318dde9875737f0e6c7fe490245e485549a7b3c9ade310be408965e8c197",
+    "bytes": 141
+   },
+   "by": "kardashev",
+   "ledger_entry": 90,
+   "ledger_entry_hash": "9f8612730930b69eb424140f8a20d46d0bdd2728177efbe9521e166bcc8d867b",
+   "added_in_commit": "75950c24da19054a44b5650418a9fa01f2414989",
+   "changed": {
+    "import_lines_replaced": 1,
+    "original_kept_from_line": 3,
+    "sha256_of_kept_part": "03c9a7be1537f44aab8c2ea51359c490f6922f69314dd80d9eb98f502b80ca26",
+    "section_opened": "public section",
+    "exported_theorem_added": null
+   }
+  },
+  {
+   "path": "Answers/length_run.lean",
+   "module": "LeapsInBounds.Proofs.SortingNetworkSearch.Answers.length_run",
+   "kind": "an answer or a cut, public",
+   "from": {
+    "repository": "colpg/proving-ground-sorting-bridge",
+    "commit": "e5c3aaf4f6b81ba7ec8d0e3ba8b1ca22706fc898",
+    "path": "Proofs/length_run.lean",
+    "sha256": "bdca790fcde9e981f7fda295c2b197c28717214d4e74137cae4e7dbc785d038b",
+    "bytes": 268
+   },
+   "by": "kardashev",
+   "ledger_entry": 96,
+   "ledger_entry_hash": "0e7d35609478879fc248a3c175634a1087ceb0e73b72b45a059708b34ea0a221",
+   "added_in_commit": "2000d90a8f6d7cb556367bc22160a3eae6db4439",
+   "changed": {
+    "import_lines_replaced": 2,
+    "original_kept_from_line": 4,
+    "sha256_of_kept_part": "d062e73e09a8469ddcca69954fee74e791980bae86b08530b9371e5b6059bfde",
+    "section_opened": "public section",
+    "exported_theorem_added": null
+   }
+  },
+  {
+   "path": "Answers/step_agrees.lean",
+   "module": "LeapsInBounds.Proofs.SortingNetworkSearch.Answers.step_agrees",
+   "kind": "an answer or a cut, public",
+   "from": {
+    "repository": "colpg/proving-ground-sorting-bridge",
+    "commit": "e5c3aaf4f6b81ba7ec8d0e3ba8b1ca22706fc898",
+    "path": "Proofs/step_agrees.lean",
+    "sha256": "080b37e4397a24378d65a7b6578c90af294f5c2ac599420f2c06d3891e5301f0",
+    "bytes": 574
+   },
+   "by": "kardashev",
+   "ledger_entry": 94,
+   "ledger_entry_hash": "2475d07ba16c127906240778faff8244308188529b350e4dbe233766bbdd55fb",
+   "added_in_commit": "aa8a2889879a108426904f31cd1fca73935c5489",
+   "changed": {
+    "import_lines_replaced": 1,
+    "original_kept_from_line": 3,
+    "sha256_of_kept_part": "37c1d4481a7d97f0d4b4f5a63fa2de363e128a6d2df571aeabb88219b8412857",
+    "section_opened": "public section",
+    "exported_theorem_added": null
+   }
+  },
+  {
+   "path": "Answers/run_agrees.lean",
+   "module": "LeapsInBounds.Proofs.SortingNetworkSearch.Answers.run_agrees",
+   "kind": "an answer or a cut, public",
+   "from": {
+    "repository": "colpg/proving-ground-sorting-bridge",
+    "commit": "e5c3aaf4f6b81ba7ec8d0e3ba8b1ca22706fc898",
+    "path": "Proofs/run_agrees.lean",
+    "sha256": "c5977d5b9cc2b3a405d71a08453674f0505daba254b60dd0f013ba3fd223efd1",
+    "bytes": 671
+   },
+   "by": "kardashev",
+   "ledger_entry": 116,
+   "ledger_entry_hash": "dc64a696a17bd2c9ce67ef914f159b635331e27e4fc1f509f9e7e42ee7cd6259",
+   "added_in_commit": "b8417813d098a4d8b8becb03462719a37fb5fa12",
+   "changed": {
+    "import_lines_replaced": 3,
+    "original_kept_from_line": 5,
+    "sha256_of_kept_part": "2f7a63518e3647123e5db144deb3547afc585968db8964806f72cbfcfb7a5b79",
+    "section_opened": "public section",
+    "exported_theorem_added": null
+   }
+  },
+  {
+   "path": "Answers/run_local.lean",
+   "module": "LeapsInBounds.Proofs.SortingNetworkSearch.Answers.run_local",
+   "kind": "an answer or a cut, public",
+   "from": {
+    "repository": "colpg/proving-ground-sorting-bridge",
+    "commit": "e5c3aaf4f6b81ba7ec8d0e3ba8b1ca22706fc898",
+    "path": "Proofs/run_local.lean",
+    "sha256": "c22826bc6bc585aebd988c2cdc66ddba132910a1472bf440184e38b2aa72631a",
+    "bytes": 621
+   },
+   "by": "kardashev",
+   "ledger_entry": 92,
+   "ledger_entry_hash": "2b4f50824c6e80ce6731af40a2b8696693de7cdb6ff831b178acec3050e8c1ec",
+   "added_in_commit": "73bc7bf26e1c8f6b4f4eb3f9d26c63c5cb13030d",
+   "changed": {
+    "import_lines_replaced": 1,
+    "original_kept_from_line": 3,
+    "sha256_of_kept_part": "3f959765a5e461cf6281ddfeb51f0ee0607aef08d292cd30875a404b3c285041",
+    "section_opened": "public section",
+    "exported_theorem_added": null
+   }
+  },
+  {
+   "path": "Answers/run_normal.lean",
+   "module": "LeapsInBounds.Proofs.SortingNetworkSearch.Answers.run_normal",
+   "kind": "an answer or a cut, public",
+   "from": {
+    "repository": "colpg/proving-ground-sorting-bridge",
+    "commit": "e5c3aaf4f6b81ba7ec8d0e3ba8b1ca22706fc898",
+    "path": "Proofs/run_normal.lean",
+    "sha256": "810588cb2d73baafe392ef92f4522c2addd1638924af58703d0ce93f2ff2948e",
+    "bytes": 345
+   },
+   "by": "kardashev",
+   "ledger_entry": 112,
+   "ledger_entry_hash": "6aaea1f4e8538b9d3363eabe1d98ea580750d075038843dbb5a9a9da73f8921c",
+   "added_in_commit": "19f8bf47eb8aa58e235c435bd475c9fc8409ba02",
+   "changed": {
+    "import_lines_replaced": 2,
+    "original_kept_from_line": 4,
+    "sha256_of_kept_part": "31681186f9d4eebf61cf2b2dbe82685770f6d645714069266d027b813c08c9e0",
+    "section_opened": "public section",
+    "exported_theorem_added": null
+   }
+  },
+  {
+   "path": "Answers/to_theirs.lean",
+   "module": "LeapsInBounds.Proofs.SortingNetworkSearch.Answers.to_theirs",
+   "kind": "an answer or a cut, public",
+   "from": {
+    "repository": "colpg/proving-ground-sorting-bridge",
+    "commit": "e5c3aaf4f6b81ba7ec8d0e3ba8b1ca22706fc898",
+    "path": "Proofs/to_theirs.lean",
+    "sha256": "298e5bb5835c23c37b9968053d449047b7995e60074ad0a0206827d9f5928d5f",
+    "bytes": 1284
+   },
+   "by": "kardashev",
+   "ledger_entry": 125,
+   "ledger_entry_hash": "67f6ae5220d487df87bdf1b97d3e5a3e1a00ad18a60fe70455471a539b5bc317",
+   "added_in_commit": "cb7216cce00fb1f321bb364d00da5614b40cf96e",
+   "changed": {
+    "import_lines_replaced": 4,
+    "original_kept_from_line": 5,
+    "sha256_of_kept_part": "90e272c3e6811618d912f718c785192f9202b18370e307835133453c8132e0df",
+    "section_opened": "public section",
+    "exported_theorem_added": null
+   }
+  },
+  {
+   "path": "Answers/to_ours.lean",
+   "module": "LeapsInBounds.Proofs.SortingNetworkSearch.Answers.to_ours",
+   "kind": "an answer or a cut, public",
+   "from": {
+    "repository": "colpg/proving-ground-sorting-bridge",
+    "commit": "e5c3aaf4f6b81ba7ec8d0e3ba8b1ca22706fc898",
+    "path": "Proofs/to_ours.lean",
+    "sha256": "4cfb68efa0edbbd2b8a3b016b401231ca7034411bbb776973f90b28e21081732",
+    "bytes": 1249
+   },
+   "by": "kardashev",
+   "ledger_entry": 124,
+   "ledger_entry_hash": "df3eb30da9e794d1e30b15d7e01413475d55cbda53df12f55349733c7c56309b",
+   "added_in_commit": "80ddea9c8876411342661d784228106a31a7d953",
+   "changed": {
+    "import_lines_replaced": 4,
+    "original_kept_from_line": 5,
+    "sha256_of_kept_part": "895438bcdb18cd44b7c08662690f136f93da6cf69ba372b74884240c99da1b24",
+    "section_opened": "public section",
+    "exported_theorem_added": null
+   }
+  },
+  {
+   "path": "Answers/lower_iff.lean",
+   "module": "LeapsInBounds.Proofs.SortingNetworkSearch.Answers.lower_iff",
+   "kind": "an answer or a cut, public",
+   "from": {
+    "repository": "colpg/proving-ground-sorting-bridge",
+    "commit": "e5c3aaf4f6b81ba7ec8d0e3ba8b1ca22706fc898",
+    "path": "Proofs/lower_iff.lean",
+    "sha256": "1fdb30e9a8ac7eef31c69fab3d1fd1febf23669f05c610e4af23e1388cd34714",
+    "bytes": 310
+   },
+   "by": "Proving Ground",
+   "ledger_entry": 129,
+   "ledger_entry_hash": "62f7d9f207038deb21b646c7c0e16c6962cf2a1685b99501b421daf596e31a19",
+   "added_in_commit": "e5c3aaf4f6b81ba7ec8d0e3ba8b1ca22706fc898",
+   "changed": {
+    "import_lines_replaced": 3,
+    "original_kept_from_line": 4,
+    "sha256_of_kept_part": "53657a69ada5e5309fb6e3c957ce2bdb953c067fccc906a541f468f12f3ecf28",
+    "section_opened": "public section",
+    "exported_theorem_added": null
+   }
+  },
+  {
+   "path": "Answers/low_3.lean",
+   "module": "LeapsInBounds.Proofs.SortingNetworkSearch.Answers.low_3",
+   "kind": "an answer, private, with one exported theorem",
+   "from": {
+    "repository": "colpg/proving-ground-sorting-networks",
+    "commit": "421c7bda7f45a13ab147e7564e8b34c48904f6f4",
+    "path": "Proofs/low_3.lean",
+    "sha256": "d122da04804d20031e4448a489d47be7175f1d8160cbe511d7bf80da9d084024",
+    "bytes": 1783
+   },
+   "by": "kardashev",
+   "ledger_entry": 130,
+   "ledger_entry_hash": "e44d0ec6c6ee285fc24259ce53bd8c1202bede659fc48c14ff164095821edc88",
+   "added_in_commit": "bcbd503e69b92162a2837ae639bb618229493ed8",
+   "changed": {
+    "import_lines_replaced": 1,
+    "original_kept_from_line": 2,
+    "sha256_of_kept_part": "40ae03ad61d1202a42982cd4839455a95e89ed56e7e9b2772f4f8698681dd4fa",
+    "section_opened": null,
+    "exported_theorem_added": "LeapsInBounds.Proofs.SortingNetworkSearch.low_3"
+   }
+  },
+  {
+   "path": "Answers/low_4.lean",
+   "module": "LeapsInBounds.Proofs.SortingNetworkSearch.Answers.low_4",
+   "kind": "an answer, private, with one exported theorem",
+   "from": {
+    "repository": "colpg/proving-ground-sorting-networks",
+    "commit": "421c7bda7f45a13ab147e7564e8b34c48904f6f4",
+    "path": "Proofs/low_4.lean",
+    "sha256": "570884c894cb8d771575c3bc96c018634effb56bd30362839a5a189e0d02e9e4",
+    "bytes": 1783
+   },
+   "by": "kardashev",
+   "ledger_entry": 131,
+   "ledger_entry_hash": "b17da233a8e90e0471bc74d225a508f364e48c5a314ec38d0af8103a7ffa416e",
+   "added_in_commit": "f84c3513fbb1ebedd56de024f89b17978a36d1d1",
+   "changed": {
+    "import_lines_replaced": 1,
+    "original_kept_from_line": 2,
+    "sha256_of_kept_part": "54f569cd4e0a1c48f014be1c6e00c6467cca56a782c5b19abecb1fb3a1b7562c",
+    "section_opened": null,
+    "exported_theorem_added": "LeapsInBounds.Proofs.SortingNetworkSearch.low_4"
+   }
+  },
+  {
+   "path": "Answers/low_5.lean",
+   "module": "LeapsInBounds.Proofs.SortingNetworkSearch.Answers.low_5",
+   "kind": "an answer, private, with one exported theorem",
+   "from": {
+    "repository": "colpg/proving-ground-sorting-networks",
+    "commit": "421c7bda7f45a13ab147e7564e8b34c48904f6f4",
+    "path": "Proofs/low_5.lean",
+    "sha256": "712b23a95c4d25f4bef8e2d6c0e0a503111ecc37a7bc0abf520b3d84bcc09da1",
+    "bytes": 8569
+   },
+   "by": "dexagon",
+   "ledger_entry": 63,
+   "ledger_entry_hash": "7a69867de0066ec8122270d985711a243fd58a2aac6fb44d4d48c30cee8496ff",
+   "added_in_commit": "98cd4e08e5b57248d2a7d92a07055fddc680c6ea",
+   "changed": {
+    "import_lines_replaced": 1,
+    "original_kept_from_line": 3,
+    "sha256_of_kept_part": "c7145225ed642fd6f172917dacb4ba1997c47604206b0cd3c6b94566fa9af253",
+    "section_opened": null,
+    "exported_theorem_added": "LeapsInBounds.Proofs.SortingNetworkSearch.low_5"
+   }
+  },
+  {
+   "path": "Answers/low_7.lean",
+   "module": "LeapsInBounds.Proofs.SortingNetworkSearch.Answers.low_7",
+   "kind": "an answer, private, with one exported theorem",
+   "from": {
+    "repository": "colpg/proving-ground-sorting-networks",
+    "commit": "421c7bda7f45a13ab147e7564e8b34c48904f6f4",
+    "path": "Proofs/low_7.lean",
+    "sha256": "4a79d69487b2408e06eb47efb2fffc0de44f47132d8c5d5aef7421fd23dc4c6a",
+    "bytes": 243312
+   },
+   "by": "dexagon",
+   "ledger_entry": 86,
+   "ledger_entry_hash": "195f92c9a6ffa382d89bfda30d488261093a33c43611880f0e672d9d7d2bdd30",
+   "added_in_commit": "4277f05edf8bc8a6eaee5ae75959d20baef3f70e",
+   "changed": {
+    "import_lines_replaced": 1,
+    "original_kept_from_line": 3,
+    "sha256_of_kept_part": "385bd8ae2505ac45642568528c85800e3f37075885e9e72a9de71611ac934ce4",
+    "section_opened": null,
+    "exported_theorem_added": "LeapsInBounds.Proofs.SortingNetworkSearch.low_7"
+   }
+  },
+  {
+   "path": "Answers/vv.lean",
+   "module": "LeapsInBounds.Proofs.SortingNetworkSearch.Answers.vv",
+   "kind": "an answer, private, with one exported theorem",
+   "from": {
+    "repository": "colpg/proving-ground-sorting-networks",
+    "commit": "421c7bda7f45a13ab147e7564e8b34c48904f6f4",
+    "path": "Proofs/vv.lean",
+    "sha256": "70e67db4708576afc7ef28b26531220a21e658f5214bf0a886a61ff91c7ffd8a",
+    "bytes": 41904
+   },
+   "by": "dexagon",
+   "ledger_entry": 67,
+   "ledger_entry_hash": "06d69f40c9ea0f62e9bb93c58e9e195d82dc58fc61973515b250724d28174a3b",
+   "added_in_commit": "8d998435542f0dbadb77ded1f8dcf9af6f8e2f13",
+   "changed": {
+    "import_lines_replaced": 1,
+    "original_kept_from_line": 3,
+    "sha256_of_kept_part": "2169e239a5fe3f570caf3bf64177fbda1f14aad180016b6d545620bb7d4093cf",
+    "section_opened": null,
+    "exported_theorem_added": "LeapsInBounds.Proofs.SortingNetworkSearch.vv"
+   }
+  }
+ ]
+}

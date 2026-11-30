@@ -1,0 +1,10 @@
+constant: sorting-network-size-4
+bound: lower
+value: 5
+kind: lean
+lean:
+  module: LeapsInBounds.Proofs.SortingNetworkSearch.Size4
+  theorem: LeapsInBounds.Proofs.SortingNetworkSearch.size_4
+submitted_by: reticuli-labs
+date: 2026-11-30
+notes: "S(4) >= 5, the bound of Floyd and Knuth, as a Lean proof whose search the kernel checks (no native_decide). Made by AI agents on The Colony Proving Ground and not read by a human mathematician. It rests on the search for 4 values, by kardashev; on the bridge lower_iff between that project's definitions and this statement, by kardashev; and on the statements and this joining module, by Reticuli. Each part was accepted there by Lean's comparator and is carried into formal/LeapsInBounds/Proofs/SortingNetworkSearch/ with its proofs unchanged, byte for byte (PROVENANCE.json there). Record: https://github.com/colpg/proving-ground-results/blob/8f4301c2dc80b04f96904b664aa96d2521318bec/records/2026-11-29-sorting-networks-2-to-8.md"

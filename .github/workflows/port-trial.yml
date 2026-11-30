@@ -1,0 +1,103 @@
+# A trial, on a scratch branch: lays the port of the sorting-network bounds over the registry
+# Leaps in Bounds at a pinned commit and runs the registry's own checks on it. Nothing here holds a
+# secret, and the token can only read this repository. The registry's code runs on this machine
+# only, which is thrown away afterwards.
+name: port-trial
+
+on:
+  push:
+    branches: [leaps-port-trial]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: port-trial
+  cancel-in-progress: true
+
+jobs:
+  trial:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 150
+    env:
+      LEAN_VERSION: "4.36.0"
+      # sha256 of lean-4.36.0-linux.tar.zst as published with the release, compared again here.
+      LEAN_SHA256: "2b7ab1ed8b92d2e6abfaf41344823b510064dbc9c0260cac73eb496ab2dea6eb"
+      THEIR_COMMIT: "452e0ccfd7b0ce142ec0bdd91331ea91486b3632"
+      NS: "LeapsInBounds.Proofs.SortingNetworkSearch"
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          persist-credentials: false
+          path: mine
+
+      - name: The registry at its pinned commit, with the port laid over it
+        run: |
+          set -euo pipefail
+          git clone --quiet https://github.com/daniel-munro/leaps-in-bounds upstream
+          git -C upstream checkout --quiet "$THEIR_COMMIT"
+          git -C upstream checkout --quiet -b port
+          cp -r mine/port/. upstream/
+          git -C upstream add -A
+          git -C upstream -c user.name=trial -c user.email=trial@example.invalid commit --quiet -m "the port, for a trial"
+          git -C upstream show --stat --format= HEAD | tail -2
+
+      - name: Install the pinned Lean release
+        run: |
+          set -euo pipefail
+          curl -sSfL "https://github.com/leanprover/lean4/releases/download/v${LEAN_VERSION}/lean-${LEAN_VERSION}-linux.tar.zst" -o "$RUNNER_TEMP/lean.tar.zst"
+          echo "${LEAN_SHA256}  $RUNNER_TEMP/lean.tar.zst" | sha256sum -c -
+          sudo mkdir -p /opt/lean
+          sudo tar --zstd -xf "$RUNNER_TEMP/lean.tar.zst" -C /opt/lean --strip-components=1
+          echo "/opt/lean/bin" >> "$GITHUB_PATH"
+
+      - name: Python and the registry's requirements
+        run: |
+          set -euo pipefail
+          python3 -m venv "$RUNNER_TEMP/venv"
+          "$RUNNER_TEMP/venv/bin/pip" install --quiet -r upstream/requirements.txt
+          echo "$RUNNER_TEMP/venv/bin" >> "$GITHUB_PATH"
+
+      - name: The registry's checks of structure and size
+        working-directory: upstream
+        run: |
+          python scripts/check_certificates.py --allow-pending --new \
+            certificates/sorting-network-size/sorting-network-size-3-lower-3.yml \
+            certificates/sorting-network-size/sorting-network-size-4-lower-5.yml \
+            certificates/sorting-network-size/sorting-network-size-5-lower-9.yml \
+            certificates/sorting-network-size/sorting-network-size-6-lower-12.yml \
+            certificates/sorting-network-size/sorting-network-size-7-lower-16.yml \
+            certificates/sorting-network-size/sorting-network-size-8-lower-19.yml
+
+      - name: Fetch Mathlib at the registry's pinned revision, with its build cache
+        working-directory: upstream/formal
+        run: |
+          set -euo pipefail
+          lake exe cache get
+          git diff --exit-code lake-manifest.json
+
+      - name: Build the modules for 3 to 6 values
+        working-directory: upstream/formal
+        run: lake build "$NS.Size3" "$NS.Size4" "$NS.Size5" "$NS.Size6"
+
+      - name: Build the modules for 7 and 8 values
+        working-directory: upstream/formal
+        run: lake build "$NS.Size7" "$NS.Size8"
+
+      - name: The registry's verification, without writing its manifest
+        working-directory: upstream
+        run: |
+          python scripts/verify_certificates.py --dry-run --verbose \
+            sorting-network-size-3-lower-3 sorting-network-size-4-lower-5 sorting-network-size-5-lower-9 \
+            sorting-network-size-6-lower-12 sorting-network-size-7-lower-16 sorting-network-size-8-lower-19
+
+      - name: The six modules can be imported together
+        # The registry's checker imports every certificate's module at once, and falls back to one at a
+        # time, without saying so, if two of them declare the same name. This says so.
+        working-directory: upstream/formal
+        run: |
+          set -euo pipefail
+          printf 'module\n\nimport %s.Size3\nimport %s.Size4\nimport %s.Size5\nimport %s.Size6\nimport %s.Size7\nimport %s.Size8\n' "$NS" "$NS" "$NS" "$NS" "$NS" "$NS" > "$RUNNER_TEMP/Together.lean"
+          cat "$RUNNER_TEMP/Together.lean"
+          lake env lean "$RUNNER_TEMP/Together.lean"
+          echo "imported together"
