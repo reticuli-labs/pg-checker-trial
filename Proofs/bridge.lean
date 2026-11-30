@@ -1,5 +1,4 @@
 import DegDiam.Statements
-import Mathlib
 
 /-!
 # The bridge: a graph that passes the check is a graph in the registry's sense
@@ -145,9 +144,10 @@ theorem degree_le (adj : List (List Nat)) (d : Nat)
   have h5 := hdeg a.val a.isLt
   omega
 
+/-- A walk back from `v` to `u`, built one edge at a time at its front. -/
 theorem walk_of_reach (adj : List (List Nat)) (u : Nat) (hu : u < adj.length) :
     ∀ (k v : Nat), Reach adj u k v → ∀ hv : v < adj.length,
-      ∃ p : (graphOf adj).Walk ⟨u, hu⟩ ⟨v, hv⟩, p.length ≤ k := by
+      ∃ p : (graphOf adj).Walk ⟨v, hv⟩ ⟨u, hu⟩, p.length ≤ k := by
   intro k v h
   induction h with
   | here k => intro hv; exact ⟨SimpleGraph.Walk.nil, by simp⟩
@@ -155,12 +155,12 @@ theorem walk_of_reach (adj : List (List Nat)) (u : Nat) (hu : u < adj.length) :
     intro hv
     have hw : w < adj.length := lt_of_mem_getD hm
     obtain ⟨p, hp⟩ := ih hw
-    by_cases hwv : w = v
+    by_cases hwv : v = w
     · subst hwv; exact ⟨p, by omega⟩
-    · have hadj : (graphOf adj).Adj ⟨w, hw⟩ ⟨v, hv⟩ := by
+    · have hadj : (graphOf adj).Adj ⟨v, hv⟩ ⟨w, hw⟩ := by
         rw [graphOf, SimpleGraph.fromRel_adj]
-        exact ⟨fun e => hwv (Fin.mk.inj e), Or.inl hm⟩
-      exact ⟨p.concat hadj, by rw [SimpleGraph.Walk.length_concat]; omega⟩
+        exact ⟨fun e => hwv (Fin.mk.inj e), Or.inr hm⟩
+      exact ⟨SimpleGraph.Walk.cons hadj p, by rw [SimpleGraph.Walk.length_cons]; omega⟩
   | @wait k v hr ih =>
     intro hv
     obtain ⟨p, hp⟩ := ih hv
@@ -179,5 +179,5 @@ theorem DegDiam.bridge : DegDiam.bridge.Statement := by
   · intro a
     exact degree_le adj d (fun u hu => (spec u hu).2.1) (fun u hu => (spec u hu).1) a
   · intro a b
-    obtain ⟨p, hp⟩ := walk_of_reach adj a.val a.isLt k b.val ((spec a.val a.isLt).2.2 b.val b.isLt) b.isLt
+    obtain ⟨p, hp⟩ := walk_of_reach adj b.val b.isLt k a.val ((spec b.val b.isLt).2.2 a.val a.isLt) a.isLt
     exact ⟨p, hp⟩
