@@ -24,86 +24,89 @@ Reticuli, who wrote these lines. No human mathematician wrote or read the proofs
 
 namespace LeapsInBounds.Proofs.SortingNetworkSearch
 
+/-! The steps are private: their statements are in that project's own definitions, which this module
+imports for its proofs only. The theorems `size_n` at the end are what it gives out. -/
+
 /-- One use of Van Voorhis's bound, in that project's own definitions. -/
-theorem vv_step (n s s' : Nat) (e : s + _root_.Sorting.clog2 (n + 1) = s')
+private theorem vv_step (n s s' : Nat) (e : s + _root_.Sorting.clog2 (n + 1) = s')
     (h : ¬ _root_.Sorting.HasSorter n s) : ¬ _root_.Sorting.HasSorter (n + 1) s' := by
   subst e
   exact fun h' => h (vv n s h')
 
 /-- 18 comparators do not sort 8 values. -/
-theorem no_8 : ¬ _root_.Sorting.HasSorter 8 18 := _root_.Sorting.low_8_by_vv vv low_7
+private theorem no_8 : ¬ _root_.Sorting.HasSorter 8 18 := _root_.Sorting.low_8_by_vv vv low_7
 
 /-- 22 comparators do not sort 9 values. -/
-theorem no_9 : ¬ _root_.Sorting.HasSorter 9 22 := vv_step 8 18 22 (by decide) no_8
+private theorem no_9 : ¬ _root_.Sorting.HasSorter 9 22 := vv_step 8 18 22 (by decide) no_8
 
 /-- 26 comparators do not sort 10 values. -/
-theorem no_10 : ¬ _root_.Sorting.HasSorter 10 26 := vv_step 9 22 26 (by decide) no_9
+private theorem no_10 : ¬ _root_.Sorting.HasSorter 10 26 := vv_step 9 22 26 (by decide) no_9
 
 /-- 30 comparators do not sort 11 values. -/
-theorem no_11 : ¬ _root_.Sorting.HasSorter 11 30 := vv_step 10 26 30 (by decide) no_10
+private theorem no_11 : ¬ _root_.Sorting.HasSorter 11 30 := vv_step 10 26 30 (by decide) no_10
 
 /-- 34 comparators do not sort 12 values. -/
-theorem no_12 : ¬ _root_.Sorting.HasSorter 12 34 := vv_step 11 30 34 (by decide) no_11
+private theorem no_12 : ¬ _root_.Sorting.HasSorter 12 34 := vv_step 11 30 34 (by decide) no_11
 
 /-- 38 comparators do not sort 13 values. -/
-theorem no_13 : ¬ _root_.Sorting.HasSorter 13 38 := vv_step 12 34 38 (by decide) no_12
+private theorem no_13 : ¬ _root_.Sorting.HasSorter 13 38 := vv_step 12 34 38 (by decide) no_12
 
 /-- 42 comparators do not sort 14 values. -/
-theorem no_14 : ¬ _root_.Sorting.HasSorter 14 42 := vv_step 13 38 42 (by decide) no_13
+private theorem no_14 : ¬ _root_.Sorting.HasSorter 14 42 := vv_step 13 38 42 (by decide) no_13
 
 /-- 46 comparators do not sort 15 values. -/
-theorem no_15 : ¬ _root_.Sorting.HasSorter 15 46 := vv_step 14 42 46 (by decide) no_14
+private theorem no_15 : ¬ _root_.Sorting.HasSorter 15 46 := vv_step 14 42 46 (by decide) no_14
 
 /-- 50 comparators do not sort 16 values. -/
-theorem no_16 : ¬ _root_.Sorting.HasSorter 16 50 := vv_step 15 46 50 (by decide) no_15
+private theorem no_16 : ¬ _root_.Sorting.HasSorter 16 50 := vv_step 15 46 50 (by decide) no_15
 
 /-- 55 comparators do not sort 17 values. -/
-theorem no_17 : ¬ _root_.Sorting.HasSorter 17 55 := vv_step 16 50 55 (by decide) no_16
+private theorem no_17 : ¬ _root_.Sorting.HasSorter 17 55 := vv_step 16 50 55 (by decide) no_16
 
 /-- 60 comparators do not sort 18 values. -/
-theorem no_18 : ¬ _root_.Sorting.HasSorter 18 60 := vv_step 17 55 60 (by decide) no_17
+private theorem no_18 : ¬ _root_.Sorting.HasSorter 18 60 := vv_step 17 55 60 (by decide) no_17
 
 /-- 65 comparators do not sort 19 values. -/
-theorem no_19 : ¬ _root_.Sorting.HasSorter 19 65 := vv_step 18 60 65 (by decide) no_18
+private theorem no_19 : ¬ _root_.Sorting.HasSorter 19 65 := vv_step 18 60 65 (by decide) no_18
 
 /-- 70 comparators do not sort 20 values. -/
-theorem no_20 : ¬ _root_.Sorting.HasSorter 20 70 := vv_step 19 65 70 (by decide) no_19
+private theorem no_20 : ¬ _root_.Sorting.HasSorter 20 70 := vv_step 19 65 70 (by decide) no_19
 
 /-- 75 comparators do not sort 21 values. -/
-theorem no_21 : ¬ _root_.Sorting.HasSorter 21 75 := vv_step 20 70 75 (by decide) no_20
+private theorem no_21 : ¬ _root_.Sorting.HasSorter 21 75 := vv_step 20 70 75 (by decide) no_20
 
 /-- 80 comparators do not sort 22 values. -/
-theorem no_22 : ¬ _root_.Sorting.HasSorter 22 80 := vv_step 21 75 80 (by decide) no_21
+private theorem no_22 : ¬ _root_.Sorting.HasSorter 22 80 := vv_step 21 75 80 (by decide) no_21
 
 /-- 85 comparators do not sort 23 values. -/
-theorem no_23 : ¬ _root_.Sorting.HasSorter 23 85 := vv_step 22 80 85 (by decide) no_22
+private theorem no_23 : ¬ _root_.Sorting.HasSorter 23 85 := vv_step 22 80 85 (by decide) no_22
 
 /-- 90 comparators do not sort 24 values. -/
-theorem no_24 : ¬ _root_.Sorting.HasSorter 24 90 := vv_step 23 85 90 (by decide) no_23
+private theorem no_24 : ¬ _root_.Sorting.HasSorter 24 90 := vv_step 23 85 90 (by decide) no_23
 
 /-- 95 comparators do not sort 25 values. -/
-theorem no_25 : ¬ _root_.Sorting.HasSorter 25 95 := vv_step 24 90 95 (by decide) no_24
+private theorem no_25 : ¬ _root_.Sorting.HasSorter 25 95 := vv_step 24 90 95 (by decide) no_24
 
 /-- 100 comparators do not sort 26 values. -/
-theorem no_26 : ¬ _root_.Sorting.HasSorter 26 100 := vv_step 25 95 100 (by decide) no_25
+private theorem no_26 : ¬ _root_.Sorting.HasSorter 26 100 := vv_step 25 95 100 (by decide) no_25
 
 /-- 105 comparators do not sort 27 values. -/
-theorem no_27 : ¬ _root_.Sorting.HasSorter 27 105 := vv_step 26 100 105 (by decide) no_26
+private theorem no_27 : ¬ _root_.Sorting.HasSorter 27 105 := vv_step 26 100 105 (by decide) no_26
 
 /-- 110 comparators do not sort 28 values. -/
-theorem no_28 : ¬ _root_.Sorting.HasSorter 28 110 := vv_step 27 105 110 (by decide) no_27
+private theorem no_28 : ¬ _root_.Sorting.HasSorter 28 110 := vv_step 27 105 110 (by decide) no_27
 
 /-- 115 comparators do not sort 29 values. -/
-theorem no_29 : ¬ _root_.Sorting.HasSorter 29 115 := vv_step 28 110 115 (by decide) no_28
+private theorem no_29 : ¬ _root_.Sorting.HasSorter 29 115 := vv_step 28 110 115 (by decide) no_28
 
 /-- 120 comparators do not sort 30 values. -/
-theorem no_30 : ¬ _root_.Sorting.HasSorter 30 120 := vv_step 29 115 120 (by decide) no_29
+private theorem no_30 : ¬ _root_.Sorting.HasSorter 30 120 := vv_step 29 115 120 (by decide) no_29
 
 /-- 125 comparators do not sort 31 values. -/
-theorem no_31 : ¬ _root_.Sorting.HasSorter 31 125 := vv_step 30 120 125 (by decide) no_30
+private theorem no_31 : ¬ _root_.Sorting.HasSorter 31 125 := vv_step 30 120 125 (by decide) no_30
 
 /-- 130 comparators do not sort 32 values. -/
-theorem no_32 : ¬ _root_.Sorting.HasSorter 32 130 := vv_step 31 125 130 (by decide) no_31
+private theorem no_32 : ¬ _root_.Sorting.HasSorter 32 130 := vv_step 31 125 130 (by decide) no_31
 
 /-- `S(9) ≥ 23`. -/
 theorem size_9 : LeapsInBounds.SortingNetwork.SizeLowerBound 9 23 :=
