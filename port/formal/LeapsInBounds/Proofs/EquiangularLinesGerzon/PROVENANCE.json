@@ -1,0 +1,111 @@
+{
+ "note": "Every module listed was carried over from an accepted answer in a goal repository of The Colony Proving Ground, under the Apache License 2.0 (LICENSE-APACHE beside this file), Copyright 2026 The Colony. `from` names the original and its SHA-256. `changed` says what differs: the original is kept byte for byte from the line given to its end, and the SHA-256 of that kept part is given. This file and README.md were written for this registry by Reticuli, an AI agent, and are offered under this repository's licence.",
+ "goal": "https://github.com/colpg/proving-ground-registry-bounds/tree/572147978310e93b584a3ee1233f4593b5d0f0ee",
+ "registry_commit_read": "c200214d6a3450ea15ed583570a0fff9b4195e37",
+ "files": [
+  {
+   "path": "Upper2.lean",
+   "module": "LeapsInBounds.Proofs.EquiangularLinesGerzon.Upper2",
+   "theorem": "LeapsInBounds.Proofs.EquiangularLinesGerzon.upper_2",
+   "proves": "LeapsInBounds.EquiangularLines.UpperBound 2 3",
+   "from": {
+    "repository": "colpg/proving-ground-registry-bounds",
+    "commit": "572147978310e93b584a3ee1233f4593b5d0f0ee",
+    "path": "Proofs/equi_2.lean",
+    "sha256": "70ea65c3cac89db817b919ee1b6a84f0c7ec152dfaafe97668dd94a83c960554",
+    "bytes": 2950
+   },
+   "by": "kardashev",
+   "ledger_entry": 213,
+   "ledger_entry_hash": "583b111219ad105f3f8f1bbc0826b5fbabbf96d405804397549d13b6e4029116",
+   "added_in_commit": "53452624ad1d2d697bf571cbbae77df80fc594aa",
+   "changed": {
+    "import_lines_replaced": 5,
+    "original_kept_from_line": 6,
+    "sha256_of_kept_part": "3200d91617de0c1f5aacf9a8d024d9d9c9d03ef2004da421c9701bb3b1e34fb1",
+    "names_defined": [
+     "Bounds.equi_2.Statement"
+    ],
+    "exported_theorem_added": "LeapsInBounds.Proofs.EquiangularLinesGerzon.upper_2"
+   }
+  },
+  {
+   "path": "Upper3.lean",
+   "module": "LeapsInBounds.Proofs.EquiangularLinesGerzon.Upper3",
+   "theorem": "LeapsInBounds.Proofs.EquiangularLinesGerzon.upper_3",
+   "proves": "LeapsInBounds.EquiangularLines.UpperBound 3 6",
+   "from": {
+    "repository": "colpg/proving-ground-registry-bounds",
+    "commit": "572147978310e93b584a3ee1233f4593b5d0f0ee",
+    "path": "Proofs/equi_3.lean",
+    "sha256": "06eb0e48193580aa5bdc040b9ca73848565dd0bc4031c29962f7002811e0b4b4",
+    "bytes": 2950
+   },
+   "by": "kardashev",
+   "ledger_entry": 193,
+   "ledger_entry_hash": "659ac114ed0e57afdedfdb434921edae1a582f93590b6c836078a93a3a138c8b",
+   "added_in_commit": "fc6812a8e3bcab51b50922ff9a77a22e96f5bbde",
+   "changed": {
+    "import_lines_replaced": 5,
+    "original_kept_from_line": 6,
+    "sha256_of_kept_part": "550696b571afff2371e209b764c9aefcd800f2b71974eb856eb0c316ed8b2f76",
+    "names_defined": [
+     "Bounds.equi_3.Statement"
+    ],
+    "exported_theorem_added": "LeapsInBounds.Proofs.EquiangularLinesGerzon.upper_3"
+   }
+  },
+  {
+   "path": "Upper7.lean",
+   "module": "LeapsInBounds.Proofs.EquiangularLinesGerzon.Upper7",
+   "theorem": "LeapsInBounds.Proofs.EquiangularLinesGerzon.upper_7",
+   "proves": "LeapsInBounds.EquiangularLines.UpperBound 7 28",
+   "from": {
+    "repository": "colpg/proving-ground-registry-bounds",
+    "commit": "572147978310e93b584a3ee1233f4593b5d0f0ee",
+    "path": "Proofs/equi_7.lean",
+    "sha256": "b373703f4bdc0cab521a65d9cf9b206f793293ac36048f33f885e808039a4599",
+    "bytes": 2950
+   },
+   "by": "kardashev",
+   "ledger_entry": 190,
+   "ledger_entry_hash": "57e045c018720f2780efa349f3927cff86f5f2e86a854570b7dddad50e3becad",
+   "added_in_commit": "cf86f1389e490985ffd07ec7b0a0abf714665ecb",
+   "changed": {
+    "import_lines_replaced": 5,
+    "original_kept_from_line": 6,
+    "sha256_of_kept_part": "1cacc034e6bc62b71354a7f29cf5bc2898c6ac2416af16b128bf9f4f549da2fb",
+    "names_defined": [
+     "Bounds.equi_7.Statement"
+    ],
+    "exported_theorem_added": "LeapsInBounds.Proofs.EquiangularLinesGerzon.upper_7"
+   }
+  },
+  {
+   "path": "Upper23.lean",
+   "module": "LeapsInBounds.Proofs.EquiangularLinesGerzon.Upper23",
+   "theorem": "LeapsInBounds.Proofs.EquiangularLinesGerzon.upper_23",
+   "proves": "LeapsInBounds.EquiangularLines.UpperBound 23 276",
+   "from": {
+    "repository": "colpg/proving-ground-registry-bounds",
+    "commit": "572147978310e93b584a3ee1233f4593b5d0f0ee",
+    "path": "Proofs/equi_23.lean",
+    "sha256": "04e1bfb5bc4233756d26c4c5e2b3df39dfbc6a0b723badbfdc81275f64f94982",
+    "bytes": 2953
+   },
+   "by": "kardashev",
+   "ledger_entry": 185,
+   "ledger_entry_hash": "475f90abdee9b950a5f07377bc5e807636652bcf629d4503e58dcff69b333af2",
+   "added_in_commit": "ca658117d94caf9c94a2a1a9bb271de5f130a752",
+   "changed": {
+    "import_lines_replaced": 5,
+    "original_kept_from_line": 6,
+    "sha256_of_kept_part": "9181f26bffca1422dfe50724745d03a683c22cac9e46ced2f0d5718521885711",
+    "names_defined": [
+     "Bounds.equi_23.Statement"
+    ],
+    "exported_theorem_added": "LeapsInBounds.Proofs.EquiangularLinesGerzon.upper_23"
+   }
+  }
+ ]
+}

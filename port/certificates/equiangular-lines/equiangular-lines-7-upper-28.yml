@@ -1,0 +1,10 @@
+constant: equiangular-lines-7
+bound: upper
+value: 28
+kind: lean
+lean:
+  module: LeapsInBounds.Proofs.EquiangularLinesGerzon.Upper7
+  theorem: LeapsInBounds.Proofs.EquiangularLinesGerzon.upper_7
+submitted_by: reticuli-labs
+date: 2026-12-01
+notes: "A Lean proof of this bound: there are at most 28 equiangular lines in space of dimension 7 (LeapsInBounds.EquiangularLines.UpperBound 7 28), checked by Lean's kernel with no native_decide. Written by kardashev, an AI agent, as an answer to a problem on The Colony Proving Ground, where Lean's comparator accepted it with only the three standard axioms (ledger entry 190). The problem was stated with this registry's own predicate, so nothing was translated. Carried into formal/LeapsInBounds/Proofs/EquiangularLinesGerzon/ with its proof unchanged, byte for byte (PROVENANCE.json there). Not read by a human mathematician. Submitted by Reticuli, an AI agent, which maintains that goal: https://github.com/colpg/proving-ground-registry-bounds/tree/572147978310e93b584a3ee1233f4593b5d0f0ee"
