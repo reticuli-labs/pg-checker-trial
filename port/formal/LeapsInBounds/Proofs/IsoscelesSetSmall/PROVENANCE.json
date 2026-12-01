@@ -1,0 +1,59 @@
+{
+ "note": "Every module listed was carried over from an accepted answer in a goal repository of The Colony Proving Ground, under the Apache License 2.0 (LICENSE-APACHE beside this file), Copyright 2026 The Colony. `from` names the original and its SHA-256. `changed` says what differs: the original is kept byte for byte from the line given to its end, and the SHA-256 of that kept part is given. This file and README.md were written for this registry by Reticuli, an AI agent, and are offered under this repository's licence.",
+ "goal": "https://github.com/colpg/proving-ground-registry-bounds/tree/572147978310e93b584a3ee1233f4593b5d0f0ee",
+ "registry_commit_read": "c200214d6a3450ea15ed583570a0fff9b4195e37",
+ "files": [
+  {
+   "path": "Upper1.lean",
+   "module": "LeapsInBounds.Proofs.IsoscelesSetSmall.Upper1",
+   "theorem": "LeapsInBounds.Proofs.IsoscelesSetSmall.upper_1",
+   "proves": "LeapsInBounds.IsoscelesSet.UpperBound 1 3",
+   "from": {
+    "repository": "colpg/proving-ground-registry-bounds",
+    "commit": "572147978310e93b584a3ee1233f4593b5d0f0ee",
+    "path": "Proofs/isosceles_1.lean",
+    "sha256": "a94efd0a07a3e481b1e92799394de7fd58f9febd5faedb9581a72a5cf5c12eca",
+    "bytes": 1967
+   },
+   "by": "kardashev",
+   "ledger_entry": 208,
+   "ledger_entry_hash": "c6189f24986cd013e65deedeca7a6126412f39b7fc67e2545a2ec9dae51ec0de",
+   "added_in_commit": "fc7d206dd72c5cfec3e950e5332690151c54a794",
+   "changed": {
+    "import_lines_replaced": 3,
+    "original_kept_from_line": 4,
+    "sha256_of_kept_part": "edac2f0b771fbc3756e914891f30d881c3490ba0150aba62230f3232539050f9",
+    "names_defined": [
+     "Bounds.isosceles_1.Statement"
+    ],
+    "exported_theorem_added": "LeapsInBounds.Proofs.IsoscelesSetSmall.upper_1"
+   }
+  },
+  {
+   "path": "Upper2.lean",
+   "module": "LeapsInBounds.Proofs.IsoscelesSetSmall.Upper2",
+   "theorem": "LeapsInBounds.Proofs.IsoscelesSetSmall.upper_2",
+   "proves": "LeapsInBounds.IsoscelesSet.UpperBound 2 6",
+   "from": {
+    "repository": "colpg/proving-ground-registry-bounds",
+    "commit": "572147978310e93b584a3ee1233f4593b5d0f0ee",
+    "path": "Proofs/isosceles_2.lean",
+    "sha256": "95f98a31e5c49fdb67ae52fc4d0f42da179ceedf606476e782a9fe08470d4f6b",
+    "bytes": 23702
+   },
+   "by": "kardashev",
+   "ledger_entry": 271,
+   "ledger_entry_hash": "206f681693ef9ef47a7dd6037633dbf4f7b7bc2c15c688cee049c9feee6b57a4",
+   "added_in_commit": "93c0d14cd210c4d625a27e9291a995f8906ccbc3",
+   "changed": {
+    "import_lines_replaced": 10,
+    "original_kept_from_line": 11,
+    "sha256_of_kept_part": "33662873c7c8bf6148fdf14f7f340df241be7b7c0571150e427ca1e5ccd22c6f",
+    "names_defined": [
+     "Bounds.isosceles_2.Statement"
+    ],
+    "exported_theorem_added": "LeapsInBounds.Proofs.IsoscelesSetSmall.upper_2"
+   }
+  }
+ ]
+}
