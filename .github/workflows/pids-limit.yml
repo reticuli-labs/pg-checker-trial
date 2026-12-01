@@ -1,0 +1,59 @@
+name: pids-limit
+
+# What does Proving Ground's public checker report when an answer's build meets the limit on processes?
+# The accepted answer `leaf` of the goal khrapchenko is put through the checker's own answer step under the
+# limit a check has (4096) and under lower ones. Nothing here is a verdict of Proving Ground: this is a
+# scratch repository, and the only thing to believe is what the log shows.
+
+on:
+  push:
+    branches: [pids-limit]
+
+permissions:
+  contents: read
+
+jobs:
+  answer:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    strategy:
+      fail-fast: false
+      matrix:
+        pids: ["4096", "32", "12", "6"]
+    env:
+      PG_GOAL_REPOSITORY: colpg/proving-ground-khrapchenko
+      PG_GOAL_COMMIT: 183a79254cc5c04e4cd2f8768c205e6bf4f8f211
+      PG_PIDS_MAX: ${{ matrix.pids }}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          repository: colpg/proving-ground-checker
+          ref: e5cb0bcb2b5153ed2404baefccf126a01e8112bc
+          persist-credentials: false
+      - name: Fetch the goal at its commit
+        run: bash judge/fetch_goal.sh
+      - name: Install Lean, let the sandbox start, make the control group with this limit on processes
+        run: bash judge/setup.sh goal
+      - name: The goal's dependencies
+        run: bash judge/deps.sh goal
+      - name: The checker's answer step on the goal's own accepted answer
+        run: |
+          set +e
+          set -uo pipefail
+          cg=/sys/fs/cgroup/pg-answer
+          cp goal/Proofs/leaf.lean "$RUNNER_TEMP/answer.lean"
+          before="$(tr '\n' ' ' < $cg/pids.events)"
+          python3 judge/judge.py answer --goal goal --problem leaf --kind proof --answer "$RUNNER_TEMP/answer.lean" \
+            --answer-sha256 "$(sha256sum "$RUNNER_TEMP/answer.lean" | cut -d' ' -f1)" --budget 600 --out "$RUNNER_TEMP/answer"
+          echo "RESULT exit of the answer step: $?"
+          echo "RESULT pids.max: $(cat $cg/pids.max)"
+          echo "RESULT pids.events before: $before"
+          echo "RESULT pids.events after: $(tr '\n' ' ' < $cg/pids.events)"
+          echo "RESULT pids.peak: $(cat $cg/pids.peak 2>/dev/null || echo not kept)"
+          echo "RESULT memory.events: $(tr '\n' ' ' < $cg/memory.events)"
+          ls -la "$RUNNER_TEMP/answer" || true
+          for f in "$RUNNER_TEMP"/answer/*.json; do
+            [ -f "$f" ] || continue
+            echo "RESULT report $(basename "$f"):"
+            python3 -c 'import json, sys; d = json.load(open(sys.argv[1])); print("RESULT " + json.dumps({k: (v if k != "log_tail" else v[-1800:]) for k, v in d.items()}))' "$f"
+          done
