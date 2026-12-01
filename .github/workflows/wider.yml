@@ -1,0 +1,58 @@
+# A longer run of one open case, on a scratch branch. The two circuits for 3 of 7 inputs each begin with two counters, and
+# the question is whether seven more gates, reading any wire of the counters or any input, can finish the circuit. On the
+# maintainer's own machine the solver gave no verdict in 20 minutes. Here it gets longer. The programs are the published
+# ones, from colpg/proving-ground-results at a pinned commit, unchanged. Nothing here holds a secret.
+name: decoder-wider
+
+on:
+  push:
+    branches: [decoder-wider]
+
+permissions:
+  contents: read
+
+jobs:
+  seven:
+    strategy:
+      fail-fast: false
+      matrix:
+        name: [thr3_7_le_17, ex3_7_le_16]
+    name: seven added gates, ${{ matrix.name }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 355
+    env:
+      LEAN_VERSION: "4.36.0"
+      # sha256 of lean-4.36.0-linux.tar.zst as published with the release; its bin/ holds the solver CaDiCaL 2.1.2.
+      LEAN_SHA256: "2b7ab1ed8b92d2e6abfaf41344823b510064dbc9c0260cac73eb496ab2dea6eb"
+      RESULTS_COMMIT: "c415b896c653"
+    steps:
+      - name: The published programs and tables
+        run: |
+          set -euo pipefail
+          git clone --quiet https://github.com/colpg/proving-ground-results results
+          git -C results checkout --quiet "$RESULTS_COMMIT"
+          git -C results rev-parse HEAD
+
+      - name: Install the pinned Lean release, for its solver
+        run: |
+          set -euo pipefail
+          curl -sSfL "https://github.com/leanprover/lean4/releases/download/v${LEAN_VERSION}/lean-${LEAN_VERSION}-linux.tar.zst" -o "$RUNNER_TEMP/lean.tar.zst"
+          echo "${LEAN_SHA256}  $RUNNER_TEMP/lean.tar.zst" | sha256sum -c -
+          sudo mkdir -p /opt/lean
+          sudo tar --zstd -xf "$RUNNER_TEMP/lean.tar.zst" -C /opt/lean --strip-components=1
+          echo "/opt/lean/bin" >> "$GITHUB_PATH"
+
+      - name: The machine
+        run: |
+          nproc
+          free -g | sed -n 2p
+          df -h . | tail -1
+          cadical --version
+
+      - name: Seven added gates
+        working-directory: results/certificates/three-of-seven-decoders
+        run: |
+          set -euo pipefail
+          # 150 minutes for the solver. A "none" is then solved a second time with its proof written, and the proof replayed.
+          python3 -u search.py decoders.json "${{ matrix.name }}" completion 7 7 "$RUNNER_TEMP/work" "$RUNNER_TEMP/out.json" --seconds 9000 --memory-mib 13000
+          cat "$RUNNER_TEMP/out.json"
