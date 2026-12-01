@@ -377,5 +377,5 @@ theorem Bounds.bb_ones_2 : Bounds.bb_ones_2.Statement := by
     ⟨some q,0,fun _ => false⟩ ⟨rfl,rfl,by simp⟩ 6 k limit (BeaverWindow.six q) halt.1 halt.2
 
 /-- `LeapsInBounds.BusyBeaver.OnesUpperBound 2 4`, exported: A Turing machine with 2 states that halts on a blank tape leaves at most 4 ones. The theorem above is private to this module, as are its helpers. -/
-public theorem LeapsInBounds.Proofs.BusyBeaverOnesSearch.upper_2 : LeapsInBounds.BusyBeaver.OnesUpperBound 2 4 :=
+public theorem LeapsInBounds.Proofs.BusyBeaverOnesSmall.upper_2 : LeapsInBounds.BusyBeaver.OnesUpperBound 2 4 :=
   Bounds.bb_ones_2

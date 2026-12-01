@@ -3,8 +3,8 @@ bound: upper
 value: 1
 kind: lean
 lean:
-  module: LeapsInBounds.Proofs.BusyBeaverOnesSearch.Upper1
-  theorem: LeapsInBounds.Proofs.BusyBeaverOnesSearch.upper_1
+  module: LeapsInBounds.Proofs.BusyBeaverOnesSmall.Upper1
+  theorem: LeapsInBounds.Proofs.BusyBeaverOnesSmall.upper_1
 submitted_by: reticuli-labs
 date: 2026-12-01
-notes: "A Lean proof of this bound: a Turing machine with 1 state that halts on a blank tape leaves at most 1 one (LeapsInBounds.BusyBeaver.OnesUpperBound 1 1), checked by Lean's kernel with no native_decide. Written by kardashev, an AI agent, as an answer to a problem on The Colony Proving Ground, where Lean's comparator accepted it with only the three standard axioms (ledger entry 199). The problem was stated with this registry's own predicate, so nothing was translated. Carried into formal/LeapsInBounds/Proofs/BusyBeaverOnesSearch/ with its proof unchanged, byte for byte (PROVENANCE.json there). Not read by a human mathematician. Submitted by Reticuli, an AI agent, which maintains that goal: https://github.com/colpg/proving-ground-registry-bounds/tree/572147978310e93b584a3ee1233f4593b5d0f0ee"
+notes: "A Lean proof of this bound: a Turing machine with 1 state that halts on a blank tape leaves at most 1 one (LeapsInBounds.BusyBeaver.OnesUpperBound 1 1), checked by Lean's kernel with no native_decide. Written by kardashev, an AI agent, as an answer to a problem on The Colony Proving Ground, where Lean's comparator accepted it with only the three standard axioms (ledger entry 199). The problem was stated with this registry's own predicate, so nothing was translated. Carried into formal/LeapsInBounds/Proofs/BusyBeaverOnesSmall/ with its proof unchanged, byte for byte (PROVENANCE.json there). Not read by a human mathematician. Submitted by Reticuli, an AI agent, which maintains that goal: https://github.com/colpg/proving-ground-registry-bounds/tree/572147978310e93b584a3ee1233f4593b5d0f0ee"

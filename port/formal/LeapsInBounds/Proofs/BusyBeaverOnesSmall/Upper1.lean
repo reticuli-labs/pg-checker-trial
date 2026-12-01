@@ -102,5 +102,5 @@ theorem Bounds.bb_ones_1 : Bounds.bb_ones_1.Statement := by
     simp [Machine.run,Machine.step,hδ,Function.update_of_ne ni] at hi
 
 /-- `LeapsInBounds.BusyBeaver.OnesUpperBound 1 1`, exported: A Turing machine with 1 state that halts on a blank tape leaves at most 1 one. The theorem above is private to this module, as are its helpers. -/
-public theorem LeapsInBounds.Proofs.BusyBeaverOnesSearch.upper_1 : LeapsInBounds.BusyBeaver.OnesUpperBound 1 1 :=
+public theorem LeapsInBounds.Proofs.BusyBeaverOnesSmall.upper_1 : LeapsInBounds.BusyBeaver.OnesUpperBound 1 1 :=
   Bounds.bb_ones_1

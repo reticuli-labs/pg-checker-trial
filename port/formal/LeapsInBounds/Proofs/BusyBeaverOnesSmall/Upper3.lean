@@ -2982,5 +2982,5 @@ theorem Bounds.threeOnesOfShift (upper : Bounds.bb_shift_3.Statement) : Bounds.b
 theorem Bounds.bb_ones_3 : Bounds.bb_ones_3.Statement := Bounds.threeOnesOfShift Bounds.bb_shift_3
 
 /-- `LeapsInBounds.BusyBeaver.OnesUpperBound 3 6`, exported: A Turing machine with 3 states that halts on a blank tape leaves at most 6 ones. The theorem above is private to this module, as are its helpers. -/
-public theorem LeapsInBounds.Proofs.BusyBeaverOnesSearch.upper_3 : LeapsInBounds.BusyBeaver.OnesUpperBound 3 6 :=
+public theorem LeapsInBounds.Proofs.BusyBeaverOnesSmall.upper_3 : LeapsInBounds.BusyBeaver.OnesUpperBound 3 6 :=
   Bounds.bb_ones_3
