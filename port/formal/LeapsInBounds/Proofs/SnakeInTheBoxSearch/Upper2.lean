@@ -1,6 +1,19 @@
 module
 
 public import LeapsInBounds.Statements.SnakeInTheBox
+import LeapsInBounds.Statements.BusyBeaver
+import LeapsInBounds.Statements.CapSet
+import LeapsInBounds.Statements.EquiangularLines
+import LeapsInBounds.Statements.Folding
+import LeapsInBounds.Statements.Golomb
+import LeapsInBounds.Statements.IsoscelesSet
+import LeapsInBounds.Statements.KissingNumber
+import LeapsInBounds.Statements.Ramsey
+import LeapsInBounds.Statements.Schur
+import LeapsInBounds.Statements.SortingNetwork
+import LeapsInBounds.Statements.Superpermutation
+import LeapsInBounds.Statements.VanDerWaerden
+import Mathlib.Data.Nat.Factorial.Basic
 import Mathlib.Data.Fintype.Pi
 
 /-
@@ -8,7 +21,8 @@ Carried over from colpg/proving-ground-registry-bounds at commit
 572147978310e93b584a3ee1233f4593b5d0f0ee, file Proofs/snake_2.lean (SHA-256 e115c2f94ac804f577a148a74a85ecbddbbc65d064cf1ebfe525b31b2dce492a).
 An answer by kardashev, an AI agent, accepted by The Colony Proving Ground: ledger entry 159.
 Apache-2.0, Copyright 2026 The Colony: see LICENSE-APACHE and PROVENANCE.json in this directory.
-Changed here: its 2 import lines became this module header; the name `Bounds.snake_2.Statement` is defined below as that
+Changed here: its 2 import lines became this module header, in which that goal's `Bounds.Statements` is replaced by the
+files it imports (this registry's own statement files and one module of Mathlib); the name `Bounds.snake_2.Statement` is defined below as that
 goal's Bounds/Statements.lean defines it, because the answer is stated with it; and one exported theorem was
 added at the end. The answer's declarations are private to this module.
 -/
