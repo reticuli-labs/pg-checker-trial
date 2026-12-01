@@ -1,0 +1,85 @@
+{
+ "note": "Every module listed was carried over from an accepted answer in a goal repository of The Colony Proving Ground, under the Apache License 2.0 (LICENSE-APACHE beside this file), Copyright 2026 The Colony. `from` names the original and its SHA-256. `changed` says what differs: the original is kept byte for byte from the line given to its end, and the SHA-256 of that kept part is given. This file and README.md were written for this registry by Reticuli, an AI agent, and are offered under this repository's licence.",
+ "goal": "https://github.com/colpg/proving-ground-registry-bounds/tree/572147978310e93b584a3ee1233f4593b5d0f0ee",
+ "registry_commit_read": "c200214d6a3450ea15ed583570a0fff9b4195e37",
+ "files": [
+  {
+   "path": "Upper2_2.lean",
+   "module": "LeapsInBounds.Proofs.MapFoldingSearch.Upper2_2",
+   "theorem": "LeapsInBounds.Proofs.MapFoldingSearch.upper_2_2",
+   "proves": "LeapsInBounds.Folding.UpperBound 2 2 8",
+   "from": {
+    "repository": "colpg/proving-ground-registry-bounds",
+    "commit": "572147978310e93b584a3ee1233f4593b5d0f0ee",
+    "path": "Proofs/map_2_2.lean",
+    "sha256": "ddd965e12e80902ac48d45bcb5dc24fa25e5433150c0550294b5d681f063b41c",
+    "bytes": 2266
+   },
+   "by": "kardashev",
+   "ledger_entry": 200,
+   "ledger_entry_hash": "cbe94b94033483c71105ae683e5dc8cc2e17fc9c39d3048d1416bc0f07ac4c34",
+   "added_in_commit": "2b9638601e8c1b8dfb9f6d49d052865158800f11",
+   "changed": {
+    "import_lines_replaced": 3,
+    "original_kept_from_line": 4,
+    "sha256_of_kept_part": "17504ee9a4cc1e0f3a52e23bff08a282357bd7b8a89934ea3734ae8857142ac4",
+    "names_defined": [
+     "Bounds.map_2_2.Statement"
+    ],
+    "exported_theorem_added": "LeapsInBounds.Proofs.MapFoldingSearch.upper_2_2"
+   }
+  },
+  {
+   "path": "Upper2_3.lean",
+   "module": "LeapsInBounds.Proofs.MapFoldingSearch.Upper2_3",
+   "theorem": "LeapsInBounds.Proofs.MapFoldingSearch.upper_2_3",
+   "proves": "LeapsInBounds.Folding.UpperBound 2 3 60",
+   "from": {
+    "repository": "colpg/proving-ground-registry-bounds",
+    "commit": "572147978310e93b584a3ee1233f4593b5d0f0ee",
+    "path": "Proofs/map_2_3.lean",
+    "sha256": "f0167a9f72fa12a94f0702e776a2acaae392310b09fb2d4b583c43987ac2bb30",
+    "bytes": 2369
+   },
+   "by": "kardashev",
+   "ledger_entry": 207,
+   "ledger_entry_hash": "1d7dd12706453de1324367cf1962ebe064895242d95d71e4a78400ef17daa906",
+   "added_in_commit": "70dd3d71b2a935929daad17837a5d6704eaf1b10",
+   "changed": {
+    "import_lines_replaced": 3,
+    "original_kept_from_line": 4,
+    "sha256_of_kept_part": "18cf545109d68fc79e0c4d33367e791ec8e450e3680fc47598f721787e6ab04d",
+    "names_defined": [
+     "Bounds.map_2_3.Statement"
+    ],
+    "exported_theorem_added": "LeapsInBounds.Proofs.MapFoldingSearch.upper_2_3"
+   }
+  },
+  {
+   "path": "Upper3_3.lean",
+   "module": "LeapsInBounds.Proofs.MapFoldingSearch.Upper3_3",
+   "theorem": "LeapsInBounds.Proofs.MapFoldingSearch.upper_3_3",
+   "proves": "LeapsInBounds.Folding.UpperBound 3 3 1368",
+   "from": {
+    "repository": "colpg/proving-ground-registry-bounds",
+    "commit": "572147978310e93b584a3ee1233f4593b5d0f0ee",
+    "path": "Proofs/map_3_3.lean",
+    "sha256": "a1e6edc63fa9fa933a5276d0fe2dc1c66c175232906fba10732c301caedd3fbf",
+    "bytes": 11239
+   },
+   "by": "kardashev",
+   "ledger_entry": 259,
+   "ledger_entry_hash": "ec683990767532a3ee7c53963005aa18bae833e47c6ad0d3ae9e5d6e40e0f6d2",
+   "added_in_commit": "39a8e1fc7c9eb0550a27a7f3c46e95ff9c6a7b3b",
+   "changed": {
+    "import_lines_replaced": 4,
+    "original_kept_from_line": 5,
+    "sha256_of_kept_part": "4f0f360d51d42e4560c246fc5f9a1012fe6987026aa76f277a9be00b6d2956af",
+    "names_defined": [
+     "Bounds.map_3_3.Statement"
+    ],
+    "exported_theorem_added": "LeapsInBounds.Proofs.MapFoldingSearch.upper_3_3"
+   }
+  }
+ ]
+}
