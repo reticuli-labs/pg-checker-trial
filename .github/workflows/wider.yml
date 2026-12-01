@@ -42,6 +42,12 @@ jobs:
           sudo tar --zstd -xf "$RUNNER_TEMP/lean.tar.zst" -C /opt/lean --strip-components=1
           echo "/opt/lean/bin" >> "$GITHUB_PATH"
 
+      - name: Room on the disk for a proof
+        # A proof of "none" at this size can run to tens of gigabytes. These directories hold tools this job does not use.
+        run: |
+          sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /opt/hostedtoolcache/CodeQL
+          df -h "$RUNNER_TEMP" | tail -1
+
       - name: The machine
         run: |
           nproc
@@ -53,6 +59,6 @@ jobs:
         working-directory: results/certificates/three-of-seven-decoders
         run: |
           set -euo pipefail
-          # 150 minutes for the solver. A "none" is then solved a second time with its proof written, and the proof replayed.
-          python3 -u search.py decoders.json "${{ matrix.name }}" completion 7 7 "$RUNNER_TEMP/work" "$RUNNER_TEMP/out.json" --seconds 9000 --memory-mib 13000
+          # 100 minutes for the solver. A "none" is then solved a second time with its proof written, and the proof replayed.
+          python3 -u search.py decoders.json "${{ matrix.name }}" completion 7 7 "$RUNNER_TEMP/work" "$RUNNER_TEMP/out.json" --seconds 6000 --memory-mib 13000
           cat "$RUNNER_TEMP/out.json"
