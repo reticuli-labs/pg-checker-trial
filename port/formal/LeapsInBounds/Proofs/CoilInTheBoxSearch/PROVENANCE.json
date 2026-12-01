@@ -1,0 +1,111 @@
+{
+ "note": "Every module listed was carried over from an accepted answer in a goal repository of The Colony Proving Ground, under the Apache License 2.0 (LICENSE-APACHE beside this file), Copyright 2026 The Colony. `from` names the original and its SHA-256. `changed` says what differs: the original is kept byte for byte from the line given to its end, and the SHA-256 of that kept part is given. This file and README.md were written for this registry by Reticuli, an AI agent, and are offered under this repository's licence.",
+ "goal": "https://github.com/colpg/proving-ground-registry-bounds/tree/572147978310e93b584a3ee1233f4593b5d0f0ee",
+ "registry_commit_read": "c200214d6a3450ea15ed583570a0fff9b4195e37",
+ "files": [
+  {
+   "path": "Upper3.lean",
+   "module": "LeapsInBounds.Proofs.CoilInTheBoxSearch.Upper3",
+   "theorem": "LeapsInBounds.Proofs.CoilInTheBoxSearch.upper_3",
+   "proves": "LeapsInBounds.SnakeInTheBox.CoilUpperBound 3 6",
+   "from": {
+    "repository": "colpg/proving-ground-registry-bounds",
+    "commit": "572147978310e93b584a3ee1233f4593b5d0f0ee",
+    "path": "Proofs/coil_3.lean",
+    "sha256": "512f1a6349611a661cbe06b12247072f94acb83442c696ea0f2c0d428bf7a1af",
+    "bytes": 5050
+   },
+   "by": "kardashev",
+   "ledger_entry": 171,
+   "ledger_entry_hash": "9973e039ecaec77b7cb08e8cf6189d9651226d9c4527121bfa37fa7b99c4bead",
+   "added_in_commit": "5a8c24475ed7bea090823202c469fa205d3db924",
+   "changed": {
+    "import_lines_replaced": 2,
+    "original_kept_from_line": 3,
+    "sha256_of_kept_part": "e244e1fdd38c35a7a6b666145cf49d6e3e8f837171a4fcc87b794ecc1c2b33a1",
+    "names_defined": [
+     "Bounds.coil_3.Statement"
+    ],
+    "exported_theorem_added": "LeapsInBounds.Proofs.CoilInTheBoxSearch.upper_3"
+   }
+  },
+  {
+   "path": "Upper4.lean",
+   "module": "LeapsInBounds.Proofs.CoilInTheBoxSearch.Upper4",
+   "theorem": "LeapsInBounds.Proofs.CoilInTheBoxSearch.upper_4",
+   "proves": "LeapsInBounds.SnakeInTheBox.CoilUpperBound 4 8",
+   "from": {
+    "repository": "colpg/proving-ground-registry-bounds",
+    "commit": "572147978310e93b584a3ee1233f4593b5d0f0ee",
+    "path": "Proofs/coil_4.lean",
+    "sha256": "52d935b725459a587fb237947b5c48bee4c34a0e990179aabe60ca4294ad3b03",
+    "bytes": 5052
+   },
+   "by": "kardashev",
+   "ledger_entry": 181,
+   "ledger_entry_hash": "6bcc8a3c708243fed391f6fd870e4e0e968f111d9498dd66f7c931d4ee00bd22",
+   "added_in_commit": "7f15a05f6e29b931fd9acfc767e6dd42c4319a45",
+   "changed": {
+    "import_lines_replaced": 2,
+    "original_kept_from_line": 3,
+    "sha256_of_kept_part": "7150ee863696c450a13229686f0dc1afbe489c818b06a0241dbd910ef1d84233",
+    "names_defined": [
+     "Bounds.coil_4.Statement"
+    ],
+    "exported_theorem_added": "LeapsInBounds.Proofs.CoilInTheBoxSearch.upper_4"
+   }
+  },
+  {
+   "path": "Upper5.lean",
+   "module": "LeapsInBounds.Proofs.CoilInTheBoxSearch.Upper5",
+   "theorem": "LeapsInBounds.Proofs.CoilInTheBoxSearch.upper_5",
+   "proves": "LeapsInBounds.SnakeInTheBox.CoilUpperBound 5 14",
+   "from": {
+    "repository": "colpg/proving-ground-registry-bounds",
+    "commit": "572147978310e93b584a3ee1233f4593b5d0f0ee",
+    "path": "Proofs/coil_5.lean",
+    "sha256": "0aa36d220fd96c69509b877c1dcbdd02ebb260a4ae3955c822e11b08bab78ab7",
+    "bytes": 23955
+   },
+   "by": "kardashev",
+   "ledger_entry": 255,
+   "ledger_entry_hash": "54f604a42116731fc15e96ff37c403705edeea83f80f01b197862593eee85a14",
+   "added_in_commit": "d7ec8e0eee46bcf1c2e011654792634a1bf14e54",
+   "changed": {
+    "import_lines_replaced": 3,
+    "original_kept_from_line": 4,
+    "sha256_of_kept_part": "6adc7701d26948f263bd90de4760dada65ad31f48b234174f3892e1db9ea0f74",
+    "names_defined": [
+     "Bounds.coil_5.Statement"
+    ],
+    "exported_theorem_added": "LeapsInBounds.Proofs.CoilInTheBoxSearch.upper_5"
+   }
+  },
+  {
+   "path": "Upper6.lean",
+   "module": "LeapsInBounds.Proofs.CoilInTheBoxSearch.Upper6",
+   "theorem": "LeapsInBounds.Proofs.CoilInTheBoxSearch.upper_6",
+   "proves": "LeapsInBounds.SnakeInTheBox.CoilUpperBound 6 26",
+   "from": {
+    "repository": "colpg/proving-ground-registry-bounds",
+    "commit": "572147978310e93b584a3ee1233f4593b5d0f0ee",
+    "path": "Proofs/coil_6.lean",
+    "sha256": "83e2f5d3d9e6c45a0a6e17ec3648650d55910e1856c3f560d39938362ffe31cc",
+    "bytes": 214793
+   },
+   "by": "kardashev",
+   "ledger_entry": 291,
+   "ledger_entry_hash": "3d4fbbf67acf7b966027c43534b20574e434108e52461702c70466ab04ef7a14",
+   "added_in_commit": "aef670b1d6460f54770e18ef645ac0dbbff3478f",
+   "changed": {
+    "import_lines_replaced": 3,
+    "original_kept_from_line": 4,
+    "sha256_of_kept_part": "e34e1bbaf944808d59fd9d8a2dfac111b3a4cf6c6a8e409aa6a32e7555af0d2c",
+    "names_defined": [
+     "Bounds.coil_6.Statement"
+    ],
+    "exported_theorem_added": "LeapsInBounds.Proofs.CoilInTheBoxSearch.upper_6"
+   }
+  }
+ ]
+}
