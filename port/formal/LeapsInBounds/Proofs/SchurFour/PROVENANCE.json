@@ -5,8 +5,8 @@
  "files": [
   {
    "path": "Upper4.lean",
-   "module": "LeapsInBounds.Proofs.SchurFourSearch.Upper4",
-   "theorem": "LeapsInBounds.Proofs.SchurFourSearch.upper_4",
+   "module": "LeapsInBounds.Proofs.SchurFour.Upper4",
+   "theorem": "LeapsInBounds.Proofs.SchurFour.upper_4",
    "proves": "LeapsInBounds.Schur.UpperBound 4 44",
    "from": {
     "repository": "colpg/proving-ground-registry-bounds",
@@ -26,7 +26,7 @@
     "names_defined": [
      "Bounds.schur_4.Statement"
     ],
-    "exported_theorem_added": "LeapsInBounds.Proofs.SchurFourSearch.upper_4"
+    "exported_theorem_added": "LeapsInBounds.Proofs.SchurFour.upper_4"
    }
   }
  ]

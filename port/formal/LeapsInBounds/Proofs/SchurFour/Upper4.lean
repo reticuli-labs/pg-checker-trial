@@ -1157,5 +1157,5 @@ theorem Bounds.schur_4 : Bounds.schur_4.Statement := by
     exact k146 f no h3
 
 /-- `LeapsInBounds.Schur.UpperBound 4 44`, exported: Every colouring of 1 to 45 with 4 colours has x, y and x + y of one colour. The theorem above is private to this module, as are its helpers. -/
-public theorem LeapsInBounds.Proofs.SchurFourSearch.upper_4 : LeapsInBounds.Schur.UpperBound 4 44 :=
+public theorem LeapsInBounds.Proofs.SchurFour.upper_4 : LeapsInBounds.Schur.UpperBound 4 44 :=
   Bounds.schur_4
