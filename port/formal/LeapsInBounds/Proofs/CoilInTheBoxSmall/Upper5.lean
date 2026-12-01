@@ -603,5 +603,5 @@ theorem Bounds.coil_5 : Bounds.coil_5.Statement := by
   contradiction
 
 /-- `LeapsInBounds.SnakeInTheBox.CoilUpperBound 5 14`, exported: No coil in the 5-dimensional cube is longer than 14 edges. The theorem above is private to this module, as are its helpers. -/
-public theorem LeapsInBounds.Proofs.CoilInTheBoxSearch.upper_5 : LeapsInBounds.SnakeInTheBox.CoilUpperBound 5 14 :=
+public theorem LeapsInBounds.Proofs.CoilInTheBoxSmall.upper_5 : LeapsInBounds.SnakeInTheBox.CoilUpperBound 5 14 :=
   Bounds.coil_5

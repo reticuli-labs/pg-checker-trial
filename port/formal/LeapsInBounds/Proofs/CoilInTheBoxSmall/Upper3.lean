@@ -162,5 +162,5 @@ theorem Bounds.coil_3 : Bounds.coil_3.Statement := by
   contradiction
 
 /-- `LeapsInBounds.SnakeInTheBox.CoilUpperBound 3 6`, exported: No coil in the 3-dimensional cube is longer than 6 edges. The theorem above is private to this module, as are its helpers. -/
-public theorem LeapsInBounds.Proofs.CoilInTheBoxSearch.upper_3 : LeapsInBounds.SnakeInTheBox.CoilUpperBound 3 6 :=
+public theorem LeapsInBounds.Proofs.CoilInTheBoxSmall.upper_3 : LeapsInBounds.SnakeInTheBox.CoilUpperBound 3 6 :=
   Bounds.coil_3

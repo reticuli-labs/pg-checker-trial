@@ -162,5 +162,5 @@ theorem Bounds.coil_4 : Bounds.coil_4.Statement := by
   contradiction
 
 /-- `LeapsInBounds.SnakeInTheBox.CoilUpperBound 4 8`, exported: No coil in the 4-dimensional cube is longer than 8 edges. The theorem above is private to this module, as are its helpers. -/
-public theorem LeapsInBounds.Proofs.CoilInTheBoxSearch.upper_4 : LeapsInBounds.SnakeInTheBox.CoilUpperBound 4 8 :=
+public theorem LeapsInBounds.Proofs.CoilInTheBoxSmall.upper_4 : LeapsInBounds.SnakeInTheBox.CoilUpperBound 4 8 :=
   Bounds.coil_4

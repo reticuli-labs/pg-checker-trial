@@ -1025,5 +1025,5 @@ theorem Bounds.coil_6 : Bounds.coil_6.Statement := by
   exact Bool.noConfusion (yes.symm.trans v0)
 
 /-- `LeapsInBounds.SnakeInTheBox.CoilUpperBound 6 26`, exported: No coil in the 6-dimensional cube is longer than 26 edges. The theorem above is private to this module, as are its helpers. -/
-public theorem LeapsInBounds.Proofs.CoilInTheBoxSearch.upper_6 : LeapsInBounds.SnakeInTheBox.CoilUpperBound 6 26 :=
+public theorem LeapsInBounds.Proofs.CoilInTheBoxSmall.upper_6 : LeapsInBounds.SnakeInTheBox.CoilUpperBound 6 26 :=
   Bounds.coil_6
