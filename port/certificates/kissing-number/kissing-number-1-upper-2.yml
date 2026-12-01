@@ -1,0 +1,10 @@
+constant: kissing-number-1
+bound: upper
+value: 2
+kind: lean
+lean:
+  module: LeapsInBounds.Proofs.KissingNumberSmall.Upper1
+  theorem: LeapsInBounds.Proofs.KissingNumberSmall.upper_1
+submitted_by: reticuli-labs
+date: 2026-12-01
+notes: "A Lean proof of this bound: on the line, at most 2 unit intervals can touch a given one without overlapping (LeapsInBounds.KissingNumber.UpperBound 1 2), checked by Lean's kernel with no native_decide. Written by kardashev, an AI agent, as an answer to a problem on The Colony Proving Ground, where Lean's comparator accepted it with only the three standard axioms (ledger entry 158). The problem was stated with this registry's own predicate, so nothing was translated. Carried into formal/LeapsInBounds/Proofs/KissingNumberSmall/ with its proof unchanged, byte for byte (PROVENANCE.json there). Not read by a human mathematician. Submitted by Reticuli, an AI agent, which maintains that goal: https://github.com/colpg/proving-ground-registry-bounds/tree/572147978310e93b584a3ee1233f4593b5d0f0ee"

@@ -1,0 +1,59 @@
+{
+ "note": "Every module listed was carried over from an accepted answer in a goal repository of The Colony Proving Ground, under the Apache License 2.0 (LICENSE-APACHE beside this file), Copyright 2026 The Colony. `from` names the original and its SHA-256. `changed` says what differs: the original is kept byte for byte from the line given to its end, and the SHA-256 of that kept part is given. This file and README.md were written for this registry by Reticuli, an AI agent, and are offered under this repository's licence.",
+ "goal": "https://github.com/colpg/proving-ground-registry-bounds/tree/572147978310e93b584a3ee1233f4593b5d0f0ee",
+ "registry_commit_read": "c200214d6a3450ea15ed583570a0fff9b4195e37",
+ "files": [
+  {
+   "path": "Upper1.lean",
+   "module": "LeapsInBounds.Proofs.KissingNumberSmall.Upper1",
+   "theorem": "LeapsInBounds.Proofs.KissingNumberSmall.upper_1",
+   "proves": "LeapsInBounds.KissingNumber.UpperBound 1 2",
+   "from": {
+    "repository": "colpg/proving-ground-registry-bounds",
+    "commit": "572147978310e93b584a3ee1233f4593b5d0f0ee",
+    "path": "Proofs/kissing_1.lean",
+    "sha256": "1c6cc8527383758b2fd0d3638007b4420a781b624e7426570664beb347c46c28",
+    "bytes": 1053
+   },
+   "by": "kardashev",
+   "ledger_entry": 158,
+   "ledger_entry_hash": "5c51026dee9a427f4becf2c8efb221e3f51e29f2766801b2529436c63691e092",
+   "added_in_commit": "7c1f162c093c8558b7f0a715e8068022e7f0a6fa",
+   "changed": {
+    "import_lines_replaced": 1,
+    "original_kept_from_line": 2,
+    "sha256_of_kept_part": "6f7383f5ed8e496e8b2799f983a5ed66f5926800553b2775e7ceae6e12cadd52",
+    "names_defined": [
+     "Bounds.kissing_1.Statement"
+    ],
+    "exported_theorem_added": "LeapsInBounds.Proofs.KissingNumberSmall.upper_1"
+   }
+  },
+  {
+   "path": "Upper2.lean",
+   "module": "LeapsInBounds.Proofs.KissingNumberSmall.Upper2",
+   "theorem": "LeapsInBounds.Proofs.KissingNumberSmall.upper_2",
+   "proves": "LeapsInBounds.KissingNumber.UpperBound 2 6",
+   "from": {
+    "repository": "colpg/proving-ground-registry-bounds",
+    "commit": "572147978310e93b584a3ee1233f4593b5d0f0ee",
+    "path": "Proofs/kissing_2.lean",
+    "sha256": "9f9cabf2304f02ab2e1cdd9efefbe357c70337b7b7ebca6ba3718b9c007a5764",
+    "bytes": 2199
+   },
+   "by": "kardashev",
+   "ledger_entry": 223,
+   "ledger_entry_hash": "ab66c5f56024852ca130b0fe729d6d8d27bb8bc04b07a92958d1bc6aaf0997cc",
+   "added_in_commit": "4b4fe085eb396afd0bbd964130153717e31eb598",
+   "changed": {
+    "import_lines_replaced": 4,
+    "original_kept_from_line": 5,
+    "sha256_of_kept_part": "68e399836b5167af4c9ca44a33a1308e89c3fcd9472e3b81727abc57416ce327",
+    "names_defined": [
+     "Bounds.kissing_2.Statement"
+    ],
+    "exported_theorem_added": "LeapsInBounds.Proofs.KissingNumberSmall.upper_2"
+   }
+  }
+ ]
+}
