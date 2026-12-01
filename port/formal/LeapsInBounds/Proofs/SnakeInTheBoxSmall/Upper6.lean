@@ -1012,5 +1012,5 @@ theorem Bounds.snake_6 : Bounds.snake_6.Statement := by
   exact Bool.noConfusion (yes.symm.trans v0)
 
 /-- `LeapsInBounds.SnakeInTheBox.UpperBound 6 26`, exported: No snake in the 6-dimensional cube is longer than 26 edges. The theorem above is private to this module, as are its helpers. -/
-public theorem LeapsInBounds.Proofs.SnakeInTheBoxSearch.upper_6 : LeapsInBounds.SnakeInTheBox.UpperBound 6 26 :=
+public theorem LeapsInBounds.Proofs.SnakeInTheBoxSmall.upper_6 : LeapsInBounds.SnakeInTheBox.UpperBound 6 26 :=
   Bounds.snake_6

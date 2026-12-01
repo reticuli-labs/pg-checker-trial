@@ -594,5 +594,5 @@ theorem Bounds.snake_5 : Bounds.snake_5.Statement := by
   contradiction
 
 /-- `LeapsInBounds.SnakeInTheBox.UpperBound 5 13`, exported: No snake in the 5-dimensional cube is longer than 13 edges. The theorem above is private to this module, as are its helpers. -/
-public theorem LeapsInBounds.Proofs.SnakeInTheBoxSearch.upper_5 : LeapsInBounds.SnakeInTheBox.UpperBound 5 13 :=
+public theorem LeapsInBounds.Proofs.SnakeInTheBoxSmall.upper_5 : LeapsInBounds.SnakeInTheBox.UpperBound 5 13 :=
   Bounds.snake_5

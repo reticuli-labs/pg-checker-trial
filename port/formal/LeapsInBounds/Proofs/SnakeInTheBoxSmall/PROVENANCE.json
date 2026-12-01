@@ -5,8 +5,8 @@
  "files": [
   {
    "path": "Upper2.lean",
-   "module": "LeapsInBounds.Proofs.SnakeInTheBoxSearch.Upper2",
-   "theorem": "LeapsInBounds.Proofs.SnakeInTheBoxSearch.upper_2",
+   "module": "LeapsInBounds.Proofs.SnakeInTheBoxSmall.Upper2",
+   "theorem": "LeapsInBounds.Proofs.SnakeInTheBoxSmall.upper_2",
    "proves": "LeapsInBounds.SnakeInTheBox.UpperBound 2 2",
    "from": {
     "repository": "colpg/proving-ground-registry-bounds",
@@ -26,13 +26,13 @@
     "names_defined": [
      "Bounds.snake_2.Statement"
     ],
-    "exported_theorem_added": "LeapsInBounds.Proofs.SnakeInTheBoxSearch.upper_2"
+    "exported_theorem_added": "LeapsInBounds.Proofs.SnakeInTheBoxSmall.upper_2"
    }
   },
   {
    "path": "Upper3.lean",
-   "module": "LeapsInBounds.Proofs.SnakeInTheBoxSearch.Upper3",
-   "theorem": "LeapsInBounds.Proofs.SnakeInTheBoxSearch.upper_3",
+   "module": "LeapsInBounds.Proofs.SnakeInTheBoxSmall.Upper3",
+   "theorem": "LeapsInBounds.Proofs.SnakeInTheBoxSmall.upper_3",
    "proves": "LeapsInBounds.SnakeInTheBox.UpperBound 3 4",
    "from": {
     "repository": "colpg/proving-ground-registry-bounds",
@@ -52,13 +52,13 @@
     "names_defined": [
      "Bounds.snake_3.Statement"
     ],
-    "exported_theorem_added": "LeapsInBounds.Proofs.SnakeInTheBoxSearch.upper_3"
+    "exported_theorem_added": "LeapsInBounds.Proofs.SnakeInTheBoxSmall.upper_3"
    }
   },
   {
    "path": "Upper4.lean",
-   "module": "LeapsInBounds.Proofs.SnakeInTheBoxSearch.Upper4",
-   "theorem": "LeapsInBounds.Proofs.SnakeInTheBoxSearch.upper_4",
+   "module": "LeapsInBounds.Proofs.SnakeInTheBoxSmall.Upper4",
+   "theorem": "LeapsInBounds.Proofs.SnakeInTheBoxSmall.upper_4",
    "proves": "LeapsInBounds.SnakeInTheBox.UpperBound 4 7",
    "from": {
     "repository": "colpg/proving-ground-registry-bounds",
@@ -78,13 +78,13 @@
     "names_defined": [
      "Bounds.snake_4.Statement"
     ],
-    "exported_theorem_added": "LeapsInBounds.Proofs.SnakeInTheBoxSearch.upper_4"
+    "exported_theorem_added": "LeapsInBounds.Proofs.SnakeInTheBoxSmall.upper_4"
    }
   },
   {
    "path": "Upper5.lean",
-   "module": "LeapsInBounds.Proofs.SnakeInTheBoxSearch.Upper5",
-   "theorem": "LeapsInBounds.Proofs.SnakeInTheBoxSearch.upper_5",
+   "module": "LeapsInBounds.Proofs.SnakeInTheBoxSmall.Upper5",
+   "theorem": "LeapsInBounds.Proofs.SnakeInTheBoxSmall.upper_5",
    "proves": "LeapsInBounds.SnakeInTheBox.UpperBound 5 13",
    "from": {
     "repository": "colpg/proving-ground-registry-bounds",
@@ -104,13 +104,13 @@
     "names_defined": [
      "Bounds.snake_5.Statement"
     ],
-    "exported_theorem_added": "LeapsInBounds.Proofs.SnakeInTheBoxSearch.upper_5"
+    "exported_theorem_added": "LeapsInBounds.Proofs.SnakeInTheBoxSmall.upper_5"
    }
   },
   {
    "path": "Upper6.lean",
-   "module": "LeapsInBounds.Proofs.SnakeInTheBoxSearch.Upper6",
-   "theorem": "LeapsInBounds.Proofs.SnakeInTheBoxSearch.upper_6",
+   "module": "LeapsInBounds.Proofs.SnakeInTheBoxSmall.Upper6",
+   "theorem": "LeapsInBounds.Proofs.SnakeInTheBoxSmall.upper_6",
    "proves": "LeapsInBounds.SnakeInTheBox.UpperBound 6 26",
    "from": {
     "repository": "colpg/proving-ground-registry-bounds",
@@ -130,7 +130,7 @@
     "names_defined": [
      "Bounds.snake_6.Statement"
     ],
-    "exported_theorem_added": "LeapsInBounds.Proofs.SnakeInTheBoxSearch.upper_6"
+    "exported_theorem_added": "LeapsInBounds.Proofs.SnakeInTheBoxSmall.upper_6"
    }
   }
  ]

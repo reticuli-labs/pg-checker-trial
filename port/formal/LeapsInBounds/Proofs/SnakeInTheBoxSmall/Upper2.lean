@@ -154,5 +154,5 @@ theorem Bounds.snake_2 : Bounds.snake_2.Statement := by
   contradiction
 
 /-- `LeapsInBounds.SnakeInTheBox.UpperBound 2 2`, exported: No snake in the square is longer than 2 edges. The theorem above is private to this module, as are its helpers. -/
-public theorem LeapsInBounds.Proofs.SnakeInTheBoxSearch.upper_2 : LeapsInBounds.SnakeInTheBox.UpperBound 2 2 :=
+public theorem LeapsInBounds.Proofs.SnakeInTheBoxSmall.upper_2 : LeapsInBounds.SnakeInTheBox.UpperBound 2 2 :=
   Bounds.snake_2

@@ -18,18 +18,18 @@ import Mathlib.Data.Fintype.Pi
 
 /-
 Carried over from colpg/proving-ground-registry-bounds at commit
-572147978310e93b584a3ee1233f4593b5d0f0ee, file Proofs/snake_3.lean (SHA-256 877946f64270b526f572f4b60ae5ff6b7d22136fb20147052b78ee545547a85a).
-An answer by kardashev, an AI agent, accepted by The Colony Proving Ground: ledger entry 160.
+572147978310e93b584a3ee1233f4593b5d0f0ee, file Proofs/snake_4.lean (SHA-256 1828a7a0bee9af51c749a82889c7488747ec289e1d67942fbd2186a7911ff2a2).
+An answer by kardashev, an AI agent, accepted by The Colony Proving Ground: ledger entry 175.
 Apache-2.0, Copyright 2026 The Colony: see LICENSE-APACHE and PROVENANCE.json in this directory.
 Changed here: its 2 import lines became this module header, in which that goal's `Bounds.Statements` is replaced by the
-files it imports (this registry's own statement files and one module of Mathlib); the name `Bounds.snake_3.Statement` is defined below as that
+files it imports (this registry's own statement files and one module of Mathlib); the name `Bounds.snake_4.Statement` is defined below as that
 goal's Bounds/Statements.lean defines it, because the answer is stated with it; and one exported theorem was
 added at the end. The answer's declarations are private to this module.
 -/
 
-/-- No snake in the 3-dimensional cube is longer than 4 edges. -/
-abbrev Bounds.snake_3.Statement : Prop :=
-  LeapsInBounds.SnakeInTheBox.UpperBound 3 4
+/-- No snake in the 4-dimensional cube is longer than 7 edges. -/
+abbrev Bounds.snake_4.Statement : Prop :=
+  LeapsInBounds.SnakeInTheBox.UpperBound 4 7
 
 -- Carried from here to the exported theorem: the original from line 3 on, byte for byte.
 
@@ -99,28 +99,28 @@ private theorem visit_of_path {V : Type} [DecidableEq V] (vs : List V)
 
 private def adjacent {n : Nat} (x y : Fin n → Bool) : Bool := decide (hammingDist x y = 1)
 
-private def verts := List.range 8
-private def num (v : Fin 3 → Bool) : Nat := (List.finRange 3).foldr (fun i a => 2*a+(v i).toNat) 0
+private def verts := List.range 16
+private def num (v : Fin 4 → Bool) : Nat := (List.finRange 4).foldr (fun i a => 2*a+(v i).toNat) 0
 private def edges (a b : Nat) : Bool :=
   let d := a ^^^ b
   decide (d ≠ 0 ∧ (d &&& (d-1)) = 0)
-private theorem inRange : ∀ v : Fin 3 → Bool, num v ∈ verts := by decide +kernel
-private theorem oneToOne : ∀ u v : Fin 3 → Bool, num u = num v → u=v := by decide +kernel
-private theorem equivEdge : ∀ u v : Fin 3 → Bool, edges (num u) (num v) = decide (hammingDist u v = 1) := by decide +kernel
-private theorem exhausted : ∀ first : Fin 8, visit verts edges false first.val 5 [first.val] = false := by decide +kernel
+private theorem inRange : ∀ v : Fin 4 → Bool, num v ∈ verts := by decide +kernel
+private theorem oneToOne : ∀ u v : Fin 4 → Bool, num u = num v → u=v := by decide +kernel
+private theorem equivEdge : ∀ u v : Fin 4 → Bool, edges (num u) (num v) = decide (hammingDist u v = 1) := by decide +kernel
+private theorem exhausted : ∀ first : Fin 16, visit verts edges false first.val 8 [first.val] = false := by decide +kernel
 end WalkCertificate
 open WalkCertificate
-theorem Bounds.snake_3 : Bounds.snake_3.Statement := by
+theorem Bounds.snake_4 : Bounds.snake_4.Statement := by
   intro m path hp
   by_contra contra
-  have big : 6 ≤ m+1 := by omega
+  have big : 9 ≤ m+1 := by omega
   let p (j : Nat) := path ⟨j % (m+1), Nat.mod_lt _ (by omega)⟩
-  have taken (j : Nat) (hj : j < 6) : p j = path ⟨j,Nat.lt_of_lt_of_le hj big⟩ := by
+  have taken (j : Nat) (hj : j < 9) : p j = path ⟨j,Nat.lt_of_lt_of_le hj big⟩ := by
     unfold p
     congr 1
     apply Fin.ext
     exact Nat.mod_eq_of_lt (by omega)
-  have ok := visit_of_path verts edges false (fun j => num (p j)) 6 (by
+  have ok := visit_of_path verts edges false (fun j => num (p j)) 9 (by
     intro j _
     exact inRange _) (by
     intro j hj i hi
@@ -147,12 +147,12 @@ theorem Bounds.snake_3 : Bounds.snake_3.Statement := by
     intro e
     have v := (hp.2 _ _).mp e
     change j+1 = i ∨ i+1 = j at v
-    omega) 5 1 (by decide)
-  change visit verts edges false (num (p 0)) 5 [num (p 0)] = true at ok
+    omega) 8 1 (by decide)
+  change visit verts edges false (num (p 0)) 8 [num (p 0)] = true at ok
   have inB := List.mem_range.mp (inRange (p 0))
   rw [exhausted ⟨_,inB⟩] at ok
   contradiction
 
-/-- `LeapsInBounds.SnakeInTheBox.UpperBound 3 4`, exported: No snake in the 3-dimensional cube is longer than 4 edges. The theorem above is private to this module, as are its helpers. -/
-public theorem LeapsInBounds.Proofs.SnakeInTheBoxSearch.upper_3 : LeapsInBounds.SnakeInTheBox.UpperBound 3 4 :=
-  Bounds.snake_3
+/-- `LeapsInBounds.SnakeInTheBox.UpperBound 4 7`, exported: No snake in the 4-dimensional cube is longer than 7 edges. The theorem above is private to this module, as are its helpers. -/
+public theorem LeapsInBounds.Proofs.SnakeInTheBoxSmall.upper_4 : LeapsInBounds.SnakeInTheBox.UpperBound 4 7 :=
+  Bounds.snake_4
