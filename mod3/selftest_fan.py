@@ -41,6 +41,8 @@ RULES = {
     "alive 1": (dict(alive=(1,)), lambda n, G: all(not constant_at(G, g, x, 1) for x in range(n) if len(readers(n, G, x)) >= 2 for g in readers(n, G, x))),
     "lone-dead 0": (dict(lone_dead=(0,)), lambda n, G: all(len(readers(n, G, n + g)) <= 1 for x in range(n) if len(readers(n, G, x)) == 1 for g in readers(n, G, x) if g < len(G) - 1 and constant_at(G, g, x, 0))),
     "lone-dead 1": (dict(lone_dead=(1,)), lambda n, G: all(len(readers(n, G, n + g)) <= 1 for x in range(n) if len(readers(n, G, x)) == 1 for g in readers(n, G, x) if g < len(G) - 1 and constant_at(G, g, x, 1))),
+    "no-collide": (dict(no_collide=True), lambda n, G: not any((n + g in (a2, b2)) and ((b if a == x else a) in (a2, b2)) for x in range(n) if len(readers(n, G, x)) >= 2
+                                                              for g in readers(n, G, x) for (t, a, b) in [G[g]] for (t2, a2, b2) in G[g + 1:])),
     "no-two-once": (dict(no_two_once=True), lambda n, G: not any(a < n and b < n and len(readers(n, G, a)) == 1 and len(readers(n, G, b)) == 1 for t, a, b in G)),
 }
 

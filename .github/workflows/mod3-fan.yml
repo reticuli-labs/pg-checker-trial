@@ -31,12 +31,12 @@ jobs:
       matrix:
         include:
           - {name: "five inputs, no rules", n: 5, r: 2, s: 9, rules: "", limit: 7200}
-          - {name: "five inputs, the rules", n: 5, r: 2, s: 9, rules: "--twice --alive 1 --no-two-once --lone-dead 1", limit: 7200}
-          - {name: "five inputs, the second case", n: 5, r: 2, s: 9, rules: "--twice --alive 0,1 --no-two-once --lone-dead 1", limit: 7200}
-          - {name: "six inputs, the rules", n: 6, r: 1, s: 12, rules: "--twice --alive 1 --no-two-once --lone-dead 1", limit: 19500}
-          - {name: "six inputs, the second case", n: 6, r: 1, s: 12, rules: "--twice --alive 0,1 --no-two-once --lone-dead 1", limit: 19500}
-          - {name: "seven inputs, the rules", n: 7, r: 0, s: 15, rules: "--twice --alive 1 --no-two-once --lone-dead 1", limit: 19500}
-          - {name: "seven inputs, the second case", n: 7, r: 0, s: 15, rules: "--twice --alive 0,1 --no-two-once --lone-dead 1", limit: 19500}
+          - {name: "five inputs, the rules", n: 5, r: 2, s: 9, rules: "--twice --alive 1 --no-two-once --lone-dead 1 --no-collide", limit: 7200}
+          - {name: "five inputs, the second case", n: 5, r: 2, s: 9, rules: "--twice --alive 0,1 --no-two-once --lone-dead 1 --no-collide", limit: 7200}
+          - {name: "six inputs, the rules", n: 6, r: 1, s: 12, rules: "--twice --alive 1 --no-two-once --lone-dead 1 --no-collide", limit: 19500}
+          - {name: "six inputs, the second case", n: 6, r: 1, s: 12, rules: "--twice --alive 0,1 --no-two-once --lone-dead 1 --no-collide", limit: 19500}
+          - {name: "seven inputs, the rules", n: 7, r: 0, s: 15, rules: "--twice --alive 1 --no-two-once --lone-dead 1 --no-collide", limit: 19500}
+          - {name: "seven inputs, the second case", n: 7, r: 0, s: 15, rules: "--twice --alive 0,1 --no-two-once --lone-dead 1 --no-collide", limit: 19500}
     env:
       LEAN_VERSION: "4.36.0"
       # sha256 of lean-4.36.0-linux.tar.zst as published with the release; its bin/ holds the solver CaDiCaL 2.1.2.
@@ -68,7 +68,7 @@ jobs:
         run: |
           set -euo pipefail
           "$RUNNER_TEMP/venv/bin/python" mod3/fan.py count 4 2 6 | tee "$RUNNER_TEMP/plain.txt"
-          "$RUNNER_TEMP/venv/bin/python" mod3/fan.py count 4 2 6 --twice --alive 0,1 --no-two-once --lone-dead 0,1 | tee "$RUNNER_TEMP/ruled.txt"
+          "$RUNNER_TEMP/venv/bin/python" mod3/fan.py count 4 2 6 --twice --alive 0,1 --no-two-once --lone-dead 0,1 --no-collide | tee "$RUNNER_TEMP/ruled.txt"
           grep -q ": 26 circuits, 5 shapes" "$RUNNER_TEMP/plain.txt" && grep -q ": 26 circuits, 5 shapes" "$RUNNER_TEMP/ruled.txt"
       - name: The question
         run: |

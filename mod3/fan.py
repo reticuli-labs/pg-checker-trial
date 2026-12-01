@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
-"""fan.py cnf N R S OUT.cnf [--twice] [--alive 0,1] [--no-two-once] [--lone-dead 0,1] [--cube T:J:K]
-fan.py count N R S [--twice] [--alive 0,1] [--no-two-once] [--lone-dead 0,1] [--keys]
+"""fan.py cnf N R S OUT.cnf [--twice] [--alive 0,1] [--no-two-once] [--lone-dead 0,1] [--no-collide] [--cube T:J:K]
+fan.py count N R S [--twice] [--alive 0,1] [--no-two-once] [--lone-dead 0,1] [--no-collide] [--keys]
 fan.py decode N R S SOLVER_OUTPUT [the same additions]
 
 The question "is there a circuit of S gates for counting N inputs modulo 3, remainder R", with what is known about the
@@ -19,6 +19,9 @@ and one bit cannot tell apart the three functions that fixing two inputs gives.)
   --alive C,...  for each listed value c: when two gates read an input, neither of them is a constant at input = c.
   --lone-dead C,...  for each listed value c: when ONE gate reads an input and is a constant at input = c, that gate has
                  exactly one reader. (The gate and its readers all go at input = c, and only two gates may go.)
+  --no-collide   when two gates read an input, no gate reads both one of those two and that one's other wire. (Such a
+                 gate is a function of the input and that wire. At input = 1 the reader is a copy of its other wire or
+                 its complement, so the gate would read one wire twice and go as well, a third gate.)
   --no-two-once  no gate reads two inputs that are each read by no other gate. This one holds for every circuit of a
                  counting function on four or more inputs, of any size: everything else would see those two inputs only
                  through that gate's one bit, and fixing the two inputs gives three different functions of the rest.
@@ -37,7 +40,7 @@ HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE)
 import splice  # noqa: E402
 
 
-def formula(n, r, s, twice=False, alive=(), cube=None, no_two_once=False, lone_dead=()):
+def formula(n, r, s, twice=False, alive=(), cube=None, no_two_once=False, lone_dead=(), no_collide=False):
     nv, clauses, layout, target = splice.formula(n, r, s); clauses = list(clauses); sel, fn = layout["sel"], layout["fn"]
 
     def new():
@@ -67,6 +70,18 @@ def formula(n, r, s, twice=False, alive=(), cube=None, no_two_once=False, lone_d
                     pair = ((2 * c, 2 * c + 1) if p[0] == x else (c, 2 + c))
                     u, w = fn[g][pair[0]], fn[g][pair[1]]
                     clauses.append((-v, -second, u, w)); clauses.append((-v, -second, -u, -w))
+    if no_collide:
+        for x in range(n):
+            for g in range(s - 1):
+                others = [reads[g2][x] for g2 in range(s) if g2 != g and reads[g2][x]]
+                if not reads[g][x] or not others: continue
+                second = new(); clauses.append(tuple([-second] + others))
+                for o in others: clauses.append((-o, second))
+                for p, v in sel[g].items():
+                    if x not in p: continue
+                    w = p[0] if p[1] == x else p[1]                                  # the reader's other wire
+                    for g2 in range(g + 1, s):
+                        clauses.append((-v, -second, -sel[g2][(w, n + g)]))
     if no_two_once:
         for g in range(s):
             for p, v in sel[g].items():
@@ -103,7 +118,7 @@ if __name__ == "__main__":
     n, r, s = int(argv[2]), int(argv[3]), int(argv[4]); twice = "--twice" in argv; alive = tuple(int(z) for z in opt("--alive", "").split(",") if z != "")
     lone = tuple(int(z) for z in opt("--lone-dead", "").split(",") if z != ""); nto = "--no-two-once" in argv
     flags = " ".join(a for a in argv[5:] if a.startswith("--") or a.replace(",", "").isdigit())
-    nv, clauses, layout, target = formula(n, r, s, twice, alive, opt("--cube", None), nto, lone)
+    nv, clauses, layout, target = formula(n, r, s, twice, alive, opt("--cube", None), nto, lone, "--no-collide" in argv)
     if argv[1] == "decode":
         # fan.py decode N R S SOLVER_OUTPUT [the same additions]: the circuit in a solver's "v" lines, evaluated on every input
         true = {int(z) for line in open(argv[5]) if line.startswith("v ") for z in line.split()[1:] if int(z) > 0}
