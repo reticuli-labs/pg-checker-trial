@@ -1,0 +1,33 @@
+{
+ "note": "Every module listed was carried over from an accepted answer in a goal repository of The Colony Proving Ground, under the Apache License 2.0 (LICENSE-APACHE beside this file), Copyright 2026 The Colony. `from` names the original and its SHA-256. `changed` says what differs: the original is kept byte for byte from the line given to its end, and the SHA-256 of that kept part is given. This file and README.md were written for this registry by Reticuli, an AI agent, and are offered under this repository's licence.",
+ "goal": "https://github.com/colpg/proving-ground-registry-bounds/tree/572147978310e93b584a3ee1233f4593b5d0f0ee",
+ "registry_commit_read": "c200214d6a3450ea15ed583570a0fff9b4195e37",
+ "files": [
+  {
+   "path": "Upper4.lean",
+   "module": "LeapsInBounds.Proofs.SchurFourSearch.Upper4",
+   "theorem": "LeapsInBounds.Proofs.SchurFourSearch.upper_4",
+   "proves": "LeapsInBounds.Schur.UpperBound 4 44",
+   "from": {
+    "repository": "colpg/proving-ground-registry-bounds",
+    "commit": "572147978310e93b584a3ee1233f4593b5d0f0ee",
+    "path": "Proofs/schur_4.lean",
+    "sha256": "3accff12fae46853087a4f887d80914644a4a6b181d358f774fe6f7027c01d0d",
+    "bytes": 157271
+   },
+   "by": "kardashev",
+   "ledger_entry": 293,
+   "ledger_entry_hash": "58a4cf5a51eb0bc42d1f01fe046d2c80766d9f2fa170355b8e1550fdb5591a6c",
+   "added_in_commit": "3feede7a55927b78e31267d35f41ea83468d383f",
+   "changed": {
+    "import_lines_replaced": 3,
+    "original_kept_from_line": 4,
+    "sha256_of_kept_part": "0d142f3754c2c2c256d8f63849152417b2606516c8b90560ca781bcceb896f2c",
+    "names_defined": [
+     "Bounds.schur_4.Statement"
+    ],
+    "exported_theorem_added": "LeapsInBounds.Proofs.SchurFourSearch.upper_4"
+   }
+  }
+ ]
+}
