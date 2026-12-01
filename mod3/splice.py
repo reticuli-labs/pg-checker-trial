@@ -42,12 +42,14 @@ _CLASSES = {}
 
 
 FAMILY = os.environ.get("SPLICE_FAMILY", "mod3")   # which functions (n, r) names. "mod3": the number of true inputs leaves remainder r. "thr": at least r inputs are true.
+                  # "sym": any function of the NUMBER of true inputs, r being its list of values as bits (bit j for j true inputs).
                   # Both do not change when inputs are renamed, which is all that the formula and the splices use. Fixing an
                   # input to c turns (n, r) into (n - 1, r - c) in both, counted modulo 3 in the first only.
 
 
 def target_mask(n, r):
     if FAMILY == "thr": return sum(1 << x for x in range(1 << n) if bin(x).count("1") >= r)
+    if FAMILY == "sym": return sum(1 << x for x in range(1 << n) if (r >> bin(x).count("1")) & 1)   # r: bit j says the value when j inputs are true
     assert FAMILY == "mod3", FAMILY
     return sum(1 << x for x in range(1 << n) if bin(x).count("1") % 3 == r)
 
