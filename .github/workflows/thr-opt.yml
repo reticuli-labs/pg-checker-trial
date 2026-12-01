@@ -1,16 +1,20 @@
 name: thr-opt
 
-# Majority of five inputs (at least 3 of 5 true), circuits of two-input gates. Two questions, each asked in 240 parts
-# (by the table of the first gate and the pair of wires the second gate reads), each job taking every sixteenth:
-#   9 gates    is there a circuit? Every part must end with no circuit and a replayed proof.
-#   10 gates   every circuit, up to renaming the inputs.
+# Threshold functions of five inputs, circuits of two-input gates. Four questions, each asked in 240 parts (by the table
+# of the first gate and the pair of wires the second gate reads), a job taking every sixteenth, eighth or fourth part:
+#   at least 2 of 5, 10 gates   every circuit, up to renaming the inputs. This is the list that decides the rest.
+#   at least 2 of 5,  9 gates   expected: none.
+#   at least 3 of 5,  9 gates   every circuit. Expected: four shapes.
+#   at least 3 of 5,  8 gates   expected: none.
 # In each part a SAT solver is asked for circuits until it says there is no other. Then the formula with every circuit
 # found ruled out is refuted once more by CaDiCaL with a proof, and a checker that shares nothing with either solver
 # replays the proof. Every circuit found is evaluated on all 32 inputs.
 #
-# What it is for: fix one input of a circuit for "at least 3 of 6" to 0 and majority of five is left. If that needs 10
-# gates, a circuit of 12 gates for "at least 3 of 6" is a smallest circuit of majority of five with two gates spliced
-# in (mod3/thr.py has the argument), so the complete list decides whether one exists.
+# What it is for. Fix one input of a circuit for "at least 3 of 6" to 1 and "at least 2 of 5" is left. That needs 10
+# gates (the second question), so a circuit of 12 gates for "at least 3 of 6" is a smallest circuit of "at least 2 of
+# 5" with two gates spliced in (mod3/thr.py has the argument), and the complete list decides whether one exists. The
+# other three questions check, by solver and replayed proof, what the same argument gave one step lower: that majority
+# of five needs 9 gates and has four smallest circuits, and that "at least 2 of 5" has none of 9.
 # Nothing here is a verdict of Proving Ground. This is a scratch repository.
 
 on:
@@ -22,19 +26,56 @@ permissions:
 
 jobs:
   list:
-    name: majority of five, ${{ matrix.gates }} gates, parts ${{ matrix.job }} mod 16
+    name: at least ${{ matrix.k }} of 5, ${{ matrix.gates }} gates, parts ${{ matrix.job }} mod ${{ matrix.jobs }}
     runs-on: ubuntu-24.04
     timeout-minutes: 350
     strategy:
       fail-fast: false
       matrix:
-        gates: [9, 10]
-        job: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15]
+        include:
+          - {k: 2, gates: 10, job: 0, jobs: 16}
+          - {k: 2, gates: 10, job: 1, jobs: 16}
+          - {k: 2, gates: 10, job: 2, jobs: 16}
+          - {k: 2, gates: 10, job: 3, jobs: 16}
+          - {k: 2, gates: 10, job: 4, jobs: 16}
+          - {k: 2, gates: 10, job: 5, jobs: 16}
+          - {k: 2, gates: 10, job: 6, jobs: 16}
+          - {k: 2, gates: 10, job: 7, jobs: 16}
+          - {k: 2, gates: 10, job: 8, jobs: 16}
+          - {k: 2, gates: 10, job: 9, jobs: 16}
+          - {k: 2, gates: 10, job: 10, jobs: 16}
+          - {k: 2, gates: 10, job: 11, jobs: 16}
+          - {k: 2, gates: 10, job: 12, jobs: 16}
+          - {k: 2, gates: 10, job: 13, jobs: 16}
+          - {k: 2, gates: 10, job: 14, jobs: 16}
+          - {k: 2, gates: 10, job: 15, jobs: 16}
+          - {k: 2, gates: 9, job: 0, jobs: 8}
+          - {k: 2, gates: 9, job: 1, jobs: 8}
+          - {k: 2, gates: 9, job: 2, jobs: 8}
+          - {k: 2, gates: 9, job: 3, jobs: 8}
+          - {k: 2, gates: 9, job: 4, jobs: 8}
+          - {k: 2, gates: 9, job: 5, jobs: 8}
+          - {k: 2, gates: 9, job: 6, jobs: 8}
+          - {k: 2, gates: 9, job: 7, jobs: 8}
+          - {k: 3, gates: 9, job: 0, jobs: 8}
+          - {k: 3, gates: 9, job: 1, jobs: 8}
+          - {k: 3, gates: 9, job: 2, jobs: 8}
+          - {k: 3, gates: 9, job: 3, jobs: 8}
+          - {k: 3, gates: 9, job: 4, jobs: 8}
+          - {k: 3, gates: 9, job: 5, jobs: 8}
+          - {k: 3, gates: 9, job: 6, jobs: 8}
+          - {k: 3, gates: 9, job: 7, jobs: 8}
+          - {k: 3, gates: 8, job: 0, jobs: 4}
+          - {k: 3, gates: 8, job: 1, jobs: 4}
+          - {k: 3, gates: 8, job: 2, jobs: 4}
+          - {k: 3, gates: 8, job: 3, jobs: 4}
     env:
       LEAN_VERSION: "4.36.0"
       # sha256 of lean-4.36.0-linux.tar.zst as published with the release; its bin/ holds the solver CaDiCaL 2.1.2.
       LEAN_SHA256: "2b7ab1ed8b92d2e6abfaf41344823b510064dbc9c0260cac73eb496ab2dea6eb"
       JOB: ${{ matrix.job }}
+      JOBS: ${{ matrix.jobs }}
+      K: ${{ matrix.k }}
       GATES: ${{ matrix.gates }}
       SPLICE_FAMILY: thr
     steps:
@@ -68,11 +109,11 @@ jobs:
       - name: The parts of this job
         run: |
           set -uo pipefail
-          "$RUNNER_TEMP/venv/bin/python" -u mod3/opt_batch.py 5 3 "$GATES" "$JOB" 16 "$RUNNER_TEMP/out" --workers 3 | cut -c1-400
+          "$RUNNER_TEMP/venv/bin/python" -u mod3/opt_batch.py 5 "$K" "$GATES" "$JOB" "$JOBS" "$RUNNER_TEMP/out" --workers 3 | cut -c1-400
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
         if: ${{ always() }}
         with:
-          name: thr-5-3-${{ matrix.gates }}-job${{ matrix.job }}
+          name: thr-5-${{ matrix.k }}-${{ matrix.gates }}-job${{ matrix.job }}
           path: ${{ runner.temp }}/out
           if-no-files-found: warn
           retention-days: 30
