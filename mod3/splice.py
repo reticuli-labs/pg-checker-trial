@@ -229,14 +229,23 @@ def cube_list(n):
     return ["%d:%d:%d" % (t, j, k) for t in range(16) for k in range(n + 1) for j in range(k)]
 
 
+def sub_cubes(n, cube):
+    """A part divided again: by the table of the second gate (all sixteen) and the pair of wires the third gate reads.
+    Every circuit of three or more gates that is in the part is in exactly one of these."""
+    return ["%s:%d:%d:%d" % (cube, t2, j3, k3) for t2 in range(16) for k3 in range(n + 2) for j3 in range(k3)]
+
+
 def all_smallest(n, r, s, limit, work, cube=None, engine="cadical", certify=False):
     """Every circuit of s gates for the function, one of each shape up to renaming the inputs, in the whole question or in
     one part of it. Returns (circuits, complete, solutions, certificate). With certify, `complete` is said only after the
     formula with every circuit found ruled out was refuted by `cadical` with a proof that lrat_check.py replayed."""
     nv, clauses, layout, target = formula(n, r, s); units = []
     if cube is not None:
-        t, j, k = (int(x) for x in cube.split(":"))
+        f = [int(x) for x in cube.split(":")]; t, j, k = f[:3]; assert len(f) in (3, 6), cube
         units = [(layout["fn"][0][c] if (t >> c) & 1 else -layout["fn"][0][c],) for c in range(4)] + [(layout["sel"][1][(j, k)],)]
+        if len(f) == 6:                                                             # a part of a part: also the second gate's table and the third gate's pair
+            t2, j3, k3 = f[3:]
+            units += [(layout["fn"][1][c] if (t2 >> c) & 1 else -layout["fn"][1][c],) for c in range(4)] + [(layout["sel"][2][(j3, k3)],)]
     proj = [v for i in range(s) for v in layout["sel"][i].values()] + [v for i in range(s) for v in layout["fn"][i]]
     seen = {}; blocks = []; solved = 0; ended = False
     tag = "opt_%d_%d_%d%s" % (n, r, s, "" if cube is None else "_" + cube.replace(":", "_")); cnf = os.path.join(work, tag + ".cnf")
@@ -336,7 +345,7 @@ def main(argv):
         print("n %d r %d, %d gates%s: %d solutions, %d shapes up to renaming the inputs, %s%s, %.0f s" % (n, r, s, "" if cube is None else ", part " + cube, solved, len(circuits), "complete" if complete else "NOT complete",
               "" if cert is None else ", proof of %s steps replayed" % format(cert["proof_steps"], ","), time.time() - t0)); return
     if argv[1] == "cubes":
-        print("\n".join(cube_list(int(argv[2])))); return
+        print("\n".join(sub_cubes(int(argv[2]), opt("--under", None)) if "--under" in argv else cube_list(int(argv[2])))); return
     if argv[1] == "merge":
         # merge OUT_JSON PART_JSON...: the parts of one question put together; complete only if every part is there and complete
         out, parts = argv[2], [json.load(open(f)) for f in argv[3:]]; n, r, s = parts[0]["n"], parts[0]["r"], parts[0]["gates"]

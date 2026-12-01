@@ -2,7 +2,7 @@
 """thr.py size N K MAXGATES            the smallest number of gates for "at least K of N inputs are true", by asking 1, 2, ...
 thr.py list N K S OUT [--limit L]     circuits of S gates for it, one of each shape; complete if the solver ran dry
 thr.py tight N K                      the check of the method on a case small enough to list whole (see below)
-thr.py probe LIST_JSON N K OUT [--at C]   every way to splice two gates into each circuit of LIST_JSON that gives "at
+thr.py probe LIST_JSON N K OUT [--at C] [--first I --count M]   every way to splice two gates into each circuit of LIST_JSON that gives "at
                                       least K of N". The list is for N-1 inputs and at least K - C: what fixing the new
                                       input to C (0 unless said) leaves
 
@@ -81,8 +81,9 @@ if __name__ == "__main__":
         assert argv[1] == "probe"
         O = json.load(open(argv[2])); n, k, out = int(argv[3]), int(argv[4]), argv[5]; at = int(opt("--at", "0"))
         assert O.get("family") == "thr" and O["n"] == n - 1 and O["r"] == k - at, "the list is not for what fixing the new input to %d leaves" % at
-        got, tried = splices(n, k, [[tuple(g) for g in c] for c in O["circuits"]], at)
-        json.dump({"family": "thr", "n": n, "k": k, "new_input_fixed_to": at, "gates": O["gates"] + 2, "from": os.path.basename(argv[2]), "list_complete": O["complete"], "lower_shapes": len(O["circuits"]), "splices_tried": tried,
+        first, count = int(opt("--first", "0")), int(opt("--count", str(len(O["circuits"]))))
+        got, tried = splices(n, k, [[tuple(g) for g in c] for c in O["circuits"][first:first + count]], at)
+        json.dump({"family": "thr", "n": n, "k": k, "new_input_fixed_to": at, "gates": O["gates"] + 2, "from": os.path.basename(argv[2]), "list_complete": O["complete"], "list_certified": bool(O.get("certified")), "lower_shapes": len(O["circuits"]), "tried_from": [first, min(first + count, len(O["circuits"]))], "splices_tried": tried,
                    "found_shapes": len(got), "circuits": [{"circuit": c, "out": o} for c, o in got.values()]}, open(out, "w"), indent=1)
-        print("at least %d of %d in %d gates, from %d circuits of %d gates one input lower%s: %s splices tried, %d shapes found, %.0f s" % (
-            k, n, O["gates"] + 2, len(O["circuits"]), O["gates"], "" if O["complete"] else " (NOT a complete list)", format(tried, ","), len(got), time.time() - t0))
+        print("at least %d of %d in %d gates, from circuits %d to %d of %d of %d gates one input lower%s: %s splices tried, %d shapes found, %.0f s" % (
+            k, n, O["gates"] + 2, first, min(first + count, len(O["circuits"])), len(O["circuits"]), O["gates"], "" if O["complete"] else " (NOT a complete list)", format(tried, ","), len(got), time.time() - t0))

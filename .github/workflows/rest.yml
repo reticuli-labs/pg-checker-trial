@@ -1,0 +1,130 @@
+name: rest
+
+# The parts that earlier listing runs in this repository did not finish, asked again. Six questions about circuits of
+# two-input gates on five inputs, each "every circuit of this many gates for this function, up to renaming the inputs":
+#   thr-5-2-10     at least 2 of 5, 10 gates        sym-5-2-10     exactly 1 of 5, 10 gates
+#   mod3-opt-5-0   count is 0 modulo 3, 10 gates    thr-5-2-9      at least 2 of 5, 9 gates (expected: none)
+#   thr-5-3-9      at least 3 of 5, 9 gates         thr-5-3-8      at least 3 of 5, 8 gates (expected: none)
+# Each question was cut into 240 parts by the table of the first gate and the pair of wires the second gate reads. The
+# first runs finished most parts and were stopped while a few heavy ones were still going. rest/<name>.cubes lists what
+# is left: the heavy parts divided again, by the table of the second gate and the pair of wires the third gate reads
+# (336 smaller parts each), and the light ones as they were. mod3/rest_make.py wrote those files from the parts that
+# were finished.
+# In each part a SAT solver is asked for circuits until it says there is no other. Then the formula with every circuit
+# found ruled out is refuted once more by CaDiCaL with a proof, and a checker that shares nothing with either solver
+# replays the proof. Every circuit found is evaluated on all 32 inputs.
+# Nothing here is a verdict of Proving Ground. This is a scratch repository.
+
+on:
+  push:
+    branches: [rest]
+
+permissions:
+  contents: read
+
+jobs:
+  list:
+    name: ${{ matrix.name }}, parts ${{ matrix.job }} mod ${{ matrix.jobs }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 350
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {name: thr-5-2-10, family: thr, r: 2, gates: 10, job: 0, jobs: 16}
+          - {name: thr-5-2-10, family: thr, r: 2, gates: 10, job: 1, jobs: 16}
+          - {name: thr-5-2-10, family: thr, r: 2, gates: 10, job: 2, jobs: 16}
+          - {name: thr-5-2-10, family: thr, r: 2, gates: 10, job: 3, jobs: 16}
+          - {name: thr-5-2-10, family: thr, r: 2, gates: 10, job: 4, jobs: 16}
+          - {name: thr-5-2-10, family: thr, r: 2, gates: 10, job: 5, jobs: 16}
+          - {name: thr-5-2-10, family: thr, r: 2, gates: 10, job: 6, jobs: 16}
+          - {name: thr-5-2-10, family: thr, r: 2, gates: 10, job: 7, jobs: 16}
+          - {name: thr-5-2-10, family: thr, r: 2, gates: 10, job: 8, jobs: 16}
+          - {name: thr-5-2-10, family: thr, r: 2, gates: 10, job: 9, jobs: 16}
+          - {name: thr-5-2-10, family: thr, r: 2, gates: 10, job: 10, jobs: 16}
+          - {name: thr-5-2-10, family: thr, r: 2, gates: 10, job: 11, jobs: 16}
+          - {name: thr-5-2-10, family: thr, r: 2, gates: 10, job: 12, jobs: 16}
+          - {name: thr-5-2-10, family: thr, r: 2, gates: 10, job: 13, jobs: 16}
+          - {name: thr-5-2-10, family: thr, r: 2, gates: 10, job: 14, jobs: 16}
+          - {name: thr-5-2-10, family: thr, r: 2, gates: 10, job: 15, jobs: 16}
+          - {name: sym-5-2-10, family: sym, r: 2, gates: 10, job: 0, jobs: 12}
+          - {name: sym-5-2-10, family: sym, r: 2, gates: 10, job: 1, jobs: 12}
+          - {name: sym-5-2-10, family: sym, r: 2, gates: 10, job: 2, jobs: 12}
+          - {name: sym-5-2-10, family: sym, r: 2, gates: 10, job: 3, jobs: 12}
+          - {name: sym-5-2-10, family: sym, r: 2, gates: 10, job: 4, jobs: 12}
+          - {name: sym-5-2-10, family: sym, r: 2, gates: 10, job: 5, jobs: 12}
+          - {name: sym-5-2-10, family: sym, r: 2, gates: 10, job: 6, jobs: 12}
+          - {name: sym-5-2-10, family: sym, r: 2, gates: 10, job: 7, jobs: 12}
+          - {name: sym-5-2-10, family: sym, r: 2, gates: 10, job: 8, jobs: 12}
+          - {name: sym-5-2-10, family: sym, r: 2, gates: 10, job: 9, jobs: 12}
+          - {name: sym-5-2-10, family: sym, r: 2, gates: 10, job: 10, jobs: 12}
+          - {name: sym-5-2-10, family: sym, r: 2, gates: 10, job: 11, jobs: 12}
+          - {name: mod3-opt-5-0, family: mod3, r: 0, gates: 10, job: 0, jobs: 6}
+          - {name: mod3-opt-5-0, family: mod3, r: 0, gates: 10, job: 1, jobs: 6}
+          - {name: mod3-opt-5-0, family: mod3, r: 0, gates: 10, job: 2, jobs: 6}
+          - {name: mod3-opt-5-0, family: mod3, r: 0, gates: 10, job: 3, jobs: 6}
+          - {name: mod3-opt-5-0, family: mod3, r: 0, gates: 10, job: 4, jobs: 6}
+          - {name: mod3-opt-5-0, family: mod3, r: 0, gates: 10, job: 5, jobs: 6}
+          - {name: thr-5-2-9, family: thr, r: 2, gates: 9, job: 0, jobs: 6}
+          - {name: thr-5-2-9, family: thr, r: 2, gates: 9, job: 1, jobs: 6}
+          - {name: thr-5-2-9, family: thr, r: 2, gates: 9, job: 2, jobs: 6}
+          - {name: thr-5-2-9, family: thr, r: 2, gates: 9, job: 3, jobs: 6}
+          - {name: thr-5-2-9, family: thr, r: 2, gates: 9, job: 4, jobs: 6}
+          - {name: thr-5-2-9, family: thr, r: 2, gates: 9, job: 5, jobs: 6}
+          - {name: thr-5-3-9, family: thr, r: 3, gates: 9, job: 0, jobs: 4}
+          - {name: thr-5-3-9, family: thr, r: 3, gates: 9, job: 1, jobs: 4}
+          - {name: thr-5-3-9, family: thr, r: 3, gates: 9, job: 2, jobs: 4}
+          - {name: thr-5-3-9, family: thr, r: 3, gates: 9, job: 3, jobs: 4}
+          - {name: thr-5-3-8, family: thr, r: 3, gates: 8, job: 0, jobs: 4}
+          - {name: thr-5-3-8, family: thr, r: 3, gates: 8, job: 1, jobs: 4}
+          - {name: thr-5-3-8, family: thr, r: 3, gates: 8, job: 2, jobs: 4}
+          - {name: thr-5-3-8, family: thr, r: 3, gates: 8, job: 3, jobs: 4}
+    env:
+      LEAN_VERSION: "4.36.0"
+      # sha256 of lean-4.36.0-linux.tar.zst as published with the release; its bin/ holds the solver CaDiCaL 2.1.2.
+      LEAN_SHA256: "2b7ab1ed8b92d2e6abfaf41344823b510064dbc9c0260cac73eb496ab2dea6eb"
+      NAME: ${{ matrix.name }}
+      SPLICE_FAMILY: ${{ matrix.family }}
+      R: ${{ matrix.r }}
+      GATES: ${{ matrix.gates }}
+      JOB: ${{ matrix.job }}
+      JOBS: ${{ matrix.jobs }}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          persist-credentials: false
+      - name: Install the pinned Lean release, for its solver, and the library that finds circuits fast
+        run: |
+          set -euo pipefail
+          curl -sSfL "https://github.com/leanprover/lean4/releases/download/v${LEAN_VERSION}/lean-${LEAN_VERSION}-linux.tar.zst" -o "$RUNNER_TEMP/lean.tar.zst"
+          echo "${LEAN_SHA256}  $RUNNER_TEMP/lean.tar.zst" | sha256sum -c -
+          sudo mkdir -p /opt/lean
+          sudo tar --zstd -xf "$RUNNER_TEMP/lean.tar.zst" -C /opt/lean --strip-components=1
+          echo "/opt/lean/bin" >> "$GITHUB_PATH"
+          python3 -m venv "$RUNNER_TEMP/venv"
+          "$RUNNER_TEMP/venv/bin/pip" install -q python-sat==1.8.dev17
+      - name: Room on the disk for proofs
+        run: |
+          sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /opt/hostedtoolcache/CodeQL
+          df -h "$RUNNER_TEMP" | tail -1
+          sha256sum mod3/*.py rest/*.cubes
+      - name: Dividing a part again loses nothing - a part of a known list, whole and as its 240 smaller parts
+        env:
+          SPLICE_FAMILY: mod3
+        run: |
+          set -euo pipefail
+          "$RUNNER_TEMP/venv/bin/python" mod3/splice.py cubes 4 --under 6:0:1 > "$RUNNER_TEMP/sub.cubes"
+          "$RUNNER_TEMP/venv/bin/python" mod3/splice.py opt 4 0 7 "$RUNNER_TEMP/top.json" --cube 6:0:1 --engine pysat --certify
+          "$RUNNER_TEMP/venv/bin/python" mod3/opt_batch.py 4 0 7 0 1 "$RUNNER_TEMP/sub" --workers 4 --cubes-file "$RUNNER_TEMP/sub.cubes" | tail -1
+          python3 -c 'import glob, json, sys; top = json.load(open(sys.argv[1])); keys = set(); parts = glob.glob(sys.argv[2] + "/part_*.json"); [keys.update(json.load(open(f))["shape_keys"]) for f in parts]; assert len(parts) == 240 and top["complete"] and top["shapes"] == 20 and set(top["shape_keys"]) == keys, (len(parts), top["shapes"], len(keys)); print("the part whole: 20 shapes; its 240 smaller parts together: the same 20")' "$RUNNER_TEMP/top.json" "$RUNNER_TEMP/sub"
+      - name: The parts of this job
+        run: |
+          set -uo pipefail
+          "$RUNNER_TEMP/venv/bin/python" -u mod3/opt_batch.py 5 "$R" "$GATES" "$JOB" "$JOBS" "$RUNNER_TEMP/out" --workers 4 --cubes-file "rest/$NAME.cubes" | cut -c1-300 | tail -400
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        if: ${{ always() }}
+        with:
+          name: rest-${{ matrix.name }}-job${{ matrix.job }}
+          path: ${{ runner.temp }}/out
+          if-no-files-found: warn
+          retention-days: 30
