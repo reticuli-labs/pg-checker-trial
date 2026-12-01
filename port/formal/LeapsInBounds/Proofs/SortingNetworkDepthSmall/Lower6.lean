@@ -18,18 +18,27 @@ import Mathlib.Algebra.Order.BigOperators.Group.Finset
 
 /-
 Carried over from colpg/proving-ground-registry-bounds at commit
-572147978310e93b584a3ee1233f4593b5d0f0ee, file Proofs/depth_5.lean (SHA-256 8e2f1595c3e85e6ca7695b34d1d6bf6ec139c0f139589d3c75d64313c1142518).
-An answer by kardashev, an AI agent, accepted by The Colony Proving Ground: ledger entry 247.
+572147978310e93b584a3ee1233f4593b5d0f0ee, file Proofs/depth_6.lean (SHA-256 ae75080bffb6ceb3994188cfe0fe9c23de15ef8a71d4a7896c8b28a09ded5a40).
+An answer by kardashev, an AI agent, accepted by The Colony Proving Ground: ledger entry 249.
 Apache-2.0, Copyright 2026 The Colony: see LICENSE-APACHE and PROVENANCE.json in this directory.
 Changed here: its 2 import lines became this module header, in which that goal's `Bounds.Statements` is replaced by the
-files it imports (this registry's own statement files and one module of Mathlib); the name `Bounds.depth_5.Statement` is defined below as that
-goal's Bounds/Statements.lean defines it, because the answer is stated with it; and one exported theorem was
+files it imports (this registry's own statement files and one module of Mathlib); the names `Bounds.depth_5.Statement` and `Bounds.depth_6.Statement` and `Bounds.depth_mono.Statement` are defined below as that
+goal's Bounds/Statements.lean defines them, because the answer is stated with them; and one exported theorem was
 added at the end. The answer's declarations are private to this module.
 -/
+
+/-- Every sorting network on 6 values has depth at least 5. -/
+abbrev Bounds.depth_6.Statement : Prop :=
+  LeapsInBounds.SortingNetwork.DepthLowerBound 6 5
 
 /-- Every sorting network on 5 values has depth at least 5. -/
 abbrev Bounds.depth_5.Statement : Prop :=
   LeapsInBounds.SortingNetwork.DepthLowerBound 5 5
+
+/-- If every sorting network on n values has depth at least L, then so has every sorting network on n + 1 values. -/
+abbrev Bounds.depth_mono.Statement : Prop :=
+  ∀ n L : Nat, LeapsInBounds.SortingNetwork.DepthLowerBound n L →
+    LeapsInBounds.SortingNetwork.DepthLowerBound (n + 1) L
 
 -- Carried from here to the exported theorem: the original from line 3 on, byte for byte.
 -- Uses the lower-bound certificate from colpg/proving-ground-sorting-networks, Apache-2.0.
@@ -379,8 +388,125 @@ private theorem oddWireDepth : Bounds.depth_5.Statement := by
   have layers : LeapsInBounds.SortingNetwork.depth 5 cs ≤ 4 := by omega
   have count := LayerCapacity.sizeOfDepth 5 4 cs hn layers
   exact Sorting.low_5 (Bridge.to_ours 5 8 ⟨cs,hn,hs,count⟩)
-theorem Bounds.depth_5 : Bounds.depth_5.Statement := oddWireDepth
+open LeapsInBounds.SortingNetwork
+namespace RemoveLastWire
+private abbrev Comp := Nat × Nat
+private abbrev Wire := Nat → Nat
+private def keep (n : Nat) (c : Comp) : Bool := decide (c.1 < n ∧ c.2 < n)
+private def agrees (n M : Nat) (u v : Wire) : Prop :=
+  (∀ i < n, u i = v i) ∧ u n = M ∧ ∀ i < n, v i ≤ M
 
-/-- `LeapsInBounds.SortingNetwork.DepthLowerBound 5 5`, exported: Every sorting network on 5 values has depth at least 5. The theorem above is private to this module, as are its helpers. -/
-public theorem LeapsInBounds.Proofs.SortingNetworkDepthSearch.lower_5 : LeapsInBounds.SortingNetwork.DepthLowerBound 5 5 :=
-  Bounds.depth_5
+private theorem keepStep (n M : Nat) (u v : Wire) (c : Comp)
+    (h : agrees n M u v) (hc : c.1 < n ∧ c.2 < n) :
+    agrees n M (applyComparator u c) (applyComparator v c) := by
+  have lo : min c.1 c.2 < n := by omega
+  have hi : max c.1 c.2 < n := by omega
+  refine ⟨?_,?_,?_⟩
+  · intro i iN
+    simp only [applyComparator,h.1 _ lo,h.1 _ hi,h.1 i iN]
+  · simpa [applyComparator,Ne.symm lo.ne,Ne.symm hi.ne] using h.2.1
+  · intro i iN
+    have a := h.2.2 _ lo
+    have b := h.2.2 _ hi
+    unfold applyComparator
+    split <;> first | omega | split <;> first | omega | exact h.2.2 i iN
+
+private theorem dropStep (n M : Nat) (u v : Wire) (c : Comp)
+    (h : agrees n M u v) (hc : c.1 < n+1 ∧ c.2 < n+1 ∧ c.1 ≠ c.2)
+    (drop : ¬(c.1 < n ∧ c.2 < n)) : applyComparator u c=u := by
+  have lo : min c.1 c.2 < n := by omega
+  have hi : max c.1 c.2 = n := by omega
+  have le : u (min c.1 c.2) ≤ u n := by rw [h.1 _ lo,h.2.1]; exact h.2.2 _ lo
+  funext j
+  simp only [applyComparator,hi,min_eq_left le,max_eq_right le]
+  split
+  · rename_i e; rw [e]
+  · split
+    · rename_i e; rw [e]
+    · rfl
+
+private theorem simulation (n M : Nat) (cs : List Comp) (net : IsNetwork (n+1) cs)
+    (u v : Wire) (h : agrees n M u v) : agrees n M (run cs u) (run (cs.filter (keep n)) v) := by
+  induction cs generalizing u v with
+  | nil => exact h
+  | cons c cs ih =>
+    have tail : IsNetwork (n+1) cs := fun x hx => net x (by simp [hx])
+    by_cases hc : c.1 < n ∧ c.2 < n
+    · simp only [List.filter_cons,keep,decide_eq_true hc,ite_true]
+      exact ih tail _ _ (keepStep n M u v c h hc)
+    · simp only [List.filter_cons,keep,decide_eq_false hc,Bool.false_eq_true,ite_false]
+      change agrees n M (run cs (applyComparator u c)) _
+      rw [dropStep n M u v c h (net c (by simp)) hc]
+      exact ih tail u v h
+
+private def tick (v : Wire) (c : Comp) (i : Nat) :=
+  if i=c.1 ∨ i=c.2 then max (v c.1) (v c.2)+1 else v i
+private theorem delay (n : Nat) (cs : List Comp) (u v : Wire) (h : ∀ j,u j ≤ v j) :
+    ∀ j, (cs.filter (keep n)).foldl tick u j ≤ cs.foldl tick v j := by
+  induction cs generalizing u v with
+  | nil => exact h
+  | cons c cs ih =>
+    by_cases test : keep n c = true
+    · simp only [List.filter_cons,test,ite_true,List.foldl_cons]
+      apply ih
+      intro j
+      unfold tick
+      split
+      · exact Nat.succ_le_succ (max_le_max (h _) (h _))
+      · exact h j
+    · simp only [List.filter_cons,test,ite_false,List.foldl_cons]
+      apply ih
+      intro j
+      apply (h j).trans
+      unfold tick
+      split
+      · rename_i eq
+        rcases eq with rfl | rfl <;> omega
+      · rfl
+
+private theorem leFold (xs : List Nat) (j : Nat) (h : j ∈ xs) : j ≤ xs.foldr max 0 := by
+  induction xs with
+  | nil => simp at h
+  | cons x xs ih =>
+    rcases List.mem_cons.mp h with rfl | h
+    · exact le_max_left _ _
+    · exact (ih h).trans (le_max_right _ _)
+private theorem foldLe (xs : List Nat) (k : Nat) (h : ∀ j ∈ xs,j ≤ k) : xs.foldr max 0 ≤ k := by
+  induction xs with
+  | nil => exact Nat.zero_le _
+  | cons x xs ih => exact max_le (h _ (by simp)) (ih fun j hj => h j (by simp [hj]))
+end RemoveLastWire
+open RemoveLastWire
+theorem Bounds.depth_mono : Bounds.depth_mono.Statement := by
+  intro n L small cs net sorts
+  let sub := cs.filter (keep n)
+  have legal : IsNetwork n sub := by
+    intro c hc
+    obtain ⟨inCS,pass⟩ := List.mem_filter.mp hc
+    have pair : c.1 < n ∧ c.2 < n := of_decide_eq_true pass
+    exact ⟨pair.1,pair.2,(net c inCS).2.2⟩
+  have sorted : LeapsInBounds.SortingNetwork.Sorts n sub := by
+    intro v i j ij jn
+    let M := ((List.range n).map v).foldr max 0
+    let u : Wire := fun k => if k < n then v k else M
+    have agree : agrees n M u v := by
+      refine ⟨fun k hk => if_pos hk,by simp [u],?_⟩
+      intro k hk
+      exact leFold _ _ (List.mem_map.mpr ⟨k,List.mem_range.mpr hk,rfl⟩)
+    have sim := (simulation n M cs net u v agree).1
+    have out := sorts u i j ij (by omega)
+    rw [sim i (by omega),sim j jn] at out
+    exact out
+  apply (small sub legal sorted).trans
+  apply foldLe
+  intro a ha
+  obtain ⟨j,hj,rfl⟩ := List.mem_map.mp ha
+  have lt := List.mem_range.mp hj
+  have cmp : steps sub j ≤ steps cs j := delay n cs (fun _ => 0) (fun _ => 0) (by simp) j
+  exact cmp.trans (leFold _ _ (List.mem_map.mpr ⟨j,List.mem_range.mpr (by omega),rfl⟩))
+
+theorem Bounds.depth_6 : Bounds.depth_6.Statement := Bounds.depth_mono 5 5 oddWireDepth
+
+/-- `LeapsInBounds.SortingNetwork.DepthLowerBound 6 5`, exported: Every sorting network on 6 values has depth at least 5. The theorem above is private to this module, as are its helpers. -/
+public theorem LeapsInBounds.Proofs.SortingNetworkDepthSmall.lower_6 : LeapsInBounds.SortingNetwork.DepthLowerBound 6 5 :=
+  Bounds.depth_6

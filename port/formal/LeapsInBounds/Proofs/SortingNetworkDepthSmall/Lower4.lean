@@ -139,5 +139,5 @@ private theorem exhausted : DepthCertificate.search 4 2 (4*2) (fun _ => 0) (Dept
 theorem Bounds.depth_4 : Bounds.depth_4.Statement := DepthCertificate.lower 4 2 exhausted
 
 /-- `LeapsInBounds.SortingNetwork.DepthLowerBound 4 3`, exported: Every sorting network on 4 values has depth at least 3. The theorem above is private to this module, as are its helpers. -/
-public theorem LeapsInBounds.Proofs.SortingNetworkDepthSearch.lower_4 : LeapsInBounds.SortingNetwork.DepthLowerBound 4 3 :=
+public theorem LeapsInBounds.Proofs.SortingNetworkDepthSmall.lower_4 : LeapsInBounds.SortingNetwork.DepthLowerBound 4 3 :=
   Bounds.depth_4

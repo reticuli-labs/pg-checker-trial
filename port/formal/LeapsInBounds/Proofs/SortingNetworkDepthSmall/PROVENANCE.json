@@ -5,8 +5,8 @@
  "files": [
   {
    "path": "Lower3.lean",
-   "module": "LeapsInBounds.Proofs.SortingNetworkDepthSearch.Lower3",
-   "theorem": "LeapsInBounds.Proofs.SortingNetworkDepthSearch.lower_3",
+   "module": "LeapsInBounds.Proofs.SortingNetworkDepthSmall.Lower3",
+   "theorem": "LeapsInBounds.Proofs.SortingNetworkDepthSmall.lower_3",
    "proves": "LeapsInBounds.SortingNetwork.DepthLowerBound 3 3",
    "from": {
     "repository": "colpg/proving-ground-registry-bounds",
@@ -26,13 +26,13 @@
     "names_defined": [
      "Bounds.depth_3.Statement"
     ],
-    "exported_theorem_added": "LeapsInBounds.Proofs.SortingNetworkDepthSearch.lower_3"
+    "exported_theorem_added": "LeapsInBounds.Proofs.SortingNetworkDepthSmall.lower_3"
    }
   },
   {
    "path": "Lower4.lean",
-   "module": "LeapsInBounds.Proofs.SortingNetworkDepthSearch.Lower4",
-   "theorem": "LeapsInBounds.Proofs.SortingNetworkDepthSearch.lower_4",
+   "module": "LeapsInBounds.Proofs.SortingNetworkDepthSmall.Lower4",
+   "theorem": "LeapsInBounds.Proofs.SortingNetworkDepthSmall.lower_4",
    "proves": "LeapsInBounds.SortingNetwork.DepthLowerBound 4 3",
    "from": {
     "repository": "colpg/proving-ground-registry-bounds",
@@ -52,13 +52,13 @@
     "names_defined": [
      "Bounds.depth_4.Statement"
     ],
-    "exported_theorem_added": "LeapsInBounds.Proofs.SortingNetworkDepthSearch.lower_4"
+    "exported_theorem_added": "LeapsInBounds.Proofs.SortingNetworkDepthSmall.lower_4"
    }
   },
   {
    "path": "Lower5.lean",
-   "module": "LeapsInBounds.Proofs.SortingNetworkDepthSearch.Lower5",
-   "theorem": "LeapsInBounds.Proofs.SortingNetworkDepthSearch.lower_5",
+   "module": "LeapsInBounds.Proofs.SortingNetworkDepthSmall.Lower5",
+   "theorem": "LeapsInBounds.Proofs.SortingNetworkDepthSmall.lower_5",
    "proves": "LeapsInBounds.SortingNetwork.DepthLowerBound 5 5",
    "from": {
     "repository": "colpg/proving-ground-registry-bounds",
@@ -78,13 +78,13 @@
     "names_defined": [
      "Bounds.depth_5.Statement"
     ],
-    "exported_theorem_added": "LeapsInBounds.Proofs.SortingNetworkDepthSearch.lower_5"
+    "exported_theorem_added": "LeapsInBounds.Proofs.SortingNetworkDepthSmall.lower_5"
    }
   },
   {
    "path": "Lower6.lean",
-   "module": "LeapsInBounds.Proofs.SortingNetworkDepthSearch.Lower6",
-   "theorem": "LeapsInBounds.Proofs.SortingNetworkDepthSearch.lower_6",
+   "module": "LeapsInBounds.Proofs.SortingNetworkDepthSmall.Lower6",
+   "theorem": "LeapsInBounds.Proofs.SortingNetworkDepthSmall.lower_6",
    "proves": "LeapsInBounds.SortingNetwork.DepthLowerBound 6 5",
    "from": {
     "repository": "colpg/proving-ground-registry-bounds",
@@ -106,13 +106,13 @@
      "Bounds.depth_6.Statement",
      "Bounds.depth_mono.Statement"
     ],
-    "exported_theorem_added": "LeapsInBounds.Proofs.SortingNetworkDepthSearch.lower_6"
+    "exported_theorem_added": "LeapsInBounds.Proofs.SortingNetworkDepthSmall.lower_6"
    }
   },
   {
    "path": "Lower7.lean",
-   "module": "LeapsInBounds.Proofs.SortingNetworkDepthSearch.Lower7",
-   "theorem": "LeapsInBounds.Proofs.SortingNetworkDepthSearch.lower_7",
+   "module": "LeapsInBounds.Proofs.SortingNetworkDepthSmall.Lower7",
+   "theorem": "LeapsInBounds.Proofs.SortingNetworkDepthSmall.lower_7",
    "proves": "LeapsInBounds.SortingNetwork.DepthLowerBound 7 6",
    "from": {
     "repository": "colpg/proving-ground-registry-bounds",
@@ -132,13 +132,13 @@
     "names_defined": [
      "Bounds.depth_7.Statement"
     ],
-    "exported_theorem_added": "LeapsInBounds.Proofs.SortingNetworkDepthSearch.lower_7"
+    "exported_theorem_added": "LeapsInBounds.Proofs.SortingNetworkDepthSmall.lower_7"
    }
   },
   {
    "path": "Lower8.lean",
-   "module": "LeapsInBounds.Proofs.SortingNetworkDepthSearch.Lower8",
-   "theorem": "LeapsInBounds.Proofs.SortingNetworkDepthSearch.lower_8",
+   "module": "LeapsInBounds.Proofs.SortingNetworkDepthSmall.Lower8",
+   "theorem": "LeapsInBounds.Proofs.SortingNetworkDepthSmall.lower_8",
    "proves": "LeapsInBounds.SortingNetwork.DepthLowerBound 8 6",
    "from": {
     "repository": "colpg/proving-ground-registry-bounds",
@@ -160,7 +160,7 @@
      "Bounds.depth_8.Statement",
      "Bounds.depth_mono.Statement"
     ],
-    "exported_theorem_added": "LeapsInBounds.Proofs.SortingNetworkDepthSearch.lower_8"
+    "exported_theorem_added": "LeapsInBounds.Proofs.SortingNetworkDepthSmall.lower_8"
    }
   }
  ]

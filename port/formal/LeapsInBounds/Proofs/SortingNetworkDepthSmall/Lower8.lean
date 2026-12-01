@@ -981,5 +981,5 @@ theorem Bounds.depth_mono : Bounds.depth_mono.Statement := by
 theorem Bounds.depth_8 : Bounds.depth_8.Statement := Bounds.depth_mono 7 6 oddWireDepth
 
 /-- `LeapsInBounds.SortingNetwork.DepthLowerBound 8 6`, exported: Every sorting network on 8 values has depth at least 6. The theorem above is private to this module, as are its helpers. -/
-public theorem LeapsInBounds.Proofs.SortingNetworkDepthSearch.lower_8 : LeapsInBounds.SortingNetwork.DepthLowerBound 8 6 :=
+public theorem LeapsInBounds.Proofs.SortingNetworkDepthSmall.lower_8 : LeapsInBounds.SortingNetwork.DepthLowerBound 8 6 :=
   Bounds.depth_8

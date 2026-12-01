@@ -142,5 +142,5 @@ theorem Bounds.depth_3 : Bounds.depth_3.Statement := by
     exact (three_deep _ p1 _ p2 _ p3).trans (depth_le_append 3 [(a, b), (c, d), (e, f)] r)
 
 /-- `LeapsInBounds.SortingNetwork.DepthLowerBound 3 3`, exported: Every sorting network on 3 values has depth at least 3. The theorem above is private to this module, as are its helpers. -/
-public theorem LeapsInBounds.Proofs.SortingNetworkDepthSearch.lower_3 : LeapsInBounds.SortingNetwork.DepthLowerBound 3 3 :=
+public theorem LeapsInBounds.Proofs.SortingNetworkDepthSmall.lower_3 : LeapsInBounds.SortingNetwork.DepthLowerBound 3 3 :=
   Bounds.depth_3
