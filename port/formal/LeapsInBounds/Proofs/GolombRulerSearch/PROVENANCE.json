@@ -23,7 +23,9 @@
     "import_lines_replaced": 2,
     "original_kept_from_line": 3,
     "sha256_of_kept_part": "95415a720dc88577f913d01272d4781401703b59480c8a7533aca480ab440f2c",
-    "name_defined": "Bounds.golomb_7.Statement",
+    "names_defined": [
+     "Bounds.golomb_7.Statement"
+    ],
     "exported_theorem_added": "LeapsInBounds.Proofs.GolombRulerSearch.lower_7"
    }
   },
@@ -47,7 +49,9 @@
     "import_lines_replaced": 2,
     "original_kept_from_line": 3,
     "sha256_of_kept_part": "0866e4df1b04c9137c9ff1d77f6c6b2a9b5ac801554bd7c382c27736afd44a55",
-    "name_defined": "Bounds.golomb_8.Statement",
+    "names_defined": [
+     "Bounds.golomb_8.Statement"
+    ],
     "exported_theorem_added": "LeapsInBounds.Proofs.GolombRulerSearch.lower_8"
    }
   },
@@ -71,7 +75,9 @@
     "import_lines_replaced": 3,
     "original_kept_from_line": 4,
     "sha256_of_kept_part": "c273ccfcbb2d2019f42f5bbdea33ef89d8c2a09126537cefc022f6b9f56cd90b",
-    "name_defined": "Bounds.golomb_9.Statement",
+    "names_defined": [
+     "Bounds.golomb_9.Statement"
+    ],
     "exported_theorem_added": "LeapsInBounds.Proofs.GolombRulerSearch.lower_9"
    }
   },
@@ -95,7 +101,9 @@
     "import_lines_replaced": 3,
     "original_kept_from_line": 4,
     "sha256_of_kept_part": "55a1d8c4b503f3c3e682286b3789de710d211366b3fdedee02404d4423bbe0d6",
-    "name_defined": "Bounds.golomb_10.Statement",
+    "names_defined": [
+     "Bounds.golomb_10.Statement"
+    ],
     "exported_theorem_added": "LeapsInBounds.Proofs.GolombRulerSearch.lower_10"
    }
   },
@@ -119,7 +127,9 @@
     "import_lines_replaced": 3,
     "original_kept_from_line": 4,
     "sha256_of_kept_part": "9918d27fefea83f5b99ad5b92d31a891102d34768a8e99b0f620900fa9f70d02",
-    "name_defined": "Bounds.golomb_11.Statement",
+    "names_defined": [
+     "Bounds.golomb_11.Statement"
+    ],
     "exported_theorem_added": "LeapsInBounds.Proofs.GolombRulerSearch.lower_11"
    }
   }
