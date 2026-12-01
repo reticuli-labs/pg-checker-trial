@@ -1,0 +1,74 @@
+name: circuit-decoders
+
+# Three questions about decoders of five wires, asked of a SAT solver: is there a decoder of 8 gates for the counts
+# of groups of three inputs, coded as parity and "not all equal"? resyn/tables_build.py says which three and what a
+# yes would mean. Each question is asked in 10 parts, by the pair of wires the first gate reads. A "none" is solved a
+# second time with its proof written, and the proof is replayed by a checker that shares nothing with the solver. A
+# circuit, if one is found, is evaluated on every row before it is reported. Nothing here is a verdict of Proving Ground.
+
+on:
+  push:
+    branches: [circuit-decoders]
+
+permissions:
+  contents: read
+
+jobs:
+  ask:
+    name: ${{ matrix.label }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 330
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {label: "maj7_cc, a decoder of 8 gates, parts 0 to 4 of 10", name: maj7_cc, first: 0}
+          - {label: "maj7_cc, a decoder of 8 gates, parts 5 to 9 of 10", name: maj7_cc, first: 5}
+          - {label: "thr3_7_cc, a decoder of 8 gates, parts 0 to 4 of 10", name: thr3_7_cc, first: 0}
+          - {label: "thr3_7_cc, a decoder of 8 gates, parts 5 to 9 of 10", name: thr3_7_cc, first: 5}
+          - {label: "thr3_6_c, a decoder of 8 gates, parts 0 to 4 of 10", name: thr3_6_c, first: 0}
+          - {label: "thr3_6_c, a decoder of 8 gates, parts 5 to 9 of 10", name: thr3_6_c, first: 5}
+    env:
+      LEAN_VERSION: "4.36.0"
+      # sha256 of lean-4.36.0-linux.tar.zst as published with the release; its bin/ holds the solver CaDiCaL 2.1.2.
+      LEAN_SHA256: "2b7ab1ed8b92d2e6abfaf41344823b510064dbc9c0260cac73eb496ab2dea6eb"
+      # The tables as built on the maintainer's machine by the same program.
+      TABLES_SHA256: "ef584c34a56cd489dd9cc1de3ed21f838cdebb0e1a06aaa8dcc0016383f851e3"
+      NAME: ${{ matrix.name }}
+      FIRST: ${{ matrix.first }}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          persist-credentials: false
+      - name: Install the pinned Lean release, for its solver
+        run: |
+          set -euo pipefail
+          curl -sSfL "https://github.com/leanprover/lean4/releases/download/v${LEAN_VERSION}/lean-${LEAN_VERSION}-linux.tar.zst" -o "$RUNNER_TEMP/lean.tar.zst"
+          echo "${LEAN_SHA256}  $RUNNER_TEMP/lean.tar.zst" | sha256sum -c -
+          sudo mkdir -p /opt/lean
+          sudo tar --zstd -xf "$RUNNER_TEMP/lean.tar.zst" -C /opt/lean --strip-components=1
+          echo "/opt/lean/bin" >> "$GITHUB_PATH"
+      - name: Room on the disk for proofs
+        run: |
+          sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /opt/hostedtoolcache/CodeQL
+          df -h "$RUNNER_TEMP" | tail -1
+      - name: The three tables, each checked against its function on every input
+        run: |
+          set -euo pipefail
+          python3 resyn/tables_build.py resyn/tables.json
+          echo "${TABLES_SHA256}  resyn/tables.json" | sha256sum -c -
+          sha256sum resyn/*.py
+      - name: The formula agrees with counting
+        run: python3 resyn/selftest_resyn.py "$RUNNER_TEMP/selftest" "$RUNNER_TEMP/selftest.json" | tail -1
+      - name: A decoder of 8 gates, five parts of the ten
+        run: |
+          set -uo pipefail
+          mkdir -p "$RUNNER_TEMP/out"
+          python3 -u resyn/batch.py resyn/tables.json "$NAME" 8 8 "$FIRST" 5 10 "$RUNNER_TEMP/work" "$RUNNER_TEMP/out/${NAME}_r8_parts${FIRST}of10.json" --seconds 12000 --memory-mib 3400 --workers 4 | cut -c1-900
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        if: ${{ always() }}
+        with:
+          name: decoder-${{ matrix.name }}-first${{ matrix.first }}
+          path: ${{ runner.temp }}/out
+          if-no-files-found: warn
+          retention-days: 30
