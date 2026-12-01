@@ -5,8 +5,8 @@
  "files": [
   {
    "path": "Lower3.lean",
-   "module": "LeapsInBounds.Proofs.SuperpermutationSearch.Lower3",
-   "theorem": "LeapsInBounds.Proofs.SuperpermutationSearch.lower_3",
+   "module": "LeapsInBounds.Proofs.SuperpermutationSmall.Lower3",
+   "theorem": "LeapsInBounds.Proofs.SuperpermutationSmall.lower_3",
    "proves": "LeapsInBounds.Superpermutation.LowerBound 3 9",
    "from": {
     "repository": "colpg/proving-ground-registry-bounds",
@@ -26,13 +26,13 @@
     "names_defined": [
      "Bounds.superperm_3.Statement"
     ],
-    "exported_theorem_added": "LeapsInBounds.Proofs.SuperpermutationSearch.lower_3"
+    "exported_theorem_added": "LeapsInBounds.Proofs.SuperpermutationSmall.lower_3"
    }
   },
   {
    "path": "Lower4.lean",
-   "module": "LeapsInBounds.Proofs.SuperpermutationSearch.Lower4",
-   "theorem": "LeapsInBounds.Proofs.SuperpermutationSearch.lower_4",
+   "module": "LeapsInBounds.Proofs.SuperpermutationSmall.Lower4",
+   "theorem": "LeapsInBounds.Proofs.SuperpermutationSmall.lower_4",
    "proves": "LeapsInBounds.Superpermutation.LowerBound 4 33",
    "from": {
     "repository": "colpg/proving-ground-registry-bounds",
@@ -52,13 +52,13 @@
     "names_defined": [
      "Bounds.superperm_4.Statement"
     ],
-    "exported_theorem_added": "LeapsInBounds.Proofs.SuperpermutationSearch.lower_4"
+    "exported_theorem_added": "LeapsInBounds.Proofs.SuperpermutationSmall.lower_4"
    }
   },
   {
    "path": "Lower5.lean",
-   "module": "LeapsInBounds.Proofs.SuperpermutationSearch.Lower5",
-   "theorem": "LeapsInBounds.Proofs.SuperpermutationSearch.lower_5",
+   "module": "LeapsInBounds.Proofs.SuperpermutationSmall.Lower5",
+   "theorem": "LeapsInBounds.Proofs.SuperpermutationSmall.lower_5",
    "proves": "LeapsInBounds.Superpermutation.LowerBound 5 153",
    "from": {
     "repository": "colpg/proving-ground-registry-bounds",
@@ -78,7 +78,7 @@
     "names_defined": [
      "Bounds.superperm_5.Statement"
     ],
-    "exported_theorem_added": "LeapsInBounds.Proofs.SuperpermutationSearch.lower_5"
+    "exported_theorem_added": "LeapsInBounds.Proofs.SuperpermutationSmall.lower_5"
    }
   }
  ]

@@ -5079,5 +5079,5 @@ theorem Bounds.superperm_5 : Bounds.superperm_5.Statement := by
   exact (show 153 = Coeff2.HPV 5 + 1 from by decide) ▸ b
 
 /-- `LeapsInBounds.Superpermutation.LowerBound 5 153`, exported: Every string that contains each permutation of 5 symbols has length at least 153. The theorem above is private to this module, as are its helpers. -/
-public theorem LeapsInBounds.Proofs.SuperpermutationSearch.lower_5 : LeapsInBounds.Superpermutation.LowerBound 5 153 :=
+public theorem LeapsInBounds.Proofs.SuperpermutationSmall.lower_5 : LeapsInBounds.Superpermutation.LowerBound 5 153 :=
   Bounds.superperm_5

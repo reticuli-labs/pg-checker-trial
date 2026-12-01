@@ -339,5 +339,5 @@ theorem Bounds.superperm_4 : Bounds.superperm_4.Statement := by
   contradiction
 
 /-- `LeapsInBounds.Superpermutation.LowerBound 4 33`, exported: Every string that contains each permutation of 4 symbols has length at least 33. The theorem above is private to this module, as are its helpers. -/
-public theorem LeapsInBounds.Proofs.SuperpermutationSearch.lower_4 : LeapsInBounds.Superpermutation.LowerBound 4 33 :=
+public theorem LeapsInBounds.Proofs.SuperpermutationSmall.lower_4 : LeapsInBounds.Superpermutation.LowerBound 4 33 :=
   Bounds.superperm_4

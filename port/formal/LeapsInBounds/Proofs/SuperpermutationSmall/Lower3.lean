@@ -57,5 +57,5 @@ theorem Bounds.superperm_3 : Bounds.superperm_3.Statement := by
   exact (hs p).trans (List.infix_append_left ..)
 
 /-- `LeapsInBounds.Superpermutation.LowerBound 3 9`, exported: Every string that contains each permutation of 3 symbols has length at least 9. The theorem above is private to this module, as are its helpers. -/
-public theorem LeapsInBounds.Proofs.SuperpermutationSearch.lower_3 : LeapsInBounds.Superpermutation.LowerBound 3 9 :=
+public theorem LeapsInBounds.Proofs.SuperpermutationSmall.lower_3 : LeapsInBounds.Superpermutation.LowerBound 3 9 :=
   Bounds.superperm_3
