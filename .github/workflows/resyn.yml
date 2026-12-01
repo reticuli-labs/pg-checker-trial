@@ -1,0 +1,112 @@
+name: circuit-resyn
+
+# A search around the known circuits for six symmetric functions: is there a smaller circuit made of gates of a known
+# one and a few gates of its own? Each job asks one question, or the parts of one, of a SAT solver (resyn/resyn.py says
+# exactly what). A "none" is solved a second time with its proof written, and the proof is replayed by a checker
+# that shares nothing with the solver. A circuit, if one is found, is evaluated on every input before it is reported.
+# Nothing here is a verdict of Proving Ground. This is a scratch repository.
+
+on:
+  push:
+    branches: [circuit-resyn]
+
+permissions:
+  contents: read
+
+jobs:
+  ask:
+    name: ${{ matrix.label }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 330
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {label: "thr3_6_published, up to 6 new gates", pool: thr3_6_published, size: 12, from: 1, to: 5, r: 6, first: 0, count: 4, parts: 4, workers: 4}
+          - {label: "thr3_6_published, 7 new gates, parts 0 to 7 of 8", pool: thr3_6_published, size: 12, from: 0, to: -1, r: 7, first: 0, count: 8, parts: 8, workers: 4}
+          - {label: "thr3_6_library, up to 6 new gates", pool: thr3_6_library, size: 12, from: 1, to: 5, r: 6, first: 0, count: 4, parts: 4, workers: 4}
+          - {label: "thr3_6_library, 7 new gates, parts 0 to 7 of 8", pool: thr3_6_library, size: 12, from: 0, to: -1, r: 7, first: 0, count: 8, parts: 8, workers: 4}
+          - {label: "maj7_published, up to 6 new gates", pool: maj7_published, size: 16, from: 1, to: 5, r: 6, first: 0, count: 4, parts: 4, workers: 4}
+          - {label: "maj7_published, 7 new gates, parts 0 to 7 of 16", pool: maj7_published, size: 16, from: 0, to: -1, r: 7, first: 0, count: 8, parts: 16, workers: 3}
+          - {label: "maj7_published, 7 new gates, parts 8 to 15 of 16", pool: maj7_published, size: 16, from: 0, to: -1, r: 7, first: 8, count: 8, parts: 16, workers: 3}
+          - {label: "maj7_colonistone, up to 6 new gates", pool: maj7_colonistone, size: 16, from: 1, to: 5, r: 6, first: 0, count: 4, parts: 4, workers: 4}
+          - {label: "maj7_colonistone, 7 new gates, parts 0 to 7 of 16", pool: maj7_colonistone, size: 16, from: 0, to: -1, r: 7, first: 0, count: 8, parts: 16, workers: 3}
+          - {label: "maj7_colonistone, 7 new gates, parts 8 to 15 of 16", pool: maj7_colonistone, size: 16, from: 0, to: -1, r: 7, first: 8, count: 8, parts: 16, workers: 3}
+          - {label: "maj7_library, up to 6 new gates", pool: maj7_library, size: 16, from: 1, to: 5, r: 6, first: 0, count: 4, parts: 4, workers: 4}
+          - {label: "maj7_library, 7 new gates, parts 0 to 7 of 16", pool: maj7_library, size: 16, from: 0, to: -1, r: 7, first: 0, count: 8, parts: 16, workers: 3}
+          - {label: "maj7_library, 7 new gates, parts 8 to 15 of 16", pool: maj7_library, size: 16, from: 0, to: -1, r: 7, first: 8, count: 8, parts: 16, workers: 3}
+          - {label: "thr3_7_kardashev, up to 6 new gates", pool: thr3_7_kardashev, size: 16, from: 1, to: 5, r: 6, first: 0, count: 4, parts: 4, workers: 4}
+          - {label: "thr3_7_kardashev, 7 new gates, parts 0 to 7 of 16", pool: thr3_7_kardashev, size: 16, from: 0, to: -1, r: 7, first: 0, count: 8, parts: 16, workers: 3}
+          - {label: "thr3_7_kardashev, 7 new gates, parts 8 to 15 of 16", pool: thr3_7_kardashev, size: 16, from: 0, to: -1, r: 7, first: 8, count: 8, parts: 16, workers: 3}
+          - {label: "ex3_7_kardashev, up to 6 new gates", pool: ex3_7_kardashev, size: 15, from: 1, to: 5, r: 6, first: 0, count: 4, parts: 4, workers: 4}
+          - {label: "ex3_7_kardashev, 7 new gates, parts 0 to 7 of 16", pool: ex3_7_kardashev, size: 15, from: 0, to: -1, r: 7, first: 0, count: 8, parts: 16, workers: 3}
+          - {label: "ex3_7_kardashev, 7 new gates, parts 8 to 15 of 16", pool: ex3_7_kardashev, size: 15, from: 0, to: -1, r: 7, first: 8, count: 8, parts: 16, workers: 3}
+          - {label: "thr4_8_kardashev, up to 5 new gates", pool: thr4_8_kardashev, size: 20, from: 1, to: 4, r: 5, first: 0, count: 4, parts: 4, workers: 4}
+          - {label: "thr4_8_kardashev, 6 new gates, parts 0 to 7 of 8", pool: thr4_8_kardashev, size: 20, from: 0, to: -1, r: 6, first: 0, count: 8, parts: 8, workers: 3}
+    env:
+      LEAN_VERSION: "4.36.0"
+      # sha256 of lean-4.36.0-linux.tar.zst as published with the release; its bin/ holds the solver CaDiCaL 2.1.2.
+      LEAN_SHA256: "2b7ab1ed8b92d2e6abfaf41344823b510064dbc9c0260cac73eb496ab2dea6eb"
+      PUBLISHED_COMMIT: "451e420f3985403d6d0a520f42f4d12cedbf1495"
+      GOAL_COMMIT: "355eb89bb5e7d258972a99fabb90ac8a183a36b4"
+      # The pools as built on the maintainer's machine from the same files.
+      POOLS_SHA256: "7779ed4c2a5fd49ec3e7d0962028a06a6db8da2afcf51c70219e844a56c57255"
+      POOL: ${{ matrix.pool }}
+      SIZE: ${{ matrix.size }}
+      FROM: ${{ matrix.from }}
+      TO: ${{ matrix.to }}
+      R: ${{ matrix.r }}
+      FIRST: ${{ matrix.first }}
+      COUNT: ${{ matrix.count }}
+      PARTS: ${{ matrix.parts }}
+      WORKERS: ${{ matrix.workers }}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          persist-credentials: false
+      - name: Install the pinned Lean release, for its solver
+        run: |
+          set -euo pipefail
+          curl -sSfL "https://github.com/leanprover/lean4/releases/download/v${LEAN_VERSION}/lean-${LEAN_VERSION}-linux.tar.zst" -o "$RUNNER_TEMP/lean.tar.zst"
+          echo "${LEAN_SHA256}  $RUNNER_TEMP/lean.tar.zst" | sha256sum -c -
+          sudo mkdir -p /opt/lean
+          sudo tar --zstd -xf "$RUNNER_TEMP/lean.tar.zst" -C /opt/lean --strip-components=1
+          echo "/opt/lean/bin" >> "$GITHUB_PATH"
+      - name: Room on the disk for proofs
+        run: |
+          sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /opt/hostedtoolcache/CodeQL
+          df -h "$RUNNER_TEMP" | tail -1
+          nproc
+          free -g | sed -n 2p
+      - name: The known circuits, each from where it was published, and the pools made of them
+        # The two published circuits are fetched from their authors' repository at one commit, and the three accepted
+        # answers from the goal's repository at one commit. This repository holds none of the published circuits' gates.
+        run: |
+          set -euo pipefail
+          git init -q "$RUNNER_TEMP/published" && git -C "$RUNNER_TEMP/published" fetch -q --depth 1 https://github.com/alexanderskulikov/circuit_improvement.git "$PUBLISHED_COMMIT" && git -C "$RUNNER_TEMP/published" checkout -q FETCH_HEAD
+          git init -q "$RUNNER_TEMP/goal" && git -C "$RUNNER_TEMP/goal" fetch -q --depth 1 https://github.com/colpg/proving-ground-circuit-records.git "$GOAL_COMMIT" && git -C "$RUNNER_TEMP/goal" checkout -q FETCH_HEAD
+          python3 resyn/pools_build.py "$RUNNER_TEMP/published" "$RUNNER_TEMP/goal" resyn/colonistone_maj7.json resyn/pools.json
+          echo "${POOLS_SHA256}  resyn/pools.json" | sha256sum -c -
+          sha256sum resyn/*.py
+      - name: The formula agrees with counting
+        run: python3 resyn/selftest_resyn.py "$RUNNER_TEMP/selftest" "$RUNNER_TEMP/selftest.json" | tail -1
+      - name: The smaller numbers of new gates, one after another
+        if: ${{ matrix.to >= matrix.from }}
+        run: |
+          set -uo pipefail
+          mkdir -p "$RUNNER_TEMP/out"
+          for r in $(seq "$FROM" "$TO"); do
+            python3 -u resyn/batch.py resyn/pools.json "$POOL" "$SIZE" "$r" 0 1 1 "$RUNNER_TEMP/work_$r" "$RUNNER_TEMP/out/${POOL}_size${SIZE}_r${r}.json" --seconds 3600 --workers 1 | grep "SUMMARY\|FOUND\|^{" | cut -c1-600
+          done
+      - name: The question of this job, in its parts
+        run: |
+          set -uo pipefail
+          mkdir -p "$RUNNER_TEMP/out"
+          python3 -u resyn/batch.py resyn/pools.json "$POOL" "$SIZE" "$R" "$FIRST" "$COUNT" "$PARTS" "$RUNNER_TEMP/work_$R" "$RUNNER_TEMP/out/${POOL}_size${SIZE}_r${R}_parts${FIRST}of${PARTS}.json" --seconds 9000 --memory-mib 3400 --workers "$WORKERS" | cut -c1-900
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        if: ${{ always() }}
+        with:
+          name: resyn-${{ matrix.pool }}-r${{ matrix.r }}-first${{ matrix.first }}
+          path: ${{ runner.temp }}/out
+          if-no-files-found: warn
+          retention-days: 30
