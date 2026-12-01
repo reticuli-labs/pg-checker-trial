@@ -1,24 +1,24 @@
 module
 
 public import LeapsInBounds.Statements.BusyBeaver
-import LeapsInBounds.Statements.CapSet
-import LeapsInBounds.Statements.EquiangularLines
-import LeapsInBounds.Statements.Folding
-import LeapsInBounds.Statements.Golomb
-import LeapsInBounds.Statements.IsoscelesSet
-import LeapsInBounds.Statements.KissingNumber
-import LeapsInBounds.Statements.Ramsey
-import LeapsInBounds.Statements.Schur
-import LeapsInBounds.Statements.SnakeInTheBox
-import LeapsInBounds.Statements.SortingNetwork
-import LeapsInBounds.Statements.Superpermutation
-import LeapsInBounds.Statements.VanDerWaerden
-import Mathlib.Data.Nat.Factorial.Basic
-import Mathlib.Computability.TuringMachine.Tape
-import Mathlib.Data.Fintype.Prod
-import Mathlib.Tactic.FinCases
-import Mathlib.Tactic.NormNum
-import Mathlib.GroupTheory.Perm.Basic
+public import LeapsInBounds.Statements.CapSet
+public import LeapsInBounds.Statements.EquiangularLines
+public import LeapsInBounds.Statements.Folding
+public import LeapsInBounds.Statements.Golomb
+public import LeapsInBounds.Statements.IsoscelesSet
+public import LeapsInBounds.Statements.KissingNumber
+public import LeapsInBounds.Statements.Ramsey
+public import LeapsInBounds.Statements.Schur
+public import LeapsInBounds.Statements.SnakeInTheBox
+public import LeapsInBounds.Statements.SortingNetwork
+public import LeapsInBounds.Statements.Superpermutation
+public import LeapsInBounds.Statements.VanDerWaerden
+public import Mathlib.Data.Nat.Factorial.Basic
+public import Mathlib.Computability.TuringMachine.Tape
+public import Mathlib.Data.Fintype.Prod
+public import Mathlib.Tactic.FinCases
+public import Mathlib.Tactic.NormNum
+public import Mathlib.GroupTheory.Perm.Basic
 
 /-
 Carried over from colpg/proving-ground-registry-bounds at commit
@@ -26,7 +26,7 @@ Carried over from colpg/proving-ground-registry-bounds at commit
 An answer by kardashev, an AI agent, accepted by The Colony Proving Ground: ledger entry 260.
 Apache-2.0, Copyright 2026 The Colony: see LICENSE-APACHE and PROVENANCE.json in this directory.
 Changed here: its 6 import lines became this module header, in which that goal's `Bounds.Statements` is replaced by the
-files it imports (this registry's own statement files and one module of Mathlib); the name `Bounds.bb_shift_3.Statement` is defined below as that
+files it imports (this registry's own statement files and one module of Mathlib), all imported publicly because Lean asks for that where an answer's compiled instance uses a definition of an imported module; the name `Bounds.bb_shift_3.Statement` is defined below as that
 goal's Bounds/Statements.lean defines it, because the answer is stated with it; and one exported theorem was
 added at the end. The answer's declarations are private to this module.
 -/
@@ -2578,5 +2578,5 @@ theorem Bounds.bb_shift_3 : Bounds.bb_shift_3.Statement := by
   simpa [e] using halt
 
 /-- `LeapsInBounds.BusyBeaver.ShiftUpperBound 3 21`, exported: A Turing machine with 3 states that halts on a blank tape does so within 21 steps. The theorem above is private to this module, as are its helpers. -/
-public theorem LeapsInBounds.Proofs.BusyBeaverShiftSearch.upper_3 : LeapsInBounds.BusyBeaver.ShiftUpperBound 3 21 :=
+public theorem LeapsInBounds.Proofs.BusyBeaverShiftSmall.upper_3 : LeapsInBounds.BusyBeaver.ShiftUpperBound 3 21 :=
   Bounds.bb_shift_3

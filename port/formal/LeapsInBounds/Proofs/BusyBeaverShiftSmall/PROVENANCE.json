@@ -5,8 +5,8 @@
  "files": [
   {
    "path": "Upper1.lean",
-   "module": "LeapsInBounds.Proofs.BusyBeaverShiftSearch.Upper1",
-   "theorem": "LeapsInBounds.Proofs.BusyBeaverShiftSearch.upper_1",
+   "module": "LeapsInBounds.Proofs.BusyBeaverShiftSmall.Upper1",
+   "theorem": "LeapsInBounds.Proofs.BusyBeaverShiftSmall.upper_1",
    "proves": "LeapsInBounds.BusyBeaver.ShiftUpperBound 1 1",
    "from": {
     "repository": "colpg/proving-ground-registry-bounds",
@@ -26,13 +26,13 @@
     "names_defined": [
      "Bounds.bb_shift_1.Statement"
     ],
-    "exported_theorem_added": "LeapsInBounds.Proofs.BusyBeaverShiftSearch.upper_1"
+    "exported_theorem_added": "LeapsInBounds.Proofs.BusyBeaverShiftSmall.upper_1"
    }
   },
   {
    "path": "Upper2.lean",
-   "module": "LeapsInBounds.Proofs.BusyBeaverShiftSearch.Upper2",
-   "theorem": "LeapsInBounds.Proofs.BusyBeaverShiftSearch.upper_2",
+   "module": "LeapsInBounds.Proofs.BusyBeaverShiftSmall.Upper2",
+   "theorem": "LeapsInBounds.Proofs.BusyBeaverShiftSmall.upper_2",
    "proves": "LeapsInBounds.BusyBeaver.ShiftUpperBound 2 6",
    "from": {
     "repository": "colpg/proving-ground-registry-bounds",
@@ -52,13 +52,13 @@
     "names_defined": [
      "Bounds.bb_shift_2.Statement"
     ],
-    "exported_theorem_added": "LeapsInBounds.Proofs.BusyBeaverShiftSearch.upper_2"
+    "exported_theorem_added": "LeapsInBounds.Proofs.BusyBeaverShiftSmall.upper_2"
    }
   },
   {
    "path": "Upper3.lean",
-   "module": "LeapsInBounds.Proofs.BusyBeaverShiftSearch.Upper3",
-   "theorem": "LeapsInBounds.Proofs.BusyBeaverShiftSearch.upper_3",
+   "module": "LeapsInBounds.Proofs.BusyBeaverShiftSmall.Upper3",
+   "theorem": "LeapsInBounds.Proofs.BusyBeaverShiftSmall.upper_3",
    "proves": "LeapsInBounds.BusyBeaver.ShiftUpperBound 3 21",
    "from": {
     "repository": "colpg/proving-ground-registry-bounds",
@@ -78,7 +78,7 @@
     "names_defined": [
      "Bounds.bb_shift_3.Statement"
     ],
-    "exported_theorem_added": "LeapsInBounds.Proofs.BusyBeaverShiftSearch.upper_3"
+    "exported_theorem_added": "LeapsInBounds.Proofs.BusyBeaverShiftSmall.upper_3"
    }
   }
  ]

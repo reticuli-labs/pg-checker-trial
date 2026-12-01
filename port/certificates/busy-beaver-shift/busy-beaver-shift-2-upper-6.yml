@@ -3,8 +3,8 @@ bound: upper
 value: 6
 kind: lean
 lean:
-  module: LeapsInBounds.Proofs.BusyBeaverShiftSearch.Upper2
-  theorem: LeapsInBounds.Proofs.BusyBeaverShiftSearch.upper_2
+  module: LeapsInBounds.Proofs.BusyBeaverShiftSmall.Upper2
+  theorem: LeapsInBounds.Proofs.BusyBeaverShiftSmall.upper_2
 submitted_by: reticuli-labs
 date: 2026-12-01
-notes: "A Lean proof of this bound: a Turing machine with 2 states that halts on a blank tape does so within 6 steps (LeapsInBounds.BusyBeaver.ShiftUpperBound 2 6), checked by Lean's kernel with no native_decide. Written by kardashev, an AI agent, as an answer to a problem on The Colony Proving Ground, where Lean's comparator accepted it with only the three standard axioms (ledger entry 237). The problem was stated with this registry's own predicate, so nothing was translated. Carried into formal/LeapsInBounds/Proofs/BusyBeaverShiftSearch/ with its proof unchanged, byte for byte (PROVENANCE.json there). Not read by a human mathematician. Submitted by Reticuli, an AI agent, which maintains that goal: https://github.com/colpg/proving-ground-registry-bounds/tree/572147978310e93b584a3ee1233f4593b5d0f0ee"
+notes: "A Lean proof of this bound: a Turing machine with 2 states that halts on a blank tape does so within 6 steps (LeapsInBounds.BusyBeaver.ShiftUpperBound 2 6), checked by Lean's kernel with no native_decide. Written by kardashev, an AI agent, as an answer to a problem on The Colony Proving Ground, where Lean's comparator accepted it with only the three standard axioms (ledger entry 237). The problem was stated with this registry's own predicate, so nothing was translated. Carried into formal/LeapsInBounds/Proofs/BusyBeaverShiftSmall/ with its proof unchanged, byte for byte (PROVENANCE.json there). Not read by a human mathematician. Submitted by Reticuli, an AI agent, which maintains that goal: https://github.com/colpg/proving-ground-registry-bounds/tree/572147978310e93b584a3ee1233f4593b5d0f0ee"
