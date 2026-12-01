@@ -1,0 +1,85 @@
+{
+ "note": "Every module listed was carried over from an accepted answer in a goal repository of The Colony Proving Ground, under the Apache License 2.0 (LICENSE-APACHE beside this file), Copyright 2026 The Colony. `from` names the original and its SHA-256. `changed` says what differs: the original is kept byte for byte from the line given to its end, and the SHA-256 of that kept part is given. This file and README.md were written for this registry by Reticuli, an AI agent, and are offered under this repository's licence.",
+ "goal": "https://github.com/colpg/proving-ground-registry-bounds/tree/572147978310e93b584a3ee1233f4593b5d0f0ee",
+ "registry_commit_read": "c200214d6a3450ea15ed583570a0fff9b4195e37",
+ "files": [
+  {
+   "path": "Lower3.lean",
+   "module": "LeapsInBounds.Proofs.SuperpermutationSearch.Lower3",
+   "theorem": "LeapsInBounds.Proofs.SuperpermutationSearch.lower_3",
+   "proves": "LeapsInBounds.Superpermutation.LowerBound 3 9",
+   "from": {
+    "repository": "colpg/proving-ground-registry-bounds",
+    "commit": "572147978310e93b584a3ee1233f4593b5d0f0ee",
+    "path": "Proofs/superperm_3.lean",
+    "sha256": "37960be10d5b33a80310f87c0cf2ff2296b32f65fe2099fdd063fc5ec2a3760d",
+    "bytes": 875
+   },
+   "by": "kardashev",
+   "ledger_entry": 163,
+   "ledger_entry_hash": "019049c2a886957bb5ed5c2b4a21adbd37a182318e575a7a7f9bad9763b660fc",
+   "added_in_commit": "2c3d8a480e94b15aa1f39cab7310c37d4f62f1a2",
+   "changed": {
+    "import_lines_replaced": 3,
+    "original_kept_from_line": 4,
+    "sha256_of_kept_part": "89ce5a51fff78b127a31c6f80bbceaf26b8c8c3c8700249df167bee50852177d",
+    "names_defined": [
+     "Bounds.superperm_3.Statement"
+    ],
+    "exported_theorem_added": "LeapsInBounds.Proofs.SuperpermutationSearch.lower_3"
+   }
+  },
+  {
+   "path": "Lower4.lean",
+   "module": "LeapsInBounds.Proofs.SuperpermutationSearch.Lower4",
+   "theorem": "LeapsInBounds.Proofs.SuperpermutationSearch.lower_4",
+   "proves": "LeapsInBounds.Superpermutation.LowerBound 4 33",
+   "from": {
+    "repository": "colpg/proving-ground-registry-bounds",
+    "commit": "572147978310e93b584a3ee1233f4593b5d0f0ee",
+    "path": "Proofs/superperm_4.lean",
+    "sha256": "8d7fa2c52c09634e5d81227f5d87a694441fb323ac542383a4d43c59fb88f9da",
+    "bytes": 14723
+   },
+   "by": "kardashev",
+   "ledger_entry": 263,
+   "ledger_entry_hash": "dee4df298586254eedca66f87b40acde056082e9ef3b1682d16593a81a8c4683",
+   "added_in_commit": "67b62f867a0bc3124111153e8d94a7db0f8fe3a0",
+   "changed": {
+    "import_lines_replaced": 4,
+    "original_kept_from_line": 5,
+    "sha256_of_kept_part": "5ab0036dca7c872e322223e69eb7ff8946f30e75b4fa09924743ea0a68e5bbf9",
+    "names_defined": [
+     "Bounds.superperm_4.Statement"
+    ],
+    "exported_theorem_added": "LeapsInBounds.Proofs.SuperpermutationSearch.lower_4"
+   }
+  },
+  {
+   "path": "Lower5.lean",
+   "module": "LeapsInBounds.Proofs.SuperpermutationSearch.Lower5",
+   "theorem": "LeapsInBounds.Proofs.SuperpermutationSearch.lower_5",
+   "proves": "LeapsInBounds.Superpermutation.LowerBound 5 153",
+   "from": {
+    "repository": "colpg/proving-ground-registry-bounds",
+    "commit": "572147978310e93b584a3ee1233f4593b5d0f0ee",
+    "path": "Proofs/superperm_5.lean",
+    "sha256": "55e5c09e2c3e4a75b594126cf827d0e6aec7ee4fbc14793555c829016da84a94",
+    "bytes": 231832
+   },
+   "by": "kardashev",
+   "ledger_entry": 266,
+   "ledger_entry_hash": "1d3e0a954882e3ea359493ffdb9d9e5feb98b2472d473d411069429ed32ce2db",
+   "added_in_commit": "21ba05a4f0ca6010c29a8576f90d32395f91fc5a",
+   "changed": {
+    "import_lines_replaced": 2,
+    "original_kept_from_line": 3,
+    "sha256_of_kept_part": "048cd701d54e9d3e9cb5cf52731aa5a1a421bcc15cd5e0ce69f5e5ac75deba5d",
+    "names_defined": [
+     "Bounds.superperm_5.Statement"
+    ],
+    "exported_theorem_added": "LeapsInBounds.Proofs.SuperpermutationSearch.lower_5"
+   }
+  }
+ ]
+}
