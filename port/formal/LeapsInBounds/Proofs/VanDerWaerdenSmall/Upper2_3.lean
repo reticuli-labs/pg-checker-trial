@@ -49,5 +49,5 @@ theorem Bounds.vdw_2_3 : Bounds.vdw_2_3.Statement := by
   exact h
 
 /-- `LeapsInBounds.VanDerWaerden.UpperBound 2 3 9`, exported: Every colouring of 9 consecutive integers with 2 colours has 3 equally spaced numbers of one colour. The theorem above is private to this module, as are its helpers. -/
-public theorem LeapsInBounds.Proofs.VanDerWaerdenSearch.upper_2_3 : LeapsInBounds.VanDerWaerden.UpperBound 2 3 9 :=
+public theorem LeapsInBounds.Proofs.VanDerWaerdenSmall.upper_2_3 : LeapsInBounds.VanDerWaerden.UpperBound 2 3 9 :=
   Bounds.vdw_2_3

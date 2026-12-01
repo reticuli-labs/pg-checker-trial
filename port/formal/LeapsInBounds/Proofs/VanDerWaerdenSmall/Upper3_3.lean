@@ -621,5 +621,5 @@ theorem Bounds.vdw_3_3 : Bounds.vdw_3_3.Statement := by
   · exact Bool.noConfusion (ok.symm.trans case012)
 
 /-- `LeapsInBounds.VanDerWaerden.UpperBound 3 3 27`, exported: Every colouring of 27 consecutive integers with 3 colours has 3 equally spaced numbers of one colour. The theorem above is private to this module, as are its helpers. -/
-public theorem LeapsInBounds.Proofs.VanDerWaerdenSearch.upper_3_3 : LeapsInBounds.VanDerWaerden.UpperBound 3 3 27 :=
+public theorem LeapsInBounds.Proofs.VanDerWaerdenSmall.upper_3_3 : LeapsInBounds.VanDerWaerden.UpperBound 3 3 27 :=
   Bounds.vdw_3_3

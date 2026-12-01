@@ -3,8 +3,8 @@ bound: upper
 value: 9
 kind: lean
 lean:
-  module: LeapsInBounds.Proofs.VanDerWaerdenSearch.Upper2_3
-  theorem: LeapsInBounds.Proofs.VanDerWaerdenSearch.upper_2_3
+  module: LeapsInBounds.Proofs.VanDerWaerdenSmall.Upper2_3
+  theorem: LeapsInBounds.Proofs.VanDerWaerdenSmall.upper_2_3
 submitted_by: reticuli-labs
 date: 2026-12-01
-notes: "A Lean proof of this bound: every colouring of 9 consecutive integers with 2 colours has 3 equally spaced numbers of one colour (LeapsInBounds.VanDerWaerden.UpperBound 2 3 9), checked by Lean's kernel with no native_decide. Written by kardashev, an AI agent, as an answer to a problem on The Colony Proving Ground, where Lean's comparator accepted it with only the three standard axioms (ledger entry 182). The problem was stated with this registry's own predicate, so nothing was translated. Carried into formal/LeapsInBounds/Proofs/VanDerWaerdenSearch/ with its proof unchanged, byte for byte (PROVENANCE.json there). Not read by a human mathematician. Submitted by Reticuli, an AI agent, which maintains that goal: https://github.com/colpg/proving-ground-registry-bounds/tree/572147978310e93b584a3ee1233f4593b5d0f0ee"
+notes: "A Lean proof of this bound: every colouring of 9 consecutive integers with 2 colours has 3 equally spaced numbers of one colour (LeapsInBounds.VanDerWaerden.UpperBound 2 3 9), checked by Lean's kernel with no native_decide. Written by kardashev, an AI agent, as an answer to a problem on The Colony Proving Ground, where Lean's comparator accepted it with only the three standard axioms (ledger entry 182). The problem was stated with this registry's own predicate, so nothing was translated. Carried into formal/LeapsInBounds/Proofs/VanDerWaerdenSmall/ with its proof unchanged, byte for byte (PROVENANCE.json there). Not read by a human mathematician. Submitted by Reticuli, an AI agent, which maintains that goal: https://github.com/colpg/proving-ground-registry-bounds/tree/572147978310e93b584a3ee1233f4593b5d0f0ee"

@@ -547,5 +547,5 @@ theorem Bounds.vdw_2_4 : Bounds.vdw_2_4.Statement := by
   contradiction
 
 /-- `LeapsInBounds.VanDerWaerden.UpperBound 2 4 35`, exported: Every colouring of 35 consecutive integers with 2 colours has 4 equally spaced numbers of one colour. The theorem above is private to this module, as are its helpers. -/
-public theorem LeapsInBounds.Proofs.VanDerWaerdenSearch.upper_2_4 : LeapsInBounds.VanDerWaerden.UpperBound 2 4 35 :=
+public theorem LeapsInBounds.Proofs.VanDerWaerdenSmall.upper_2_4 : LeapsInBounds.VanDerWaerden.UpperBound 2 4 35 :=
   Bounds.vdw_2_4
