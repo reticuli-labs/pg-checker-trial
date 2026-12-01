@@ -230,5 +230,5 @@ theorem Bounds.map_3_3 : Bounds.map_3_3.Statement := by
   omega
 
 /-- `LeapsInBounds.Folding.UpperBound 3 3 1368`, exported: A map of 3 by 3 cells can be folded in at most 1368 ways. The theorem above is private to this module, as are its helpers. -/
-public theorem LeapsInBounds.Proofs.MapFoldingSearch.upper_3_3 : LeapsInBounds.Folding.UpperBound 3 3 1368 :=
+public theorem LeapsInBounds.Proofs.MapFoldingSmall.upper_3_3 : LeapsInBounds.Folding.UpperBound 3 3 1368 :=
   Bounds.map_3_3

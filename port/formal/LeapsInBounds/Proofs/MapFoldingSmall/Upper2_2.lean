@@ -19,18 +19,18 @@ import Mathlib.Data.Fintype.Perm
 
 /-
 Carried over from colpg/proving-ground-registry-bounds at commit
-572147978310e93b584a3ee1233f4593b5d0f0ee, file Proofs/map_2_3.lean (SHA-256 f0167a9f72fa12a94f0702e776a2acaae392310b09fb2d4b583c43987ac2bb30).
-An answer by kardashev, an AI agent, accepted by The Colony Proving Ground: ledger entry 207.
+572147978310e93b584a3ee1233f4593b5d0f0ee, file Proofs/map_2_2.lean (SHA-256 ddd965e12e80902ac48d45bcb5dc24fa25e5433150c0550294b5d681f063b41c).
+An answer by kardashev, an AI agent, accepted by The Colony Proving Ground: ledger entry 200.
 Apache-2.0, Copyright 2026 The Colony: see LICENSE-APACHE and PROVENANCE.json in this directory.
 Changed here: its 3 import lines became this module header, in which that goal's `Bounds.Statements` is replaced by the
-files it imports (this registry's own statement files and one module of Mathlib); the name `Bounds.map_2_3.Statement` is defined below as that
+files it imports (this registry's own statement files and one module of Mathlib); the name `Bounds.map_2_2.Statement` is defined below as that
 goal's Bounds/Statements.lean defines it, because the answer is stated with it; and one exported theorem was
 added at the end. The answer's declarations are private to this module.
 -/
 
-/-- A map of 2 by 3 cells can be folded in at most 60 ways. -/
-abbrev Bounds.map_2_3.Statement : Prop :=
-  LeapsInBounds.Folding.UpperBound 2 3 60
+/-- A map of 2 by 2 cells can be folded in at most 8 ways. -/
+abbrev Bounds.map_2_2.Statement : Prop :=
+  LeapsInBounds.Folding.UpperBound 2 2 8
 
 -- Carried from here to the exported theorem: the original from line 4 on, byte for byte.
 
@@ -38,9 +38,9 @@ set_option maxHeartbeats 0
 set_option maxRecDepth 100000
 open LeapsInBounds.Folding
 namespace FoldCertificate
-private abbrev Cell := Fin 2 × Fin 3
+private abbrev Cell := Fin 2 × Fin 2
 private abbrev Quad := Cell × Cell × Cell × Cell
-private def edges : List Quad := [((0, 0), (1, 0), (0, 1), (1, 1)), ((0, 0), (1, 0), (0, 2), (1, 2)), ((0, 1), (1, 1), (0, 2), (1, 2)), ((0, 0), (0, 1), (1, 0), (1, 1)), ((0, 1), (0, 2), (1, 1), (1, 2))]
+private def edges : List Quad := [((0, 0), (1, 0), (0, 1), (1, 1)), ((0, 0), (0, 1), (1, 0), (1, 1))]
 private def valid (e : Quad) : Prop :=
   let (a,b,c,d) := e
   (b.1.val = a.1.val+1 ∧ b.2=a.2 ∧ d.1.val=c.1.val+1 ∧ d.2=c.2 ∧ a.1.val%2=c.1.val%2) ∨
@@ -48,17 +48,17 @@ private def valid (e : Quad) : Prop :=
 private instance (e : Quad) : Decidable (valid e) := by unfold valid; infer_instance
 private theorem admissible : ∀ e ∈ edges, valid e := by decide +kernel
 private instance (a b c d : Nat) : Decidable (Cross a b c d) := by unfold Cross; infer_instance
-private def accepts (p : Equiv.Perm (Fin (2*3))) : Bool :=
+private def accepts (p : Equiv.Perm (Fin (2*2))) : Bool :=
   edges.all fun e =>
     let (a,b,c,d) := e
     let l := finProdFinEquiv.trans p
     decide (¬Cross (l a) (l b) (l c) (l d))
 private def choices := Finset.univ.filter (fun p => accepts p = true)
-private theorem count_choices : choices.card ≤ 60 := by decide +kernel
+private theorem count_choices : choices.card ≤ 8 := by decide +kernel
 end FoldCertificate
 open FoldCertificate
-theorem Bounds.map_2_3 : Bounds.map_2_3.Statement := by
-  let encode (f : {l : Cell ≃ Fin (2*3) // IsFolding l}) : choices := by
+theorem Bounds.map_2_2 : Bounds.map_2_2.Statement := by
+  let encode (f : {l : Cell ≃ Fin (2*2) // IsFolding l}) : choices := by
     let p := finProdFinEquiv.symm.trans f.val
     refine ⟨p,Finset.mem_filter.mpr ⟨Finset.mem_univ _,?_⟩⟩
     apply List.all_eq_true.mpr
@@ -80,6 +80,6 @@ theorem Bounds.map_2_3 : Bounds.map_2_3.Statement := by
   have card := Nat.card_le_card_of_injective encode inj
   exact card.trans (by simpa [Nat.card_eq_fintype_card] using count_choices)
 
-/-- `LeapsInBounds.Folding.UpperBound 2 3 60`, exported: A map of 2 by 3 cells can be folded in at most 60 ways. The theorem above is private to this module, as are its helpers. -/
-public theorem LeapsInBounds.Proofs.MapFoldingSearch.upper_2_3 : LeapsInBounds.Folding.UpperBound 2 3 60 :=
-  Bounds.map_2_3
+/-- `LeapsInBounds.Folding.UpperBound 2 2 8`, exported: A map of 2 by 2 cells can be folded in at most 8 ways. The theorem above is private to this module, as are its helpers. -/
+public theorem LeapsInBounds.Proofs.MapFoldingSmall.upper_2_2 : LeapsInBounds.Folding.UpperBound 2 2 8 :=
+  Bounds.map_2_2

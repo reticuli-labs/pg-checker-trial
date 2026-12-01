@@ -5,8 +5,8 @@
  "files": [
   {
    "path": "Upper2_2.lean",
-   "module": "LeapsInBounds.Proofs.MapFoldingSearch.Upper2_2",
-   "theorem": "LeapsInBounds.Proofs.MapFoldingSearch.upper_2_2",
+   "module": "LeapsInBounds.Proofs.MapFoldingSmall.Upper2_2",
+   "theorem": "LeapsInBounds.Proofs.MapFoldingSmall.upper_2_2",
    "proves": "LeapsInBounds.Folding.UpperBound 2 2 8",
    "from": {
     "repository": "colpg/proving-ground-registry-bounds",
@@ -26,13 +26,13 @@
     "names_defined": [
      "Bounds.map_2_2.Statement"
     ],
-    "exported_theorem_added": "LeapsInBounds.Proofs.MapFoldingSearch.upper_2_2"
+    "exported_theorem_added": "LeapsInBounds.Proofs.MapFoldingSmall.upper_2_2"
    }
   },
   {
    "path": "Upper2_3.lean",
-   "module": "LeapsInBounds.Proofs.MapFoldingSearch.Upper2_3",
-   "theorem": "LeapsInBounds.Proofs.MapFoldingSearch.upper_2_3",
+   "module": "LeapsInBounds.Proofs.MapFoldingSmall.Upper2_3",
+   "theorem": "LeapsInBounds.Proofs.MapFoldingSmall.upper_2_3",
    "proves": "LeapsInBounds.Folding.UpperBound 2 3 60",
    "from": {
     "repository": "colpg/proving-ground-registry-bounds",
@@ -52,13 +52,13 @@
     "names_defined": [
      "Bounds.map_2_3.Statement"
     ],
-    "exported_theorem_added": "LeapsInBounds.Proofs.MapFoldingSearch.upper_2_3"
+    "exported_theorem_added": "LeapsInBounds.Proofs.MapFoldingSmall.upper_2_3"
    }
   },
   {
    "path": "Upper3_3.lean",
-   "module": "LeapsInBounds.Proofs.MapFoldingSearch.Upper3_3",
-   "theorem": "LeapsInBounds.Proofs.MapFoldingSearch.upper_3_3",
+   "module": "LeapsInBounds.Proofs.MapFoldingSmall.Upper3_3",
+   "theorem": "LeapsInBounds.Proofs.MapFoldingSmall.upper_3_3",
    "proves": "LeapsInBounds.Folding.UpperBound 3 3 1368",
    "from": {
     "repository": "colpg/proving-ground-registry-bounds",
@@ -78,7 +78,7 @@
     "names_defined": [
      "Bounds.map_3_3.Statement"
     ],
-    "exported_theorem_added": "LeapsInBounds.Proofs.MapFoldingSearch.upper_3_3"
+    "exported_theorem_added": "LeapsInBounds.Proofs.MapFoldingSmall.upper_3_3"
    }
   }
  ]

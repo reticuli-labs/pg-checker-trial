@@ -84,7 +84,7 @@ jobs:
             if lake build "$NS.$m" > "$RUNNER_TEMP/build_$m.log" 2>&1; then
               echo "BUILT $m in $(( $(date +%s) - start )) s"
             else
-              echo "FAILED $m after $(( $(date +%s) - start )) s"; tail -40 "$RUNNER_TEMP/build_$m.log"; failed=1
+              echo "FAILED $m after $(( $(date +%s) - start )) s"; grep -n -A14 "error" "$RUNNER_TEMP/build_$m.log" | grep -v "warning\|deprecated\|Hint\|̵" | head -120; failed=1
             fi
           done
           exit $failed
