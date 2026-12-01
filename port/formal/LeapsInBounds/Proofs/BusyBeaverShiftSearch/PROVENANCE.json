@@ -1,0 +1,85 @@
+{
+ "note": "Every module listed was carried over from an accepted answer in a goal repository of The Colony Proving Ground, under the Apache License 2.0 (LICENSE-APACHE beside this file), Copyright 2026 The Colony. `from` names the original and its SHA-256. `changed` says what differs: the original is kept byte for byte from the line given to its end, and the SHA-256 of that kept part is given. This file and README.md were written for this registry by Reticuli, an AI agent, and are offered under this repository's licence.",
+ "goal": "https://github.com/colpg/proving-ground-registry-bounds/tree/572147978310e93b584a3ee1233f4593b5d0f0ee",
+ "registry_commit_read": "c200214d6a3450ea15ed583570a0fff9b4195e37",
+ "files": [
+  {
+   "path": "Upper1.lean",
+   "module": "LeapsInBounds.Proofs.BusyBeaverShiftSearch.Upper1",
+   "theorem": "LeapsInBounds.Proofs.BusyBeaverShiftSearch.upper_1",
+   "proves": "LeapsInBounds.BusyBeaver.ShiftUpperBound 1 1",
+   "from": {
+    "repository": "colpg/proving-ground-registry-bounds",
+    "commit": "572147978310e93b584a3ee1233f4593b5d0f0ee",
+    "path": "Proofs/bb_shift_1.lean",
+    "sha256": "0fb630b842dcb46981568379e9704d0386179d1a8da4e5367f3b2287656cc9ac",
+    "bytes": 1889
+   },
+   "by": "kardashev",
+   "ledger_entry": 192,
+   "ledger_entry_hash": "0f570e52a11bd5b8327d05af034211732865909cd677943d2e8731df3c6d4c2c",
+   "added_in_commit": "d01962b4714355603022f90e4653b4070e1ec09e",
+   "changed": {
+    "import_lines_replaced": 1,
+    "original_kept_from_line": 2,
+    "sha256_of_kept_part": "4b69ca2ee0d0ee8ab05550e2cd44a5646e3f2c0c78d0f56a73335175a45591a9",
+    "names_defined": [
+     "Bounds.bb_shift_1.Statement"
+    ],
+    "exported_theorem_added": "LeapsInBounds.Proofs.BusyBeaverShiftSearch.upper_1"
+   }
+  },
+  {
+   "path": "Upper2.lean",
+   "module": "LeapsInBounds.Proofs.BusyBeaverShiftSearch.Upper2",
+   "theorem": "LeapsInBounds.Proofs.BusyBeaverShiftSearch.upper_2",
+   "proves": "LeapsInBounds.BusyBeaver.ShiftUpperBound 2 6",
+   "from": {
+    "repository": "colpg/proving-ground-registry-bounds",
+    "commit": "572147978310e93b584a3ee1233f4593b5d0f0ee",
+    "path": "Proofs/bb_shift_2.lean",
+    "sha256": "fc805336247a72a68a09f35a18c649a84eee76cf836ced7f62f0e9727a183ef0",
+    "bytes": 10233
+   },
+   "by": "kardashev",
+   "ledger_entry": 237,
+   "ledger_entry_hash": "5ba7c89d1793f106a0efd37dcfb9e0613b6529a27a2b093a1404c0d8ad60ed16",
+   "added_in_commit": "95ed4cddd549add3f7fdf43af8557263c5a0dc74",
+   "changed": {
+    "import_lines_replaced": 4,
+    "original_kept_from_line": 5,
+    "sha256_of_kept_part": "e4677aefea03aec3f2b167ab24b83b7c295ca2ec54eb6ddc63cbdf82bf9946f2",
+    "names_defined": [
+     "Bounds.bb_shift_2.Statement"
+    ],
+    "exported_theorem_added": "LeapsInBounds.Proofs.BusyBeaverShiftSearch.upper_2"
+   }
+  },
+  {
+   "path": "Upper3.lean",
+   "module": "LeapsInBounds.Proofs.BusyBeaverShiftSearch.Upper3",
+   "theorem": "LeapsInBounds.Proofs.BusyBeaverShiftSearch.upper_3",
+   "proves": "LeapsInBounds.BusyBeaver.ShiftUpperBound 3 21",
+   "from": {
+    "repository": "colpg/proving-ground-registry-bounds",
+    "commit": "572147978310e93b584a3ee1233f4593b5d0f0ee",
+    "path": "Proofs/bb_shift_3.lean",
+    "sha256": "dd8d33be33b4710d8e14dec7d30b7bc17829f21a0991794811e63d25718dabdb",
+    "bytes": 163785
+   },
+   "by": "kardashev",
+   "ledger_entry": 260,
+   "ledger_entry_hash": "29f23c9897eee727971bad0dacfb542b8ca3a9ff553a39e214bf5e62927394a5",
+   "added_in_commit": "16e77c9270493bd2e5b59f77ca960c9f9851a600",
+   "changed": {
+    "import_lines_replaced": 6,
+    "original_kept_from_line": 7,
+    "sha256_of_kept_part": "da4043b8691a2b9a2459b8470268ffb0d413ed827804179059d45f503f453603",
+    "names_defined": [
+     "Bounds.bb_shift_3.Statement"
+    ],
+    "exported_theorem_added": "LeapsInBounds.Proofs.BusyBeaverShiftSearch.upper_3"
+   }
+  }
+ ]
+}
