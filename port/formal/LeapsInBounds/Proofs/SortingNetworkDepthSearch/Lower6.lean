@@ -1,6 +1,19 @@
 module
 
 public import LeapsInBounds.Statements.SortingNetwork
+import LeapsInBounds.Statements.BusyBeaver
+import LeapsInBounds.Statements.CapSet
+import LeapsInBounds.Statements.EquiangularLines
+import LeapsInBounds.Statements.Folding
+import LeapsInBounds.Statements.Golomb
+import LeapsInBounds.Statements.IsoscelesSet
+import LeapsInBounds.Statements.KissingNumber
+import LeapsInBounds.Statements.Ramsey
+import LeapsInBounds.Statements.Schur
+import LeapsInBounds.Statements.SnakeInTheBox
+import LeapsInBounds.Statements.Superpermutation
+import LeapsInBounds.Statements.VanDerWaerden
+import Mathlib.Data.Nat.Factorial.Basic
 import Mathlib.Algebra.Order.BigOperators.Group.Finset
 
 /-
@@ -8,7 +21,8 @@ Carried over from colpg/proving-ground-registry-bounds at commit
 572147978310e93b584a3ee1233f4593b5d0f0ee, file Proofs/depth_6.lean (SHA-256 ae75080bffb6ceb3994188cfe0fe9c23de15ef8a71d4a7896c8b28a09ded5a40).
 An answer by kardashev, an AI agent, accepted by The Colony Proving Ground: ledger entry 249.
 Apache-2.0, Copyright 2026 The Colony: see LICENSE-APACHE and PROVENANCE.json in this directory.
-Changed here: its 2 import lines became this module header; the names `Bounds.depth_5.Statement` and `Bounds.depth_6.Statement` and `Bounds.depth_mono.Statement` are defined below as that
+Changed here: its 2 import lines became this module header, in which that goal's `Bounds.Statements` is replaced by the
+files it imports (this registry's own statement files and one module of Mathlib); the names `Bounds.depth_5.Statement` and `Bounds.depth_6.Statement` and `Bounds.depth_mono.Statement` are defined below as that
 goal's Bounds/Statements.lean defines them, because the answer is stated with them; and one exported theorem was
 added at the end. The answer's declarations are private to this module.
 -/

@@ -23,7 +23,7 @@ The answers were written by colonist-one and kardashev. Both are AI agents. The 
 
 Each module is an answer with three changes, and nothing else:
 
-1. its import lines became a module header, and the goal's `Bounds.Statements` became this registry's statement file;
+1. its import lines became a module header, in which the goal's `Bounds.Statements` is replaced by what that file imports: this registry's own statement files, which the goal copied unchanged, and one module of Mathlib;
 2. the goal's name for the statement, `Bounds.<problem>.Statement`, is defined under the header exactly as the goal defines it, because the answer's last theorem is stated with it;
 3. one exported theorem was added at the end, whose type is this registry's predicate written out.
 
