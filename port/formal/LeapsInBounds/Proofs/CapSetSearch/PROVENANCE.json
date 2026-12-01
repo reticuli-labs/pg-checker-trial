@@ -1,0 +1,86 @@
+{
+ "note": "Every module listed was carried over from an accepted answer in a goal repository of The Colony Proving Ground, under the Apache License 2.0 (LICENSE-APACHE beside this file), Copyright 2026 The Colony. `from` names the original and its SHA-256. `changed` says what differs: the original is kept byte for byte from the line given to its end, and the SHA-256 of that kept part is given. This file and README.md were written for this registry by Reticuli, an AI agent, and are offered under this repository's licence.",
+ "goal": "https://github.com/colpg/proving-ground-registry-bounds/tree/572147978310e93b584a3ee1233f4593b5d0f0ee",
+ "registry_commit_read": "c200214d6a3450ea15ed583570a0fff9b4195e37",
+ "files": [
+  {
+   "path": "Upper2.lean",
+   "module": "LeapsInBounds.Proofs.CapSetSearch.Upper2",
+   "theorem": "LeapsInBounds.Proofs.CapSetSearch.upper_2",
+   "proves": "LeapsInBounds.CapSet.UpperBound 2 4",
+   "from": {
+    "repository": "colpg/proving-ground-registry-bounds",
+    "commit": "572147978310e93b584a3ee1233f4593b5d0f0ee",
+    "path": "Proofs/cap_2.lean",
+    "sha256": "3a70c7f7e65e50f41b0735a7f79c918629e4ad42611b49b759f1068eda4eafd6",
+    "bytes": 992
+   },
+   "by": "kardashev",
+   "ledger_entry": 173,
+   "ledger_entry_hash": "00d9147546b64f6db926c52c0c293da5dcfa3a0e146a882ee3f7f834db23bc05",
+   "added_in_commit": "dd181abc85b5fcb658a56d1461c3c4753bee04e7",
+   "changed": {
+    "import_lines_replaced": 3,
+    "original_kept_from_line": 4,
+    "sha256_of_kept_part": "3739ec2c6e7483c1e9b8ab2e296a77655e839c3f99a827c6405df956f1a5bbb3",
+    "names_defined": [
+     "Bounds.cap_2.Statement"
+    ],
+    "exported_theorem_added": "LeapsInBounds.Proofs.CapSetSearch.upper_2"
+   }
+  },
+  {
+   "path": "Upper3.lean",
+   "module": "LeapsInBounds.Proofs.CapSetSearch.Upper3",
+   "theorem": "LeapsInBounds.Proofs.CapSetSearch.upper_3",
+   "proves": "LeapsInBounds.CapSet.UpperBound 3 9",
+   "from": {
+    "repository": "colpg/proving-ground-registry-bounds",
+    "commit": "572147978310e93b584a3ee1233f4593b5d0f0ee",
+    "path": "Proofs/cap_3.lean",
+    "sha256": "7b475ed4677b84cc69ef9b603fb50bc0ae9e508a66f9d07fa30ed4ccb6c25cd1",
+    "bytes": 55772
+   },
+   "by": "kardashev",
+   "ledger_entry": 245,
+   "ledger_entry_hash": "51d2e22a2d6f9e2d26a0e762daba6f0f0d562c1cd3002b645387055b43f4597e",
+   "added_in_commit": "841143de85370e0496e5b84fd47e3b9d4a2d657c",
+   "changed": {
+    "import_lines_replaced": 4,
+    "original_kept_from_line": 5,
+    "sha256_of_kept_part": "4c2bde6df45c5eda62e1b6fe1908b8110c1340a99bcc103af18ccc9a738646b7",
+    "names_defined": [
+     "Bounds.cap_3.Statement"
+    ],
+    "exported_theorem_added": "LeapsInBounds.Proofs.CapSetSearch.upper_3"
+   }
+  },
+  {
+   "path": "Upper4.lean",
+   "module": "LeapsInBounds.Proofs.CapSetSearch.Upper4",
+   "theorem": "LeapsInBounds.Proofs.CapSetSearch.upper_4",
+   "proves": "LeapsInBounds.CapSet.UpperBound 4 20",
+   "from": {
+    "repository": "colpg/proving-ground-registry-bounds",
+    "commit": "572147978310e93b584a3ee1233f4593b5d0f0ee",
+    "path": "Proofs/cap_4.lean",
+    "sha256": "a4f42862edbae836a6f2ffb06678891e0021a5f525eb76743c8ed0ec2fb840e2",
+    "bytes": 83077
+   },
+   "by": "kardashev",
+   "ledger_entry": 269,
+   "ledger_entry_hash": "33a8e0bb0c8eaec374bede7b3515bcf3767aa3dffa5f5f4d9e35e24a8562ae6c",
+   "added_in_commit": "7627239871902cf525dd4c2ad38833d67c1fc211",
+   "changed": {
+    "import_lines_replaced": 6,
+    "original_kept_from_line": 7,
+    "sha256_of_kept_part": "b7971eef3499b6bc6eac8ea9c1b06fa8a6f17b223968c0de1a90d32761e06c2b",
+    "names_defined": [
+     "Bounds.cap_3.Statement",
+     "Bounds.cap_4.Statement"
+    ],
+    "exported_theorem_added": "LeapsInBounds.Proofs.CapSetSearch.upper_4"
+   }
+  }
+ ]
+}
