@@ -1,0 +1,102 @@
+name: mod3-fan
+
+# A timing run for one idea about circuits of two-input gates that count inputs modulo 3. Scratch: nothing here is a
+# verdict of Proving Ground, and a "no" below is one solver's word without a checked proof.
+#
+# The question, for N inputs and remainder R with N + R one more than a multiple of 3: is there a circuit of 3N - 6
+# gates? For N = 5 the answer is known to be no. For N = 6 a no was reported in October 2026. For N = 7 it is open.
+# The idea: fix one input to 1. What is left counts N - 1 inputs and needs 3N - 8 gates, so only two gates can go,
+# and every gate that reads the fixed input goes. So every input is read at most twice, and more of that kind
+# (mod3/fan.py has each rule with its reason). The rules are written into the formula, and this run measures how
+# much smaller they make the question. "the second case" adds one rule that does not hold in general: the circuits
+# it leaves out are found another way, from the complete list of smallest circuits one input lower.
+#
+# Before any timing, mod3/selftest_fan.py checks that every rule's clauses say what its words say, on circuits that
+# break the rules.
+
+on:
+  push:
+    branches: [mod3-fan]
+
+permissions:
+  contents: read
+
+jobs:
+  ask:
+    name: ${{ matrix.name }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 350
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {name: "five inputs, no rules", n: 5, r: 2, s: 9, rules: "", limit: 7200}
+          - {name: "five inputs, the rules", n: 5, r: 2, s: 9, rules: "--twice --alive 1 --no-two-once --lone-dead 1", limit: 7200}
+          - {name: "five inputs, the second case", n: 5, r: 2, s: 9, rules: "--twice --alive 0,1 --no-two-once --lone-dead 1", limit: 7200}
+          - {name: "six inputs, the rules", n: 6, r: 1, s: 12, rules: "--twice --alive 1 --no-two-once --lone-dead 1", limit: 19500}
+          - {name: "six inputs, the second case", n: 6, r: 1, s: 12, rules: "--twice --alive 0,1 --no-two-once --lone-dead 1", limit: 19500}
+          - {name: "seven inputs, the rules", n: 7, r: 0, s: 15, rules: "--twice --alive 1 --no-two-once --lone-dead 1", limit: 19500}
+          - {name: "seven inputs, the second case", n: 7, r: 0, s: 15, rules: "--twice --alive 0,1 --no-two-once --lone-dead 1", limit: 19500}
+    env:
+      LEAN_VERSION: "4.36.0"
+      # sha256 of lean-4.36.0-linux.tar.zst as published with the release; its bin/ holds the solver CaDiCaL 2.1.2.
+      LEAN_SHA256: "2b7ab1ed8b92d2e6abfaf41344823b510064dbc9c0260cac73eb496ab2dea6eb"
+      N: ${{ matrix.n }}
+      R: ${{ matrix.r }}
+      S: ${{ matrix.s }}
+      RULES: ${{ matrix.rules }}
+      LIMIT: ${{ matrix.limit }}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          persist-credentials: false
+      - name: Install the pinned Lean release, for its solver, and the library the self-test uses
+        run: |
+          set -euo pipefail
+          curl -sSfL "https://github.com/leanprover/lean4/releases/download/v${LEAN_VERSION}/lean-${LEAN_VERSION}-linux.tar.zst" -o "$RUNNER_TEMP/lean.tar.zst"
+          echo "${LEAN_SHA256}  $RUNNER_TEMP/lean.tar.zst" | sha256sum -c -
+          sudo mkdir -p /opt/lean
+          sudo tar --zstd -xf "$RUNNER_TEMP/lean.tar.zst" -C /opt/lean --strip-components=1
+          echo "/opt/lean/bin" >> "$GITHUB_PATH"
+          python3 -m venv "$RUNNER_TEMP/venv"
+          "$RUNNER_TEMP/venv/bin/pip" install -q python-sat==1.8.dev17
+          sha256sum mod3/*.py
+      - name: The rules' clauses say what their words say
+        run: |
+          "$RUNNER_TEMP/venv/bin/python" mod3/selftest_fan.py | grep -v "proves nothing"
+      - name: Where the rules are theorems they lose no circuit - four inputs, remainder 2, six gates, five shapes
+        run: |
+          set -euo pipefail
+          "$RUNNER_TEMP/venv/bin/python" mod3/fan.py count 4 2 6 | tee "$RUNNER_TEMP/plain.txt"
+          "$RUNNER_TEMP/venv/bin/python" mod3/fan.py count 4 2 6 --twice --alive 0,1 --no-two-once --lone-dead 0,1 | tee "$RUNNER_TEMP/ruled.txt"
+          grep -q ": 26 circuits, 5 shapes" "$RUNNER_TEMP/plain.txt" && grep -q ": 26 circuits, 5 shapes" "$RUNNER_TEMP/ruled.txt"
+      - name: The question
+        run: |
+          set -uo pipefail
+          mkdir -p "$RUNNER_TEMP/out"
+          # shellcheck disable=SC2086
+          python3 mod3/fan.py cnf "$N" "$R" "$S" "$RUNNER_TEMP/q.cnf" $RULES | tee "$RUNNER_TEMP/out/question.txt"
+          start=$(date +%s)
+          cadical -t "$LIMIT" "$RUNNER_TEMP/q.cnf" > "$RUNNER_TEMP/out/solver.txt"; code=$?
+          took=$(( $(date +%s) - start ))
+          grep -E "^s |^c (total process time|conflicts:|decisions:)" "$RUNNER_TEMP/out/solver.txt" | head -8
+          case "$code" in
+            10) answer="YES, a circuit";;
+            20) answer="no";;
+            *)  answer="not decided within ${LIMIT} s";;
+          esac
+          echo "ANSWER for ($N, $R) in $S gates, rules [$RULES]: $answer; ${took} s; solver exit $code" | tee -a "$RUNNER_TEMP/out/question.txt"
+          if [ "$code" = "10" ]; then
+            # shellcheck disable=SC2086
+            python3 mod3/fan.py decode "$N" "$R" "$S" "$RUNNER_TEMP/out/solver.txt" $RULES | tee -a "$RUNNER_TEMP/out/question.txt"
+          fi
+          # the model lines are long; keep the rest of the solver's output
+          grep -v "^v " "$RUNNER_TEMP/out/solver.txt" > "$RUNNER_TEMP/out/solver_summary.txt" || true
+          [ "$code" = "10" ] || rm -f "$RUNNER_TEMP/out/solver.txt"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        if: ${{ always() }}
+        with:
+          name: mod3-fan-${{ matrix.n }}-${{ strategy.job-index }}
+          path: ${{ runner.temp }}/out
+          if-no-files-found: warn
+          retention-days: 30
