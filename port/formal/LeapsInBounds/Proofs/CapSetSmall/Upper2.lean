@@ -43,5 +43,5 @@ theorem Bounds.cap_2 : Bounds.cap_2.Statement := by
   decide +kernel
 
 /-- `LeapsInBounds.CapSet.UpperBound 2 4`, exported: No cap set in the plane over the field with three elements has more than 4 points. The theorem above is private to this module, as are its helpers. -/
-public theorem LeapsInBounds.Proofs.CapSetSearch.upper_2 : LeapsInBounds.CapSet.UpperBound 2 4 :=
+public theorem LeapsInBounds.Proofs.CapSetSmall.upper_2 : LeapsInBounds.CapSet.UpperBound 2 4 :=
   Bounds.cap_2
