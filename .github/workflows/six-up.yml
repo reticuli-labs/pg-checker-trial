@@ -1,0 +1,51 @@
+name: six-up
+
+# Upper bounds for the functions of six inputs that depend only on how many inputs are true: for each of the 35 classes
+# (a function, its complement, the function with every input negated, and both, are one class), the smallest circuit of
+# two-input gates that a random search finds. A circuit found is evaluated on all 64 inputs by separate code. A size at
+# which nothing was found proves nothing.
+# Nothing here is a verdict of Proving Ground. This is a scratch repository.
+
+on:
+  push:
+    branches: [six-up]
+
+permissions:
+  contents: read
+
+jobs:
+  search:
+    name: values ${{ matrix.v }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 200
+    strategy:
+      fail-fast: false
+      matrix:
+        v: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 17, 18, 19, 20, 21, 22, 25, 26, 28, 29, 30, 33, 34, 37, 38, 41, 42, 46, 49, 54, 62]
+    env:
+      V: ${{ matrix.v }}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          persist-credentials: false
+      - name: Build the search, and show it on a case that is known
+        working-directory: six
+        run: |
+          set -euo pipefail
+          sha256sum evolve_sym.c six_search.py
+          cc -O2 -o evolve_sym evolve_sym.c
+          # parity of six bits has a circuit of five gates, and none smaller is possible
+          python3 six_search.py 42 3 known.json --start 8 --per-size 60
+          python3 -c "import json; j = json.load(open('known.json')); print(j['best']); assert 5 <= j['best']['gates'] <= 6, j"
+      - name: Search
+        working-directory: six
+        run: |
+          set -euo pipefail
+          python3 six_search.py "$V" 170 "six_up_${V}.json" --procs 4 --start 17 --per-size 1500
+          cat "six_up_${V}.json" | head -c 600
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        if: always()
+        with:
+          name: six-up-${{ matrix.v }}
+          path: six/six_up_*.json
+          if-no-files-found: warn
