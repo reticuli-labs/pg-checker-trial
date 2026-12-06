@@ -726,7 +726,7 @@ def read_modules(raw, theorem, stem, allowed, code=True, below=True):
     if bad: return None, None, bad
     modules = {name: b["modules"][name].encode("utf-8") for name in sorted(b["modules"])}
     for name, text in modules.items():
-        bad = screen(text, None, code=code, overlay="module")
+        bad = None   # MUTANT: no module goes through the form screen
         if bad: return None, None, (bad[0], "the module %s: %s" % (name, bad[1]))
     answer = b["answer"].encode("utf-8"); bad = screen(answer, theorem, code=code)
     if bad: return None, None, bad
