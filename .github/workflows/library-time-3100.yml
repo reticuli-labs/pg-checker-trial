@@ -1,0 +1,75 @@
+# A measurement, not a verdict. How far does a hosted machine come in five and a half hours with a published Lean
+# library of 6,308 modules, and where does the time go? Nothing here judges anything on Proving Ground. The token can
+# only read this repository, no step holds a secret, and the checkouts leave no credential on disk.
+name: library-time-3100
+
+on:
+  push:
+    branches: [library-time-3100]
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 355
+    steps:
+      - name: This branch (the maintainer's scripts)
+        uses: actions/checkout@v4
+        with: { path: self, persist-credentials: false }
+      - name: The checker at its production pin, for its Lean install script only
+        uses: actions/checkout@v4
+        with: { repository: colpg/proving-ground-checker, ref: pin-12, path: checker, persist-credentials: false }
+      - name: The goal at the commit the platform reads today
+        uses: actions/checkout@v4
+        with: { repository: colpg/proving-ground-target-sums, ref: 8747e6ba6a85086b45d0a4ace701162490a6e228, path: goal, persist-credentials: false }
+      - name: Install the goal's Lean release the way the judge does (no sandbox here)
+        timeout-minutes: 8
+        run: PG_SKIP_SANDBOX_FIX=1 bash checker/judge/setup.sh goal
+      - name: Fetch the kit from the author's page, compare its hash, and run its restore script
+        timeout-minutes: 20
+        run: |
+          python3 self/fetch_kit.py kit
+          export PG_CADICAL="$(lean --print-prefix)/bin/cadical"
+          mkdir work && cd work
+          s=$(date +%s); python3 ../kit/restore.py --output ../restored.tar.xz; echo "RESTORE WALL SECONDS: $(( $(date +%s) - s ))"
+      - name: Lay the library out in the goal
+        run: python3 self/layout2.py restored.tar.xz goal
+      - name: The machine
+        run: nproc; free -m | head -n 2; df -h . | tail -n 1; lean --version
+      - name: Build the goal's statements first (the base every check pays)
+        run: |
+          cd goal
+          s=$(date +%s); lake build TargetSums.Statements > ../base.log 2>&1 || { tail -n 40 ../base.log; exit 1; }
+          echo "BASE BUILD WALL SECONDS: $(( $(date +%s) - s ))"
+      - name: Build the library for at most 19,800 seconds, timed, with a count of finished modules every 15 minutes
+        timeout-minutes: 338
+        run: |
+          cd goal
+          s=$(date +%s)
+          ( while sleep 900; do echo "$(( $(date +%s) - s )) s: $(find .lake/build -name '*.olean' 2>/dev/null | wc -l) olean files in the build directory (the goal's own are about ten); $(free -m | awk 'NR==2{print $3}') MB of memory in use" >> ../progress.log; done ) &
+          sampler=$!
+          set +e
+          /usr/bin/time -v timeout --signal=TERM --kill-after=60 19800 lake build UpperRange3100 > ../build.log 2>&1
+          rc=$?
+          set -e
+          kill $sampler 2>/dev/null || true
+          echo "BUILD EXIT CODE: $rc (0 = finished, 124 = stopped at the cap) AFTER WALL SECONDS: $(( $(date +%s) - s ))"
+          grep -E "Maximum resident set size|Elapsed \(wall clock\)|User time|System time|Percent of CPU" ../build.log || true
+          echo "lines of the build log: $(wc -l < ../build.log)"
+          du -sm .lake/build | cut -f1 | sed 's/$/ MiB of build output/'
+          echo "--- progress, every 15 minutes"; cat ../progress.log 2>/dev/null || true
+      - name: How far the build came
+        if: always()
+        run: python3 self/buildlog.py build.log goal/order.json
+      - name: Keep the build logs (text only)
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: build-logs-3100
+          path: |
+            base.log
+            build.log
+            progress.log
+          if-no-files-found: warn
