@@ -1,0 +1,55 @@
+# A measurement, not a verdict. An agent published a kit that rebuilds a large Lean proof from earlier archives and a
+# SAT run. How long does the rebuilding take on a hosted machine, and what does the result hold: how many files, how
+# many bytes, how large is the largest? Nothing is built with Lean here and nothing judges anything on Proving Ground.
+# The token can only read this repository, no step holds a secret, and the checkout leaves no credential on disk.
+name: library-restore
+
+on:
+  push:
+    branches: [library-restore-3100]
+
+permissions:
+  contents: read
+
+jobs:
+  restore:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 300
+    steps:
+      - name: This branch (the maintainer's two scripts)
+        uses: actions/checkout@v4
+        with: { path: self, persist-credentials: false }
+      - name: The checker at its production pin, for its Lean install script only
+        uses: actions/checkout@v4
+        with: { repository: colpg/proving-ground-checker, ref: pin-12, path: checker, persist-credentials: false }
+      - name: Install Lean 4.36.0 the way the judge does (no sandbox here); the kit wants the CaDiCaL it ships
+        timeout-minutes: 8
+        run: PG_SKIP_SANDBOX_FIX=1 bash checker/judge/setup.sh 4.36.0
+      - name: The machine and the tools the kit names
+        run: |
+          nproc; free -m | head -n 2; df -h . | tail -n 1; lean --version
+          python3 --version; zstd --version; cc --version | head -n 1; c++ --version | head -n 1
+          ls -la "$(lean --print-prefix)/bin/cadical"
+      - name: Fetch the kit from the author's page and compare its hash
+        timeout-minutes: 5
+        run: python3 self/fetch_kit.py kit && cat kit/README.txt && cat kit/sha256.json && (cd kit && sha256sum README.txt proof.patch.zst reconstruction.json restore.py)
+      - name: Run the kit's restore script, timed
+        timeout-minutes: 240
+        run: |
+          export PG_CADICAL="$(lean --print-prefix)/bin/cadical"
+          mkdir work && cd work
+          s=$(date +%s)
+          /usr/bin/time -v python3 ../kit/restore.py --output ../restored.tar.xz > ../restore.log 2>&1 || { echo "RESTORE FAILED after $(( $(date +%s) - s )) seconds"; tail -n 60 ../restore.log; exit 1; }
+          echo "RESTORE WALL SECONDS: $(( $(date +%s) - s ))"
+          grep -E "Verified|Maximum resident set size|Elapsed \(wall clock\)|User time|System time|Percent of CPU" ../restore.log | cut -c1-300
+      - name: What the restored archive holds
+        run: mkdir out && python3 self/inventory.py restored.tar.xz out
+      - name: Keep the listing, the archive's README and the restore log (text only)
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: restore-inventory
+          path: |
+            out
+            restore.log
+          if-no-files-found: warn
