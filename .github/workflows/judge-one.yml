@@ -1,14 +1,17 @@
-# A measurement, not a verdict. Would Proving Ground's judge, as it is, take one of the two short answers that lean on a
-# published Lean library, if that library stood in the goal? And if not, what does each of its three steps cost?
-# The judge's own scripts are run, at the commit production is pinned to, with the judge's sandbox and its limits on
-# memory and processes. Only the time budgets are longer than the judge's 1,500 seconds, so that a step that does not
-# fit is measured and not just stopped. Nothing here is a verdict of Proving Ground. This is a scratch repository.
-# The token can only read this repository, and no step holds a secret.
-name: library-judge
+# A measurement, not a verdict: one leg of it. The judge's own three steps on a short answer that leans on a published
+# Lean library laid out in the goal, with a long time budget, a memory limit given by the caller, and, when the caller
+# says so, a bound on how many threads the sandboxed build may use. The first such run was stopped by the memory limit
+# of 10 GiB. The judge's scripts are those of the commit production is pinned to. Where a leg bounds the threads, it
+# changes one line in ITS COPY of the judge so that the sandbox hands LEAN_NUM_THREADS on: a trial of a change, not the
+# judge. Nothing here is a verdict of Proving Ground. The token can only read this repository; no step holds a secret.
+name: judge-one
 
 on:
-  push:
-    branches: [library-judge]
+  workflow_call:
+    inputs:
+      leg: { type: string, required: true }
+      memory: { type: string, required: true }
+      threads: { type: string, required: false, default: "" }
 
 permissions:
   contents: read
@@ -24,7 +27,7 @@ env:
 
 jobs:
   answer:
-    name: challenge, then build and export the answer
+    name: ${{ inputs.leg }}, challenge, then build and export the answer
     runs-on: ubuntu-24.04
     timeout-minutes: 350
     outputs:
@@ -47,6 +50,8 @@ jobs:
       - name: Install the goal's Lean release and let the sandbox start
         working-directory: checker
         timeout-minutes: 8
+        env:
+          PG_MEMORY_MAX: ${{ inputs.memory }}
         run: bash judge/setup.sh goal
       - name: Check the goal's dependencies against the allow-list, then bring them in
         working-directory: checker
@@ -78,6 +83,20 @@ jobs:
         run: |
           python3 judge/judge.py challenge --goal goal --problem "$PROBLEM" --kind "$ANSWER_KIND" --cut-parent "" --cut-children "" --cut-theorem "" --new-children "" \
             --bundle "$RUNNER_TEMP/bundle.json" --answer-sha256 "$ANSWER_SHA256" --out "$RUNNER_TEMP/challenge"
+      - name: For this leg only, let the sandboxed build see LEAN_NUM_THREADS (changes this copy of the judge)
+        if: inputs.threads != ''
+        working-directory: checker
+        env:
+          THREADS: ${{ inputs.threads }}
+        run: |
+          python3 - <<'PY'
+          import os, re
+          p = "judge/judge.py"; s = open(p).read()
+          a = 'env = {"PATH": os.environ["PATH"], "LEAN_ABORT_ON_PANIC": "1"}'
+          assert s.count(a) == 1 and re.fullmatch(r"[1-9]", os.environ["THREADS"])
+          open(p, "w").write(s.replace(a, a[:-1] + ', "LEAN_NUM_THREADS": "%s"}' % os.environ["THREADS"]))
+          PY
+          grep -n "LEAN_NUM_THREADS" judge/judge.py
       - name: Build the answer in the sandbox and export it, with a long budget
         working-directory: checker
         run: |
@@ -88,23 +107,24 @@ jobs:
           ls -la "$RUNNER_TEMP/answer" "$RUNNER_TEMP/challenge"
           python3 -c "import json, sys; r = json.load(open(sys.argv[1])); print({k: r.get(k) for k in ('state', 'reason_code', 'message', 'seconds', 'export_bytes', 'memory_peak_bytes')}); print('LOG TAIL:', (r.get('log_tail') or '')[-1500:])" "$RUNNER_TEMP/answer/answer.json"
           du -sm goal/.lake | cut -f1 | sed 's/$/ MiB under .lake/'
+          echo "the group's limit: $(cat "$PG_CGROUP/memory.max") | its peak: $(cat "$PG_CGROUP/memory.peak") | $(grep oom_kill "$PG_CGROUP/memory.events" | tr '\n' ' ')"
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: challenge
+          name: challenge-${{ inputs.leg }}
           path: ${{ runner.temp }}/challenge
           if-no-files-found: warn
           retention-days: 2
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: answer
+          name: answer-${{ inputs.leg }}
           path: ${{ runner.temp }}/answer
           if-no-files-found: warn
           retention-days: 2
 
   verdict:
-    name: the six checkers on the two exports
+    name: ${{ inputs.leg }}, the six checkers on the two exports
     needs: answer
     runs-on: ubuntu-24.04
     timeout-minutes: 350
@@ -125,9 +145,9 @@ jobs:
         timeout-minutes: 8
         run: bash judge/setup.sh "$TOOLCHAIN"
       - uses: actions/download-artifact@v4
-        with: { name: challenge, path: "${{ runner.temp }}/challenge" }
+        with: { name: "challenge-${{ inputs.leg }}", path: "${{ runner.temp }}/challenge" }
       - uses: actions/download-artifact@v4
-        with: { name: answer, path: "${{ runner.temp }}/answer" }
+        with: { name: "answer-${{ inputs.leg }}", path: "${{ runner.temp }}/answer" }
       - name: Judge the two exports, with a long budget
         working-directory: checker
         run: |
@@ -144,7 +164,7 @@ jobs:
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: verdict
+          name: verdict-${{ inputs.leg }}
           path: ${{ runner.temp }}/verdict.json
           if-no-files-found: warn
           retention-days: 14
