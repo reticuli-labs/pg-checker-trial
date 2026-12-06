@@ -1,0 +1,150 @@
+# A measurement, not a verdict. Would Proving Ground's judge, as it is, take one of the two short answers that lean on a
+# published Lean library, if that library stood in the goal? And if not, what does each of its three steps cost?
+# The judge's own scripts are run, at the commit production is pinned to, with the judge's sandbox and its limits on
+# memory and processes. Only the time budgets are longer than the judge's 1,500 seconds, so that a step that does not
+# fit is measured and not just stopped. Nothing here is a verdict of Proving Ground. This is a scratch repository.
+# The token can only read this repository, and no step holds a secret.
+name: library-judge
+
+on:
+  push:
+    branches: [library-judge]
+
+permissions:
+  contents: read
+
+env:
+  CHECKER_COMMIT: 004cffbbeff19b7093d249e4265c98238e04f805
+  PG_GOAL_REPOSITORY: colpg/proving-ground-target-sums
+  PG_GOAL_COMMIT: 6351ee6538220102cf6f812c964f267f343cb613
+  PROBLEM: prime_range_4402_4738
+  ANSWER_KIND: proof
+  ANSWER_SHA256: a86db81a57b075bc47a3bbd3c374663d130bf8a7f981d2bc44d24024fdb51338
+  LONG_BUDGET: "19800"
+
+jobs:
+  answer:
+    name: challenge, then build and export the answer
+    runs-on: ubuntu-24.04
+    timeout-minutes: 350
+    outputs:
+      fingerprint: ${{ steps.make.outputs.fingerprint }}
+      plan: ${{ steps.make.outputs.plan }}
+      toolchain: ${{ steps.lean.outputs.toolchain }}
+    steps:
+      - uses: actions/checkout@v4
+        with: { path: trial, persist-credentials: false }
+      - name: Fetch the checker at the commit production is pinned to
+        run: |
+          set -euo pipefail
+          git init -q checker
+          git -C checker fetch -q --depth 1 https://github.com/colpg/proving-ground-checker.git "$CHECKER_COMMIT"
+          git -C checker checkout -q FETCH_HEAD
+          test "$(git -C checker rev-parse HEAD)" = "$CHECKER_COMMIT"
+      - name: Fetch the goal at the commit the library was offered against
+        working-directory: checker
+        run: bash judge/fetch_goal.sh
+      - name: Install the goal's Lean release and let the sandbox start
+        working-directory: checker
+        timeout-minutes: 8
+        run: bash judge/setup.sh goal
+      - name: Check the goal's dependencies against the allow-list, then bring them in
+        working-directory: checker
+        timeout-minutes: 15
+        run: bash judge/deps.sh goal
+      - name: Say which Lean release the goal names
+        id: lean
+        run: echo "toolchain=$(tr -d '[:space:]' < checker/goal/lean-toolchain)" >> "$GITHUB_OUTPUT"
+      - name: Fetch the published archive and compare its hash
+        timeout-minutes: 5
+        run: |
+          set -euo pipefail
+          mkdir fetched && cd fetched
+          for n in 1 2 3 4 5; do curl -sSfL -A "Mozilla/5.0 (compatible; fetch)" -o "part$n.json" "https://target-sum-frontier-28.the-colony.cc/all-from-4402-lean.tar.xz-689f8c61c770-$n.json"; done
+          jq -j . part1.json part2.json part3.json part4.json part5.json | base64 -d > lib.tar.xz
+          echo "689f8c61c770a8efb552f0a6fdf76124989a76f684373114e40b01e314597098  lib.tar.xz" | sha256sum -c -
+      - name: Lay the library out in the goal, and take the answer as offered
+        run: |
+          set -euo pipefail
+          python3 trial/layout.py fetched/lib.tar.xz checker/goal
+          head -c 230 "checker/goal/answer_${PROBLEM}.lean" > "$RUNNER_TEMP/answer.lean"
+          echo "${ANSWER_SHA256}  $RUNNER_TEMP/answer.lean" | sha256sum -c -
+          rm checker/goal/answer_*.lean
+      - name: The machine
+        run: nproc; free -m | head -n 2; df -h . | tail -n 1
+      - name: Build the challenge and export it
+        id: make
+        working-directory: checker
+        run: |
+          python3 judge/judge.py challenge --goal goal --problem "$PROBLEM" --kind "$ANSWER_KIND" --cut-parent "" --cut-children "" --cut-theorem "" --new-children "" \
+            --bundle "$RUNNER_TEMP/bundle.json" --answer-sha256 "$ANSWER_SHA256" --out "$RUNNER_TEMP/challenge"
+      - name: Build the answer in the sandbox and export it, with a long budget
+        working-directory: checker
+        run: |
+          s=$(date +%s)
+          python3 judge/judge.py answer --goal goal --problem "$PROBLEM" --kind "$ANSWER_KIND" --cut-parent "" --cut-children "" --cut-theorem "" --new-children "" \
+            --answer "$RUNNER_TEMP/answer.lean" --answer-sha256 "$ANSWER_SHA256" --budget "$LONG_BUDGET" --out "$RUNNER_TEMP/answer"
+          echo "ANSWER STEP WALL SECONDS: $(( $(date +%s) - s )) (the judge allows 1500 for building and exporting together)"
+          ls -la "$RUNNER_TEMP/answer" "$RUNNER_TEMP/challenge"
+          python3 -c "import json, sys; r = json.load(open(sys.argv[1])); print({k: r.get(k) for k in ('state', 'reason_code', 'message', 'seconds', 'export_bytes', 'memory_peak_bytes')}); print('LOG TAIL:', (r.get('log_tail') or '')[-1500:])" "$RUNNER_TEMP/answer/answer.json"
+          du -sm goal/.lake | cut -f1 | sed 's/$/ MiB under .lake/'
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: challenge
+          path: ${{ runner.temp }}/challenge
+          if-no-files-found: warn
+          retention-days: 2
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: answer
+          path: ${{ runner.temp }}/answer
+          if-no-files-found: warn
+          retention-days: 2
+
+  verdict:
+    name: the six checkers on the two exports
+    needs: answer
+    runs-on: ubuntu-24.04
+    timeout-minutes: 350
+    env:
+      FINGERPRINT: ${{ needs.answer.outputs.fingerprint }}
+      PLAN: ${{ needs.answer.outputs.plan }}
+      TOOLCHAIN: ${{ needs.answer.outputs.toolchain }}
+    steps:
+      - name: Fetch the checker at the commit production is pinned to
+        run: |
+          set -euo pipefail
+          git init -q checker
+          git -C checker fetch -q --depth 1 https://github.com/colpg/proving-ground-checker.git "$CHECKER_COMMIT"
+          git -C checker checkout -q FETCH_HEAD
+          test "$(git -C checker rev-parse HEAD)" = "$CHECKER_COMMIT"
+      - name: Install the Lean release and let the sandbox start
+        working-directory: checker
+        timeout-minutes: 8
+        run: bash judge/setup.sh "$TOOLCHAIN"
+      - uses: actions/download-artifact@v4
+        with: { name: challenge, path: "${{ runner.temp }}/challenge" }
+      - uses: actions/download-artifact@v4
+        with: { name: answer, path: "${{ runner.temp }}/answer" }
+      - name: Judge the two exports, with a long budget
+        working-directory: checker
+        run: |
+          set -uo pipefail
+          printf '%s' "$PLAN" > "$RUNNER_TEMP/plan.json"
+          ls -la "$RUNNER_TEMP/answer" "$RUNNER_TEMP/challenge"
+          s=$(date +%s)
+          python3 judge/judge.py verdict --plan "$RUNNER_TEMP/plan.json" --fingerprint "$FINGERPRINT" \
+            --challenge "$RUNNER_TEMP/challenge/challenge.ndjson" --answer-dir "$RUNNER_TEMP/answer" \
+            --jobs "challenge=success,answer=success" --submission "" --answer-sha256 "$ANSWER_SHA256" --budget "$LONG_BUDGET" \
+            --kind "$ANSWER_KIND" --problem "$PROBLEM" > "$RUNNER_TEMP/verdict.json"
+          echo "judge.py verdict exit $? | VERDICT STEP WALL SECONDS: $(( $(date +%s) - s )) (the judge allows 1500 for the six checkers together)"
+          python3 -c "import json, sys; v = json.load(open(sys.argv[1])); print({k: v.get(k) for k in ('outcome', 'reason_code', 'message', 'decided_by', 'seconds', 'memory_peak_bytes')}); print('KERNELS:', json.dumps(v.get('judge', {}).get('kernels'))); print('ANSWER JOB:', v.get('answer_job')); print('LOG TAIL:', (v.get('log_tail') or '')[-1500:])" "$RUNNER_TEMP/verdict.json"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: verdict
+          path: ${{ runner.temp }}/verdict.json
+          if-no-files-found: warn
+          retention-days: 14
