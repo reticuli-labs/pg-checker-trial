@@ -86,17 +86,20 @@ jobs:
             --answer "$RUNNER_TEMP/answer.lean" --answer-sha256 "$ANSWER_SHA256" --budget "$BUDGET" --out "$RUNNER_TEMP/answer"
           ls -la "$RUNNER_TEMP/answer" "$RUNNER_TEMP/challenge"
           python3 -c "import json, sys; r = json.load(open(sys.argv[1])); print({k: r.get(k) for k in ('state', 'reason_code', 'message', 'seconds', 'export_bytes', 'memory_peak_bytes')})" "$RUNNER_TEMP/answer/answer.json"
-      - name: Judge the two exports in each way and time every checker
+      # The first measurement (side/sidebyside.py, commit 0809d88 of this branch) found that side by side gains almost
+      # nothing on this kind of machine. This step asks why: side/cores.py.
+      - name: Measure the machine, then every checker's processor seconds and threads
         env:
           PLAN: ${{ steps.make.outputs.plan }}
         run: |
           set -euo pipefail
           printf '%s' "$PLAN" > "$RUNNER_TEMP/plan.json"
           nproc; free -m | head -2
-          python3 trial/side/sidebyside.py "$RUNNER_TEMP/plan.json" "$RUNNER_TEMP/challenge/challenge.ndjson" "$RUNNER_TEMP/answer/solution.ndjson" "side_${PROBLEM}.json"
+          lscpu | grep -E '^(Model name|Thread\(s\) per core|Core\(s\) per socket|Socket\(s\)|CPU\(s\)|L3 cache)' || true
+          python3 trial/side/cores.py "$RUNNER_TEMP/plan.json" "$RUNNER_TEMP/challenge/challenge.ndjson" "$RUNNER_TEMP/answer/solution.ndjson" "cores_${PROBLEM}.json"
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
         if: always()
         with:
-          name: side-${{ matrix.problem }}
-          path: side_*.json
+          name: cores-${{ matrix.problem }}
+          path: cores_*.json
           if-no-files-found: warn
