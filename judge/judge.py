@@ -902,7 +902,7 @@ def build_answer(goal, problem, kind, raw, budget, out, restore=False, screen_co
     def write(raw): os.makedirs(os.path.dirname(path), exist_ok=True); open(path, "wb").write(raw)
     # The answer's own directory, and for the corpus where what it held is put for the time of the build.
     own = path[:-5] if kind in ("proof", "refutation") else None; aside = None; written = []
-    if own and os.path.lexists(own):
+    if False and own and os.path.lexists(own):   # MUTANT: what an earlier answer left under the answer's module stays
         if restore: aside = tempfile.mkdtemp(prefix="pg-own-"); shutil.move(own, os.path.join(aside, "own"))
         elif os.path.isdir(own) and not os.path.islink(own): shutil.rmtree(own)
         else: os.unlink(own)
