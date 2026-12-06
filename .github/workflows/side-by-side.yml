@@ -1,0 +1,102 @@
+name: side-by-side
+
+# A measurement for colpg/proving-ground-checker: what the judging step of a check takes when the six checkers run one
+# after another, as today, and when they run in several runs of Lean's judge at once. The answers measured are public
+# answers that Proving Ground's judge has accepted on colpg/proving-ground-target-sums; each is fetched from the goal's
+# repository and its SHA-256 is compared with the one in the public ledger. The challenge and the answer are built and
+# exported by the checker's own scripts, at the checker commit named below.
+# Nothing here is a verdict of Proving Ground. This is a scratch repository.
+
+on:
+  push:
+    branches: [side-by-side]
+
+permissions:
+  contents: read
+
+env:
+  CHECKER_COMMIT: 8731a42dfef6321a0930e2a61488bd37aad9682f
+  PG_GOAL_REPOSITORY: colpg/proving-ground-target-sums
+  ANSWER_FROM: b2a4991d742e721b5f822e08f1c234870b4c6c90
+  ANSWER_KIND: proof
+  BUDGET: "1500"
+
+jobs:
+  measure:
+    name: ${{ matrix.problem }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 150
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - problem: prime_cases_563_563
+            goal_commit: 136014748c97d821fb59998210ce8378fdbf5cab
+            answer_sha256: 809687c499edff089c97e858744b29bd35e2e5c6e5330a75b57fa4d746d58a46
+          - problem: prime_cases_839_839
+            goal_commit: 9a691a2474c220f1c4f148691d57d549533a65f1
+            answer_sha256: 12f893476fa9dfd5a87dd2f5bdd33ff496d88f97f9a4f7aa6c9cdb990f28f79b
+          - problem: prime_band_6733_6937
+            goal_commit: 2a670208b8145efe3dd59146a0a9b005f101c3fa
+            answer_sha256: fb77010d493da61faffea043305147d1e55241045c9a80fd09172cfed62350b1
+    env:
+      PROBLEM: ${{ matrix.problem }}
+      PG_GOAL_COMMIT: ${{ matrix.goal_commit }}
+      ANSWER_SHA256: ${{ matrix.answer_sha256 }}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          persist-credentials: false
+          path: trial
+      - name: Fetch the checker at its commit
+        run: |
+          set -euo pipefail
+          git init -q checker
+          git -C checker fetch -q --depth 1 https://github.com/colpg/proving-ground-checker.git "$CHECKER_COMMIT"
+          git -C checker checkout -q FETCH_HEAD
+          test "$(git -C checker rev-parse HEAD)" = "$CHECKER_COMMIT"
+      - name: Fetch the goal at the commit the answer was judged at
+        working-directory: checker
+        run: bash judge/fetch_goal.sh
+      - name: Install the goal's Lean release and let the sandbox start
+        working-directory: checker
+        timeout-minutes: 8
+        run: bash judge/setup.sh goal
+      - name: Check the goal's dependencies against the allow-list, then bring them in
+        working-directory: checker
+        timeout-minutes: 15
+        run: bash judge/deps.sh goal
+      - name: Fetch the accepted answer and compare it with the ledger's SHA-256
+        run: |
+          set -euo pipefail
+          curl -sSf --proto '=https' --max-redirs 0 --max-filesize 262144 --max-time 60 \
+            "https://raw.githubusercontent.com/${PG_GOAL_REPOSITORY}/${ANSWER_FROM}/Proofs/${PROBLEM}.lean" -o "$RUNNER_TEMP/answer.lean"
+          echo "${ANSWER_SHA256}  $RUNNER_TEMP/answer.lean" | sha256sum -c -
+          wc -c "$RUNNER_TEMP/answer.lean"
+      - name: Build the challenge and export it
+        id: make
+        working-directory: checker
+        run: |
+          python3 judge/judge.py challenge --goal goal --problem "$PROBLEM" --kind "$ANSWER_KIND" --cut-parent "" --cut-children "" --cut-theorem "" --new-children "" \
+            --bundle "$RUNNER_TEMP/bundle.json" --answer-sha256 "$ANSWER_SHA256" --out "$RUNNER_TEMP/challenge"
+      - name: Build the answer in the sandbox and export it
+        working-directory: checker
+        run: |
+          python3 judge/judge.py answer --goal goal --problem "$PROBLEM" --kind "$ANSWER_KIND" --cut-parent "" --cut-children "" --cut-theorem "" --new-children "" \
+            --answer "$RUNNER_TEMP/answer.lean" --answer-sha256 "$ANSWER_SHA256" --budget "$BUDGET" --out "$RUNNER_TEMP/answer"
+          ls -la "$RUNNER_TEMP/answer" "$RUNNER_TEMP/challenge"
+          python3 -c "import json, sys; r = json.load(open(sys.argv[1])); print({k: r.get(k) for k in ('state', 'reason_code', 'message', 'seconds', 'export_bytes', 'memory_peak_bytes')})" "$RUNNER_TEMP/answer/answer.json"
+      - name: Judge the two exports in each way and time every checker
+        env:
+          PLAN: ${{ steps.make.outputs.plan }}
+        run: |
+          set -euo pipefail
+          printf '%s' "$PLAN" > "$RUNNER_TEMP/plan.json"
+          nproc; free -m | head -2
+          python3 trial/side/sidebyside.py "$RUNNER_TEMP/plan.json" "$RUNNER_TEMP/challenge/challenge.ndjson" "$RUNNER_TEMP/answer/solution.ndjson" "side_${PROBLEM}.json"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        if: always()
+        with:
+          name: side-${{ matrix.problem }}
+          path: side_*.json
+          if-no-files-found: warn
