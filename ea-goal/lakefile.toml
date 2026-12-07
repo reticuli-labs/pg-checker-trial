@@ -1,0 +1,13 @@
+name = "ea_codes_cost"
+defaultTargets = ["EACodes"]
+
+[[lean_lib]]
+name = "EACodes"
+
+[[lean_lib]]
+name = "Problems"
+globs = ["Problems.+"]
+
+[[lean_lib]]
+name = "Proofs"
+globs = ["Proofs.+"]

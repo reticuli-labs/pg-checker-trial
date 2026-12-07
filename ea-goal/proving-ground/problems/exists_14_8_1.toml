@@ -1,0 +1,12 @@
+id = "exists_14_8_1"
+kind = "prove"
+theorem = "EACodes.exists_14_8_1"
+statement = "EACodes.exists_14_8_1.Statement"
+level = "warm-up"
+places = 1
+uses = []
+fidelity = "unreviewed"
+note = ""
+
+[source]
+in_words = "There is an entanglement-assisted stabiliser code on fourteen qubits with eight logical qubits, six entangled pairs and distance one."
