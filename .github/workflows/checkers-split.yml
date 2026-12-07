@@ -2,6 +2,8 @@
 # on the export of a library of 796 modules (283,161,498 bytes; run 47693293527 of this repository), did not finish:
 # the first alone took about 15,000 s. Here each checker gets a machine and a budget of its own, on that same export,
 # through the judge's own configuration (`external_kernels`, without `--paranoid`), to learn what each one needs.
+# Each checker is called with the words the judge itself uses for it under `--paranoid` (read in the release's
+# Lake/CLI/Check.lean), and the control job shows first that each, so called, accepts a good answer.
 # Lean's own kernel runs in every leg, since the judge has no option that leaves it out.
 # The exports are artifacts of that earlier run. No answer is built here and no code of an answer runs.
 # The token can read this repository and its artifacts; no step holds a secret.
@@ -45,14 +47,73 @@ jobs:
           THEOREM: Control.two_plus_two
         run: |
           bad=0; i=0
-          # solution : expectation : name : command
-          for row in "Good:accept:-:-" "Good:accept:paranoid-alone:leanchecker-paranoid" "Good:accept:lean4lean-alone:lean4lean" \
-                     "Good:accept:nanoda-alone:nanoda_bin" "Good:accept:con-leche-alone:con-leche" "Good:accept:con-ron-alone:con-ron" \
-                     "Bad:reject:-:-" "Bad:reject:nanoda-alone:nanoda_bin" \
-                     "Good:not-accept:no-such-program:no-such-program-here" "Good:not-accept:always-no:false"; do
-            IFS=: read -r sol want n c <<< "$row"; i=$((i + 1))
+          # solution ; expectation ; name ; command. A name that holds "noda" is given the configuration file by the
+          # judge and every other name the export, so only the nanoda rows may hold it.
+          for row in "Good;accept;-;-" "Good;accept;paranoid-alone;leanchecker-paranoid --silent --from-export" "Good;accept;lean4lean-alone;lean4lean --import" \
+                     "Good;accept;nanoda-alone;nanoda_bin" "Good;accept;con-leche-alone;con-leche" "Good;accept;con-ron-alone;con-ron" \
+                     "Bad;reject;-;-" "Bad;reject;nanoda-alone;nanoda_bin" \
+                     "Good;not-accept;no-such-program;no-such-program-here" "Good;not-accept;always-no;false" \
+                     "Good;not-accept;paranoid-bare;leanchecker-paranoid" "Good;not-accept;lean4lean-bare;lean4lean"; do
+            IFS=";" read -r sol want n c <<< "$row"; i=$((i + 1))
             echo "===== $i: $sol with $n ($c), expecting $want"
             cp -r checker/controls "$RUNNER_TEMP/controls-$i"
             if SOLUTION_MODULE="$sol" EXPECT="$want" RUN_IN="$RUNNER_TEMP/controls-$i" python3 trial/split_check.py "$n" "$c" - - 300 "$RUNNER_TEMP/smoke-$i.json"; then echo "AS EXPECTED: $row"; else echo "NOT AS EXPECTED: $row"; bad=1; fi
           done
           exit "$bad"
+
+  split:
+    name: ${{ matrix.leg }} on the export of 283 MB
+    needs: smoke
+    runs-on: ubuntu-24.04
+    timeout-minutes: 350
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { leg: own-kernel, name: "-", command: "-" }
+          - { leg: paranoid, name: paranoid-alone, command: "leanchecker-paranoid --silent --from-export" }
+          - { leg: lean4lean, name: lean4lean-alone, command: "lean4lean --import" }
+          - { leg: nanoda, name: nanoda-alone, command: nanoda_bin }
+          - { leg: con-leche, name: con-leche-alone, command: con-leche }
+          - { leg: con-ron, name: con-ron-alone, command: con-ron }
+    steps:
+      - uses: actions/checkout@v4
+        with: { path: trial, persist-credentials: false }
+      - name: Fetch the checker at the commit production is pinned to
+        run: |
+          set -euo pipefail
+          git init -q checker
+          git -C checker fetch -q --depth 1 https://github.com/colpg/proving-ground-checker.git "$CHECKER_COMMIT"
+          git -C checker checkout -q FETCH_HEAD
+          test "$(git -C checker rev-parse HEAD)" = "$CHECKER_COMMIT"
+      - name: Install Lean 4.36.0 and let the sandbox start
+        working-directory: checker
+        timeout-minutes: 8
+        env:
+          PG_MEMORY_MAX: 13G
+        run: bash judge/setup.sh 4.36.0
+      - uses: actions/download-artifact@v4
+        with: { name: challenge-two-threads, path: "${{ runner.temp }}/challenge", run-id: "${{ env.EXPORT_RUN }}", github-token: "${{ github.token }}" }
+      - uses: actions/download-artifact@v4
+        with: { name: answer-two-threads, path: "${{ runner.temp }}/answer", run-id: "${{ env.EXPORT_RUN }}", github-token: "${{ github.token }}" }
+      - name: The machine and the two exports
+        run: |
+          nproc; free -m | head -n 2
+          ls -la "$RUNNER_TEMP/challenge" "$RUNNER_TEMP/answer"
+          sha256sum "$RUNNER_TEMP/challenge/challenge.ndjson" "$RUNNER_TEMP/answer/solution.ndjson"
+      - name: One checker on the two exports, with a budget of its own
+        env:
+          CHALLENGE_MODULE: Problems.prime_range_4402_4738
+          SOLUTION_MODULE: Proofs.prime_range_4402_4738
+          THEOREM: TargetSums.prime_range_4402_4738
+          LEG: ${{ matrix.leg }}
+          NAME: ${{ matrix.name }}
+          COMMAND: ${{ matrix.command }}
+        run: python3 trial/split_check.py "$NAME" "$COMMAND" "$RUNNER_TEMP/challenge/challenge.ndjson" "$RUNNER_TEMP/answer/solution.ndjson" 20100 "$RUNNER_TEMP/split-$LEG.json"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: split-${{ matrix.leg }}
+          path: ${{ runner.temp }}/split-${{ matrix.leg }}.json
+          if-no-files-found: warn
+          retention-days: 14
