@@ -1,0 +1,13 @@
+id = "bertrand"
+kind = "prove"
+theorem = "Heavy.bertrand"
+statement = "Heavy.bertrand.Statement"
+module = "Heavy.Statements.bertrand"
+level = "warm-up"
+places = 1
+uses = []
+fidelity = "confirmed"
+note = ""
+
+[source]
+in_words = "Between a positive number and its double there is a prime (Bertrand's postulate)."

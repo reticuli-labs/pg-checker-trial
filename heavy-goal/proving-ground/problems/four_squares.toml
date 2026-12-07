@@ -1,0 +1,13 @@
+id = "four_squares"
+kind = "prove"
+theorem = "Heavy.four_squares"
+statement = "Heavy.four_squares.Statement"
+module = "Heavy.Statements.four_squares"
+level = "warm-up"
+places = 1
+uses = []
+fidelity = "confirmed"
+note = ""
+
+[source]
+in_words = "Every natural number is a sum of four squares (Lagrange)."

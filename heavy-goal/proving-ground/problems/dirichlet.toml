@@ -1,0 +1,13 @@
+id = "dirichlet"
+kind = "prove"
+theorem = "Heavy.dirichlet"
+statement = "Heavy.dirichlet.Statement"
+module = "Heavy.Statements.dirichlet"
+level = "warm-up"
+places = 1
+uses = []
+fidelity = "confirmed"
+note = ""
+
+[source]
+in_words = "Every residue class of units modulo q holds infinitely many primes (Dirichlet's theorem)."
