@@ -1,0 +1,33 @@
+# A probe, not a verdict. Two modules each declare a local instance with no name, in one namespace; a third imports
+# both. Does Lean 4.36.0 take that, and does it depend on how the modules are named? Every Lean file here is the
+# maintainer's own, a few lines each. The token can only read this repository; no step holds a secret.
+name: instname-probe
+
+on:
+  push:
+    branches: [instname-probe]
+
+permissions:
+  contents: read
+
+jobs:
+  probe:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with: { path: self, persist-credentials: false }
+      - uses: actions/checkout@v4
+        with: { repository: colpg/proving-ground-checker, ref: pin-12, path: checker, persist-credentials: false }
+      - name: Install Lean 4.36.0 the way the judge does (no sandbox here)
+        timeout-minutes: 8
+        run: PG_SKIP_SANDBOX_FIX=1 bash checker/judge/setup.sh self/probe
+      - name: Build each target on its own and show what Lean says
+        run: |
+          cd self/probe
+          lean --version
+          for t in Base Show FlatS FlatC FlatD FlatPC Other.S Other.C Proofs.p_1_2.S Proofs.p_1_2.C Proofs.p_1_2.D Proofs.p_1_2.E Proofs.p_1_2; do
+            echo "===== lake build $t"
+            lake build "$t" > out.txt 2>&1; echo "exit $?"
+            tail -n 25 out.txt | cut -c1-600
+          done

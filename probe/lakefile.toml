@@ -1,0 +1,17 @@
+name = "probe"
+defaultTargets = []
+[[lean_lib]]
+name = "Base"
+[[lean_lib]]
+name = "Show"
+[[lean_lib]]
+name = "Flat"
+srcDir = "flat"
+roots = []
+globs = ["FlatA", "FlatB", "FlatC", "FlatD", "FlatS", "FlatPA", "FlatPB", "FlatPC"]
+[[lean_lib]]
+name = "Other"
+globs = ["Other.+"]
+[[lean_lib]]
+name = "Proofs"
+globs = ["Proofs.+"]
