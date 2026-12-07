@@ -20,25 +20,23 @@ jobs:
       - name: Install Lean 4.36.0 the way the judge does (no sandbox here)
         timeout-minutes: 8
         run: PG_SKIP_SANDBOX_FIX=1 bash checker/judge/setup.sh 4.36.0
-      - name: What the judge says of its options
+      - name: Where the release keeps the judge's source, and what it says of each checker
         run: |
-          lean --version
-          mkdir empty && cd empty
-          for a in "comparator --help" "comparator -h" "help comparator" "--help"; do
-            echo "===== lake $a"
-            if timeout 60 lake $a > out.txt 2>&1 < /dev/null; then echo "EXIT 0"; else echo "EXIT nonzero"; fi
-            head -n 120 out.txt | cut -c1-400
-          done
-      - name: The release's programs, and the option words inside the one that judges
+          find /opt/lean-4.36.0 -name "Check.lean" -path "*CLI*" | head -n 5
+          f="$(find /opt/lean-4.36.0 -name "Check.lean" -path "*Lake/CLI*" | head -n 1)"
+          if [ -n "$f" ]; then
+            wc -l "$f"
+            echo "===== lines that name a checker, a kernel or the paranoid option"
+            grep -n -i -E "paranoid|lean4lean|nanoda|leche|con-ron|conRon|external|kernel|leanchecker|spawn|args" "$f" | cut -c1-260 | head -n 260
+          else
+            echo "no source file for the judge in this release"
+          fi
+      - name: What the two checkers say when asked for help
         run: |
-          ls -la /opt/lean-4.36.0/bin | cut -c1-160
-          for f in /opt/lean-4.36.0/bin/*; do
-            if [ -f "$f" ] && grep -a -q -e "--challenge-from-export" "$f"; then
-              echo "===== option words in $f"
-              strings -n 4 "$f" | grep -E "^--[a-z][a-z-]+" | sort -u | head -n 200
-              echo "===== lines in $f that name a checker"
-              strings -n 4 "$f" | grep -i -E "paranoid|lean4lean|nanoda|con-leche|con-ron|Lean default|kernel" | sort -u | head -n 120 | cut -c1-300
-            fi
+          for c in leanchecker-paranoid lean4lean leanchecker; do
+            for a in "--help" "-h"; do
+              echo "===== $c $a"
+              if timeout 30 "$c" $a > out.txt 2>&1 < /dev/null; then echo "EXIT 0"; else echo "EXIT nonzero"; fi
+              head -n 40 out.txt | cut -c1-300
+            done
           done
-          echo "===== shared libraries that hold the option"
-          grep -a -l -r -e "--challenge-from-export" /opt/lean-4.36.0/lib 2>/dev/null | head -n 20 || true
