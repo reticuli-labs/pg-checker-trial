@@ -1,0 +1,55 @@
+# A probe, not a verdict. In colpg/proving-ground-target-sums a cut's own proof and one accepted answer to a piece
+# of that cut open with the same nine declarations, and that answer shares a block of helper names with another
+# accepted answer. A closing proof imports the cut's proof and then every piece's answer, in the cut's order.
+# Which clash does Lean 4.36.0 name first when it imports them? Three small files ask it, each importing public
+# files of the goal at one commit, and nothing is judged. A plain build on a machine that is thrown away:
+# no sandbox, no secret, a token that can only read this repository.
+name: closing-probe
+
+on:
+  push:
+    branches: [closing-probe]
+
+permissions:
+  contents: read
+
+env:
+  GOAL_COMMIT: 7a33894237c50e4580b32cc4a8f7ae843d3b68ca
+  CUT: prime_range_4739_6732_by_colour_geometry
+  SECOND: prime_range_4739_5903_step_two
+  THIRD: prime_range_4100_5903_sparse
+
+jobs:
+  probe:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+        with: { repository: colpg/proving-ground-checker, ref: pin-12, path: checker, persist-credentials: false }
+      - uses: actions/checkout@v4
+        with: { repository: colpg/proving-ground-target-sums, ref: "${{ env.GOAL_COMMIT }}", path: goal, persist-credentials: false }
+      - name: Install the goal's Lean release the way the judge does (no sandbox here)
+        timeout-minutes: 8
+        run: |
+          test "$(git -C goal rev-parse HEAD)" = "$GOAL_COMMIT"
+          PG_SKIP_SANDBOX_FIX=1 bash checker/judge/setup.sh goal
+      - name: Build the cut's proof and the two answers, one after another
+        working-directory: goal
+        run: |
+          lean --version; nproc; free -m | head -n 2
+          for m in "Cuts.$CUT" "Proofs.$SECOND" "Proofs.$THIRD"; do
+            s=$(date +%s)
+            if lake build "$m" > "$RUNNER_TEMP/build.txt" 2>&1; then echo "BUILT $m in $(( $(date +%s) - s )) s"; else echo "FAILED $m after $(( $(date +%s) - s )) s"; tail -n 30 "$RUNNER_TEMP/build.txt" | cut -c1-500; fi
+          done
+      - name: Three files that import them, and what Lean says of each
+        working-directory: goal
+        run: |
+          printf 'import Cuts.%s\nimport Proofs.%s\nimport Proofs.%s\n' "$CUT" "$SECOND" "$THIRD" > Proofs/closing_probe_a.lean
+          printf 'import Cuts.%s\nimport Proofs.%s\n' "$CUT" "$THIRD" > Proofs/closing_probe_b.lean
+          printf 'import Proofs.%s\nimport Proofs.%s\n' "$SECOND" "$THIRD" > Proofs/closing_probe_c.lean
+          printf 'import Cuts.%s\nimport Proofs.%s\n' "$CUT" "$SECOND" > Proofs/closing_probe_d.lean
+          for p in a b c d; do
+            echo "===== closing_probe_$p imports:"; cat "Proofs/closing_probe_$p.lean"
+            if lake build "Proofs.closing_probe_$p" > "$RUNNER_TEMP/probe.txt" 2>&1; then echo "RESULT $p: BUILT"; else echo "RESULT $p: FAILED"; fi
+            grep -n -E "error|already contains|failed" "$RUNNER_TEMP/probe.txt" | cut -c1-600 | head -n 12
+          done
