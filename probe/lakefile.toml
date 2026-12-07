@@ -8,7 +8,7 @@ name = "Show"
 name = "Flat"
 srcDir = "flat"
 roots = []
-globs = ["FlatA", "FlatB", "FlatC", "FlatD", "FlatS", "FlatPA", "FlatPB", "FlatPC"]
+globs = ["FlatA", "FlatB", "FlatC", "FlatD", "FlatS", "FlatPA", "FlatPB", "FlatPC", "FlatCls", "FlatTA", "FlatTB", "FlatTC", "FlatTS"]
 [[lean_lib]]
 name = "Other"
 globs = ["Other.+"]

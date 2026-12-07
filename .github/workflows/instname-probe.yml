@@ -26,8 +26,8 @@ jobs:
         run: |
           cd self/probe
           lean --version
-          for t in Base Show FlatS FlatC FlatD FlatPC Other.S Other.C Proofs.p_1_2.S Proofs.p_1_2.C Proofs.p_1_2.D Proofs.p_1_2.E Proofs.p_1_2; do
+          for t in Base Show FlatS FlatC FlatD FlatPC Other.S Other.C FlatTS FlatTC Proofs.p_1_2.S Proofs.p_1_2.C Proofs.p_1_2.D Proofs.p_1_2.E Proofs.p_1_2 Proofs.p_1_2.TS Proofs.p_1_2.TC; do
             echo "===== lake build $t"
-            lake build "$t" > out.txt 2>&1; echo "exit $?"
+            if lake build "$t" > out.txt 2>&1; then echo "BUILT"; else echo "FAILED"; fi
             tail -n 25 out.txt | cut -c1-600
           done
