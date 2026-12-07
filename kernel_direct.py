@@ -19,7 +19,7 @@ it exits 0 whatever the checker found.
 
 As the judge does, it reads the checker's exit code and nothing the checker prints: 0 is "accepts", anything else
 is "rejected". Where setup.sh made a control group (PG_CGROUP), the checker runs inside it."""
-import hashlib, json, os, resource, shutil, signal, subprocess, sys, tempfile, time
+import hashlib, json, os, shutil, signal, subprocess, sys, tempfile, time
 
 # name: (program in the release's bin directory, the arguments before the last). The last argument is the export,
 # or for a name that holds "noda" the configuration file. `bundledKernels` and `runBuiltinKernel`.
@@ -78,12 +78,19 @@ def main():
     if CGROUP: cmd = ["bash", "-c", 'echo $$ | sudo -n tee "$0/cgroup.procs" > /dev/null && exec "$@"', CGROUP] + cmd
     killed_before = group_number("memory.events", "oom_kill"); t0 = time.time(); stopped = False
     p = subprocess.Popen(cmd, cwd=tempfile.gettempdir(), stdin=subprocess.DEVNULL, stdout=subprocess.PIPE, stderr=subprocess.PIPE, start_new_session=True)
-    try: o, e = p.communicate(timeout=budget); rc = p.returncode
-    except subprocess.TimeoutExpired:
-        stopped = True
-        try: os.killpg(p.pid, signal.SIGKILL)
-        except (ProcessLookupError, PermissionError): pass
-        o, e = p.communicate(); rc = None
+    # While the checker runs, the control group's memory is read twice a second: the largest reading is this run's
+    # own peak (the group's own `memory.peak` is of everything that ever ran in it on this machine).
+    most = None
+    while True:
+        try: o, e = p.communicate(timeout=0.5); rc = p.returncode; break
+        except subprocess.TimeoutExpired:
+            now = group_number("memory.current", None)
+            if now is not None: most = now if most is None else max(most, now)
+            if time.time() - t0 < budget: continue
+            stopped = True
+            try: os.killpg(p.pid, signal.SIGKILL)
+            except (ProcessLookupError, PermissionError): pass
+            o, e = p.communicate(); rc = None; break
     seconds = round(time.time() - t0, 1); os.unlink(config)
     killed_after = group_number("memory.events", "oom_kill")
     text = lambda b: (b or b"").decode("utf-8", "replace")
@@ -92,8 +99,8 @@ def main():
               "exit_code": rc, "outcome": "stopped at the budget" if stopped else "accepts" if rc == 0 else "rejected",
               "stopped_at_budget": stopped, "seconds": seconds, "budget_seconds": budget,
               "export_bytes": os.path.getsize(export), "export_sha256": sha_file(export),
-              # The most memory any one process below this script held: the checker, when it is the only large one.
-              "largest_process_bytes": resource.getrusage(resource.RUSAGE_CHILDREN).ru_maxrss * 1024,
+              # The largest of the readings of the control group's memory taken while this checker ran.
+              "memory_seen_bytes": most,
               # The control group's own peak, which is of everything that ever ran in it on this machine.
               "memory_peak_bytes": group_number("memory.peak", None) if CGROUP else None, "memory_max": (open(os.path.join(CGROUP, "memory.max")).read().strip() if CGROUP else None),
               "oom_kill": None if killed_before is None or killed_after is None else killed_after - killed_before,
