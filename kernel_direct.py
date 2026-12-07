@@ -19,7 +19,7 @@ it exits 0 whatever the checker found.
 
 As the judge does, it reads the checker's exit code and nothing the checker prints: 0 is "accepts", anything else
 is "rejected". Where setup.sh made a control group (PG_CGROUP), the checker runs inside it."""
-import hashlib, json, os, shutil, signal, subprocess, sys, tempfile, time
+import hashlib, json, os, resource, shutil, signal, subprocess, sys, tempfile, time
 
 # name: (program in the release's bin directory, the arguments before the last). The last argument is the export,
 # or for a name that holds "noda" the configuration file. `bundledKernels` and `runBuiltinKernel`.
@@ -92,7 +92,10 @@ def main():
               "exit_code": rc, "outcome": "stopped at the budget" if stopped else "accepts" if rc == 0 else "rejected",
               "stopped_at_budget": stopped, "seconds": seconds, "budget_seconds": budget,
               "export_bytes": os.path.getsize(export), "export_sha256": sha_file(export),
-              "memory_peak_bytes": group_number("memory.peak", None) if CGROUP else None,
+              # The most memory any one process below this script held: the checker, when it is the only large one.
+              "largest_process_bytes": resource.getrusage(resource.RUSAGE_CHILDREN).ru_maxrss * 1024,
+              # The control group's own peak, which is of everything that ever ran in it on this machine.
+              "memory_peak_bytes": group_number("memory.peak", None) if CGROUP else None, "memory_max": (open(os.path.join(CGROUP, "memory.max")).read().strip() if CGROUP else None),
               "oom_kill": None if killed_before is None or killed_after is None else killed_after - killed_before,
               "stdout_bytes": len(o or b""), "stderr_bytes": len(e or b""), "stdout_tail": text(o)[-1500:], "stderr_tail": text(e)[-1500:]}
     json.dump(report, open(out, "w", encoding="utf-8"), indent=1)

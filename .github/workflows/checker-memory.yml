@@ -1,0 +1,72 @@
+# A measurement, not a verdict. On the export of a library of 796 modules (283,161,498 bytes; run 47693293527 of this
+# repository) the checker con-ron, given a machine of its own, was killed at the memory limit of 13 GiB after 278 s
+# (run 47741047574). How much does it need, and how does that grow with the export? An export's first N lines are an
+# export too, so each leg starts ONE checker directly (kernel_direct.py: the judge's own command and sandbox) on
+# longer and longer parts of that export, under the same limit of 13 GiB, and notes time and memory for each.
+# The leg with Lean's own kernel is the control of the method: it must accept the parts it is given.
+# The export is an artifact of the earlier run. No answer is built here and no code of an answer runs.
+# The token can read this repository and its artifacts; no step holds a secret.
+name: checker-memory
+
+on:
+  push:
+    branches: [checker-memory]
+
+permissions:
+  contents: read
+  actions: read
+
+env:
+  CHECKER_COMMIT: 92782df1272f12a2380532266825e8e1d9d48740
+  EXPORT_RUN: "47693293527"
+  AXIOMS: '["propext", "Quot.sound", "Classical.choice"]'
+
+jobs:
+  parts:
+    name: ${{ matrix.leg }} on growing parts of the export of 283 MB
+    runs-on: ubuntu-24.04
+    timeout-minutes: 240
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { leg: own-kernel, checker: "Lean default", fractions: "0.02 0.05 0.1" }
+          - { leg: con-ron, checker: "con-ron", fractions: "0.02 0.05 0.1 0.2 0.4 0.7 1.0" }
+          - { leg: con-leche, checker: "con-leche", fractions: "0.02 0.05 0.1 0.2 0.4 0.7 1.0" }
+          - { leg: nanoda, checker: "nanoda", fractions: "0.02 0.05 0.1 0.2 0.4" }
+    steps:
+      - uses: actions/checkout@v4
+        with: { path: trial, persist-credentials: false }
+      - name: Fetch the checker at the head of its pull request for large answers
+        run: |
+          set -euo pipefail
+          git init -q checker
+          git -C checker fetch -q --depth 1 https://github.com/colpg/proving-ground-checker.git "$CHECKER_COMMIT"
+          git -C checker checkout -q FETCH_HEAD
+          test "$(git -C checker rev-parse HEAD)" = "$CHECKER_COMMIT"
+      - name: Install Lean 4.36.0 and let the sandbox start
+        working-directory: checker
+        timeout-minutes: 8
+        env:
+          PG_MEMORY_MAX: 13G
+        run: bash judge/setup.sh 4.36.0
+      - uses: actions/download-artifact@v4
+        with: { name: answer-two-threads, path: "${{ runner.temp }}/answer", run-id: "${{ env.EXPORT_RUN }}", github-token: "${{ github.token }}" }
+      - name: The machine and the export
+        run: |
+          nproc; free -m | head -n 2
+          ls -la "$RUNNER_TEMP/answer"
+          sha256sum "$RUNNER_TEMP/answer/solution.ndjson"
+      - name: One checker on growing parts of the export
+        env:
+          LEG: ${{ matrix.leg }}
+          CHECKER: ${{ matrix.checker }}
+          FRACTIONS: ${{ matrix.fractions }}
+        run: python3 trial/prefix_runs.py "$CHECKER" "$RUNNER_TEMP/answer/solution.ndjson" 1500 "$RUNNER_TEMP/parts-$LEG.json" $FRACTIONS
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: parts-${{ matrix.leg }}
+          path: ${{ runner.temp }}/parts-${{ matrix.leg }}.json
+          if-no-files-found: warn
+          retention-days: 14
