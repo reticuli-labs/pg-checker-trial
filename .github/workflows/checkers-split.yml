@@ -1,0 +1,58 @@
+# A measurement, not a verdict. The six checkers of Lean's judge, run one after another inside one budget of 19,800 s
+# on the export of a library of 796 modules (283,161,498 bytes; run 47693293527 of this repository), did not finish:
+# the first alone took about 15,000 s. Here each checker gets a machine and a budget of its own, on that same export,
+# through the judge's own configuration (`external_kernels`, without `--paranoid`), to learn what each one needs.
+# Lean's own kernel runs in every leg, since the judge has no option that leaves it out.
+# The exports are artifacts of that earlier run. No answer is built here and no code of an answer runs.
+# The token can read this repository and its artifacts; no step holds a secret.
+name: checkers-split
+
+on:
+  push:
+    branches: [library-checkers-split]
+
+permissions:
+  contents: read
+  actions: read
+
+env:
+  CHECKER_COMMIT: 004cffbbeff19b7093d249e4265c98238e04f805
+  EXPORT_RUN: "47693293527"
+  AXIOMS: '["propext", "Quot.sound", "Classical.choice"]'
+
+jobs:
+  smoke:
+    name: the small control, with each checker named alone
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with: { path: trial, persist-credentials: false }
+      - name: Fetch the checker at the commit production is pinned to
+        run: |
+          set -euo pipefail
+          git init -q checker
+          git -C checker fetch -q --depth 1 https://github.com/colpg/proving-ground-checker.git "$CHECKER_COMMIT"
+          git -C checker checkout -q FETCH_HEAD
+          test "$(git -C checker rev-parse HEAD)" = "$CHECKER_COMMIT"
+      - name: Install Lean 4.36.0 and let the sandbox start
+        working-directory: checker
+        timeout-minutes: 8
+        run: bash judge/setup.sh 4.36.0
+      - name: The control's good answer must be accepted and its bad answer rejected, whichever checker is named
+        env:
+          CHALLENGE_MODULE: Challenge
+          THEOREM: Control.two_plus_two
+        run: |
+          bad=0; i=0
+          # solution : expectation : name : command
+          for row in "Good:accept:-:-" "Good:accept:paranoid-alone:leanchecker-paranoid" "Good:accept:lean4lean-alone:lean4lean" \
+                     "Good:accept:nanoda-alone:nanoda_bin" "Good:accept:con-leche-alone:con-leche" "Good:accept:con-ron-alone:con-ron" \
+                     "Bad:reject:-:-" "Bad:reject:nanoda-alone:nanoda_bin" \
+                     "Good:not-accept:no-such-program:no-such-program-here" "Good:not-accept:always-no:false"; do
+            IFS=: read -r sol want n c <<< "$row"; i=$((i + 1))
+            echo "===== $i: $sol with $n ($c), expecting $want"
+            cp -r checker/controls "$RUNNER_TEMP/controls-$i"
+            if SOLUTION_MODULE="$sol" EXPECT="$want" RUN_IN="$RUNNER_TEMP/controls-$i" python3 trial/split_check.py "$n" "$c" - - 300 "$RUNNER_TEMP/smoke-$i.json"; then echo "AS EXPECTED: $row"; else echo "NOT AS EXPECTED: $row"; bad=1; fi
+          done
+          exit "$bad"
