@@ -80,12 +80,20 @@ def main():
     p = subprocess.Popen(cmd, cwd=tempfile.gettempdir(), stdin=subprocess.DEVNULL, stdout=subprocess.PIPE, stderr=subprocess.PIPE, start_new_session=True)
     # While the checker runs, the control group's memory is read twice a second: the largest reading is this run's
     # own peak (the group's own `memory.peak` is of everything that ever ran in it on this machine).
-    most = None
+    # Where the group may swap (the swap measurement lets it), the swap it holds is read too: what a checker needs
+    # is the two together. With PROGRESS set, a line a minute goes to the log, so a job that is cut off leaves figures.
+    most = None; most_swap = None; most_both = None; said = t0; mib = lambda n: "?" if n is None else str(n >> 20)
     while True:
         try: o, e = p.communicate(timeout=0.5); rc = p.returncode; break
         except subprocess.TimeoutExpired:
-            now = group_number("memory.current", None)
-            if now is not None: most = now if most is None else max(most, now)
+            now = group_number("memory.current", None); swap = group_number("memory.swap.current", None)
+            if now is not None:
+                most = now if most is None else max(most, now)
+                both = now + (swap or 0); most_both = both if most_both is None else max(most_both, both)
+            if swap is not None: most_swap = swap if most_swap is None else max(most_swap, swap)
+            if os.environ.get("PROGRESS") and time.time() - said >= 60:
+                said = time.time()
+                print("at %6.0f s: memory %s MiB, swap %s MiB; the most of the two together so far %s MiB" % (said - t0, mib(now), mib(swap), mib(most_both)), flush=True)
             if time.time() - t0 < budget: continue
             stopped = True
             try: os.killpg(p.pid, signal.SIGKILL)
@@ -101,6 +109,9 @@ def main():
               "export_bytes": os.path.getsize(export), "export_sha256": sha_file(export),
               # The largest of the readings of the control group's memory taken while this checker ran.
               "memory_seen_bytes": most,
+              # The largest readings of the swap the group held, and of memory and swap together (None: not readable).
+              "swap_seen_bytes": most_swap, "memory_and_swap_seen_bytes": most_both,
+              "swap_max": (open(os.path.join(CGROUP, "memory.swap.max")).read().strip() if CGROUP and os.path.exists(os.path.join(CGROUP, "memory.swap.max")) else None),
               # The control group's own peak, which is of everything that ever ran in it on this machine.
               "memory_peak_bytes": group_number("memory.peak", None) if CGROUP else None, "memory_max": (open(os.path.join(CGROUP, "memory.max")).read().strip() if CGROUP else None),
               "oom_kill": None if killed_before is None or killed_after is None else killed_after - killed_before,

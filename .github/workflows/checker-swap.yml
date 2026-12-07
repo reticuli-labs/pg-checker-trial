@@ -1,0 +1,114 @@
+# A measurement, not a verdict. On the export of a library of 796 modules (283,161,498 bytes; run 47693293527 of this
+# repository) two of the checkers Lean 4.36.0 bundles were killed at a memory limit of 13 GiB on a machine of 15.6 GiB:
+# con-ron after 278 s and con-leche after 4,467 s (run 47741047574). How much do they need? A hosted machine cannot
+# say with its memory alone, so here the control group may swap: the machine gets a large swap file, the group keeps
+# its 13 GiB of memory and may use the swap without limit, and the script reads memory and swap together twice a
+# second. Swapping makes a run much slower, so the times here say nothing about a machine with enough memory, and a
+# leg may be cut off by the job's time; the line it prints each minute then gives a floor, not the need.
+# The control leg shows that the method counts swap: con-ron on the first fifth of the export, which was seen to hold
+# 1,253 MiB (run 47764750914), under a limit of 512 MiB. It must accept, and must be seen to swap.
+# Each leg starts ONE checker directly (kernel_direct.py: the judge's own command and sandbox).
+# The export is an artifact of the earlier run. No answer is built here and no code of an answer runs.
+# The token can read this repository and its artifacts; no step holds a secret.
+name: checker-swap
+
+on:
+  push:
+    branches: [checker-swap]
+
+permissions:
+  contents: read
+  actions: read
+
+env:
+  CHECKER_COMMIT: 92782df1272f12a2380532266825e8e1d9d48740
+  EXPORT_RUN: "47693293527"
+  AXIOMS: '["propext", "Quot.sound", "Classical.choice"]'
+
+jobs:
+  swap:
+    name: ${{ matrix.leg }} with swap
+    runs-on: ubuntu-24.04
+    timeout-minutes: 350
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { leg: control, checker: "con-ron", fraction: "0.2", memory: "512M", budget: "1500", expect: "accept" }
+          - { leg: con-ron, checker: "con-ron", fraction: "1.0", memory: "13G", budget: "19800", expect: "" }
+          - { leg: con-leche, checker: "con-leche", fraction: "1.0", memory: "13G", budget: "19800", expect: "" }
+    steps:
+      - uses: actions/checkout@v4
+        with: { path: trial, persist-credentials: false }
+      - name: Fetch the checker at the head of its pull request for large answers
+        run: |
+          set -euo pipefail
+          git init -q checker
+          git -C checker fetch -q --depth 1 https://github.com/colpg/proving-ground-checker.git "$CHECKER_COMMIT"
+          git -C checker checkout -q FETCH_HEAD
+          test "$(git -C checker rev-parse HEAD)" = "$CHECKER_COMMIT"
+      - name: Install Lean 4.36.0 and let the sandbox start
+        working-directory: checker
+        timeout-minutes: 8
+        env:
+          PG_MEMORY_MAX: 13G
+        run: bash judge/setup.sh 4.36.0
+      - uses: actions/download-artifact@v4
+        with: { name: answer-two-threads, path: "${{ runner.temp }}/answer", run-id: "${{ env.EXPORT_RUN }}", github-token: "${{ github.token }}" }
+      - name: A swap file, and the control group may use it
+        env:
+          MEMORY: ${{ matrix.memory }}
+        run: |
+          set -euo pipefail
+          nproc; free -m; df -BG --output=avail,target / /mnt || true
+          where=/mnt; test -d /mnt || where=/
+          avail=$(df -BG --output=avail "$where" | tail -n 1 | tr -dc 0-9)
+          size=$(( avail - 8 )); if [ "$size" -gt 56 ]; then size=56; fi
+          test "$size" -ge 8
+          echo "swap file: ${size} GiB under $where"
+          sudo fallocate -l "${size}G" "$where/pg-swap"
+          sudo chmod 600 "$where/pg-swap"
+          sudo mkswap "$where/pg-swap" > /dev/null
+          sudo swapon "$where/pg-swap"
+          swapon --show; free -m
+          echo "$MEMORY" | sudo tee "$PG_CGROUP/memory.max" > /dev/null
+          echo max | sudo tee "$PG_CGROUP/memory.swap.max" > /dev/null
+          echo "control group: memory.max $(cat "$PG_CGROUP/memory.max"), memory.swap.max $(cat "$PG_CGROUP/memory.swap.max")"
+      - name: One checker on the export, the group free to swap
+        env:
+          LEG: ${{ matrix.leg }}
+          CHECKER: ${{ matrix.checker }}
+          FRACTION: ${{ matrix.fraction }}
+          BUDGET: ${{ matrix.budget }}
+          EXPECT: ${{ matrix.expect }}
+          PROGRESS: "1"
+        run: |
+          set -euo pipefail
+          export="$RUNNER_TEMP/answer/solution.ndjson"
+          sha256sum "$export"
+          lines=$(wc -l < "$export")
+          n=$(python3 -c "import math, sys; print(min(int(sys.argv[1]), math.ceil(float(sys.argv[2]) * int(sys.argv[1]))))" "$lines" "$FRACTION")
+          head -n "$n" "$export" > "$RUNNER_TEMP/part.ndjson"
+          echo "the export: $lines lines; this leg takes the first $n: $(stat -c %s "$RUNNER_TEMP/part.ndjson") bytes"
+          python3 trial/kernel_direct.py "$CHECKER" "$RUNNER_TEMP/part.ndjson" "$BUDGET" "$RUNNER_TEMP/swap-$LEG.json"
+      - name: The control must have been seen to swap
+        if: matrix.leg == 'control'
+        env:
+          LEG: ${{ matrix.leg }}
+        run: |
+          python3 - "$RUNNER_TEMP/swap-$LEG.json" <<'PY'
+          import json, sys
+          d = json.load(open(sys.argv[1]))
+          print("outcome %s | memory seen %s | swap seen %s | together %s" % (d["outcome"], d["memory_seen_bytes"], d["swap_seen_bytes"], d["memory_and_swap_seen_bytes"]))
+          assert d["outcome"] == "accepts", "the control did not accept"
+          assert d["swap_seen_bytes"] and d["swap_seen_bytes"] > 300 * 2 ** 20, "the control was not seen to swap: the method does not count swap"
+          assert d["memory_seen_bytes"] <= 512 * 2 ** 20 + 2 ** 20, "the control's memory passed its limit"
+          print("AS EXPECTED: under 512 MiB the checker swapped and still accepted")
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: swap-${{ matrix.leg }}
+          path: ${{ runner.temp }}/swap-${{ matrix.leg }}.json
+          if-no-files-found: warn
+          retention-days: 14
