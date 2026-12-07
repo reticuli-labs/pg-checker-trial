@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
-"""heavy_runs.py CHECKER_DIR GOAL_DIR PROBLEM OUT_JSON
+"""leaps_runs.py CHECKER_DIR GOAL_DIR PROBLEM OUT_JSON
 
-A measurement, not a verdict. What does it cost the judge to check a proof that rests on Mathlib?
+A measurement, not a verdict. Does the judge read a Lean file in module style rightly, and what does it cost the
+judge to check a proof that rests on Mathlib? compose.py says what the cases are.
 
 A proof that uses a theorem of Mathlib brings that theorem's whole proof with it, and all that proof reaches:
 the export the six checkers read holds every declaration between the answer and Lean's axioms. So a short answer
@@ -19,7 +20,8 @@ is the group's whole charge, which counts the file cache of everything read or w
 compiled files among them) and so overstates a need. `anon_shmem` is the memory of the processes themselves plus
 what they hold in memory-backed files: that part cannot be given back, and it is the one the limit kills for.
 
-Exits 0 whatever was found. The report says what failed."""
+Step 4 runs only with ALONE=1 in the environment. With EXPECT in the environment the script exits 1 when the
+case did not end as EXPECT says (`accepted` or `rejected`); with none it exits 0 whatever was found."""
 import json, os, signal, subprocess, sys, tempfile, threading, time
 
 checker, goal, problem, out = os.path.abspath(sys.argv[1]), os.path.abspath(sys.argv[2]), sys.argv[3], sys.argv[4]
@@ -116,7 +118,7 @@ def main():
     # 1. The challenge.
     try: p, mem = watched(lambda: judge.make_challenge(goal, problem, "proof", c))
     except judge.GOAL_ERRORS as e:
-        row["challenge"] = {"failed": str(e)[:3000]}; save(); print("%s: THE CHALLENGE COULD NOT BE MADE: %s" % (problem, str(e)[:3000])); return
+        row["challenge"] = {"failed": str(e)[:3000]}; save(); print("%s: THE CHALLENGE COULD NOT BE MADE: %s" % (problem, str(e)[:3000])); return "no challenge"
     ch = os.path.join(c, "challenge.ndjson")
     row["challenge"] = {"export_bytes": p["export_bytes"], "export_lines": sum(1 for _ in open(ch, "rb")), "seconds": p["seconds"], "memory": mem}; save()
     print("%s: challenge export %d bytes in %.1f s" % (problem, p["export_bytes"], p["seconds"]), flush=True)
@@ -125,7 +127,7 @@ def main():
     rep, mem = watched(lambda: judge.build_answer(goal, problem, "proof", raw, JUDGE_BUDGET, a, restore=True))
     row["answer"] = dict({k: rep.get(k) for k in ("state", "reason_code", "message", "seconds", "export_bytes")}, memory=mem); save()
     if rep["state"] != "exported":
-        print("%s: THE ANSWER WAS NOT EXPORTED: %s: %s" % (problem, rep.get("reason_code"), (rep.get("message") or "")[:3000])); print((rep.get("log_tail") or "")[-3000:]); return
+        print("%s: THE ANSWER WAS NOT EXPORTED: %s: %s" % (problem, rep.get("reason_code"), (rep.get("message") or "")[:3000])); print((rep.get("log_tail") or "")[-3000:]); return "rejected"
     sol = os.path.join(a, "solution.ndjson"); row["answer"]["export_lines"] = sum(1 for _ in open(sol, "rb")); save()
     print("%s: answer export %d bytes, %d lines, built and exported in %.1f s (the group at most %s that cannot be given back)"
           % (problem, rep["export_bytes"], row["answer"]["export_lines"], rep["seconds"], mib(mem["anon_shmem_most"])), flush=True)
@@ -137,6 +139,7 @@ def main():
     print("%s: THE JUDGE: %s, %s in %.1f s under %s | most that cannot be given back %s | whole charge at most %s"
           % (problem, outcome, code, secs, limit, mib(mem["anon_shmem_most"]), mib(mem["current_most"])), flush=True)
     for k in kernels: print("      %-14s %-9s %s s" % (k["name"], k["outcome"], k["seconds"]), flush=True)
+    if os.environ.get("ALONE", "") != "1": row["group_at_end"] = sample(); save(); return outcome
     # 4. Each checker alone, with a higher limit, so that a need between the two limits can be seen.
     row["alone_memory_limit"] = group_limit(ALONE_MEMORY); row["alone"] = []
     for name in judge.KERNELS:
@@ -144,8 +147,10 @@ def main():
         print("      alone %-14s %-21s exit %-5s %8.1f s | most that cannot be given back %s | whole charge at most %s | killed for memory: %s"
               % (name, r["outcome"], r["exit_code"], r["seconds"], mib(r["memory"]["anon_shmem_most"]), mib(r["memory"]["current_most"]), r["killed_for_memory"]), flush=True)
         if r["stdout_tail"].strip(): print("            it printed: " + " | ".join(r["stdout_tail"].strip().split("\n")[-2:])[-240:], flush=True)
-    row["group_at_end"] = sample(); save()
+    row["group_at_end"] = sample(); save(); return outcome
 
 
 if __name__ == "__main__":
-    main()
+    final = main(); expect = os.environ.get("EXPECT", "")
+    print("%s: ENDED %s | expected: %s" % (problem, final, expect or "nothing, a measurement"), flush=True)
+    if expect and final != expect: print("NOT AS EXPECTED"); sys.exit(1)

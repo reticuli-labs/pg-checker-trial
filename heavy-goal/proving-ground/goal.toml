@@ -1,7 +1,0 @@
-title = "A measurement: theorems of Mathlib through the six checkers"
-licence = "MIT"
-statements = "Heavy.Statements"
-roots = ["add_comm", "sqrt_two_irrational", "two_squares", "four_squares", "bertrand", "quadratic_reciprocity", "pi_gt_three", "flt_three", "fta", "basel", "ftc", "gaussian_integral", "dirichlet"]
-permitted_axioms = ["propext", "Quot.sound", "Classical.choice"]
-may_import = ["Heavy", "Mathlib"]
-report_to = ""

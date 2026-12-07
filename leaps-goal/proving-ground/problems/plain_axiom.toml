@@ -1,0 +1,12 @@
+id = "plain_axiom"
+kind = "prove"
+theorem = "Pilot.plain_axiom"
+statement = "Pilot.Lower5"
+level = "warm-up"
+places = 1
+uses = []
+fidelity = "confirmed"
+note = ""
+
+[source]
+in_words = "Five unit squares do not fit in a square of side less than the square root of five. A probe case: an ordinary file with an axiom: must be rejected."

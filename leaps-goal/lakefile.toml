@@ -1,5 +1,5 @@
-name = "mathlib_fixture"
-defaultTargets = ["Heavy"]
+name = "leaps_probe"
+defaultTargets = ["Pilot"]
 
 [[require]]
 name = "mathlib"
@@ -7,7 +7,12 @@ scope = "leanprover-community"
 rev = "v4.36.0"
 
 [[lean_lib]]
-name = "Heavy"
+name = "LeapsInBounds"
+globs = ["LeapsInBounds.+"]
+
+[[lean_lib]]
+name = "Pilot"
+globs = ["Pilot.+"]
 
 [[lean_lib]]
 name = "Problems"

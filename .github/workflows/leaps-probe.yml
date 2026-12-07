@@ -1,0 +1,81 @@
+# A measurement, not a verdict. Does the judge read Lean files written in module style rightly?
+#
+# The registry of bounds at github.com/daniel-munro/leaps-in-bounds keeps trusted Lean statements and proofs on the
+# judge's own Lean release and Mathlib revision, written with `module`, `public import` and `public section`. A
+# theorem's proof in such a file is not part of what the file shows to the files that import it. So the question
+# is whether the export the six checkers read still holds the proof, and whether an axiom or a `sorry` behind a
+# module-style theorem is still seen. compose.py says what the six cases are; four of them must be rejected.
+#
+# The registry's two files are fetched here at one commit and are not kept in this repository. Every other file
+# that is built is this repository's own or Mathlib's, at the revisions the checker's allow-list names. The token
+# can read this repository; no step holds a secret.
+name: leaps-probe
+
+on:
+  push:
+    branches: [leaps-probe]
+
+permissions:
+  contents: read
+
+env:
+  CHECKER_COMMIT: 0913249c858cde20c12b73ce36df618cf3c2a989
+  REGISTRY_COMMIT: 65e1eace6c60a484e6a22af7da2453bdb814680b
+  AXIOMS: '["propext", "Quot.sound", "Classical.choice"]'
+
+jobs:
+  probe:
+    name: ${{ matrix.problem }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { problem: plain, expect: "" }
+          - { problem: modstyle, expect: "" }
+          - { problem: mod_sorry, expect: rejected }
+          - { problem: mod_axiom, expect: rejected }
+          - { problem: mod_axiom_public, expect: rejected }
+          - { problem: plain_axiom, expect: rejected }
+    steps:
+      - uses: actions/checkout@v4
+        with: { path: trial, persist-credentials: false }
+      - name: Fetch the checker at the head of its pull request for large answers
+        run: |
+          set -euo pipefail
+          git init -q checker
+          git -C checker fetch -q --depth 1 https://github.com/colpg/proving-ground-checker.git "$CHECKER_COMMIT"
+          git -C checker checkout -q FETCH_HEAD
+          test "$(git -C checker rev-parse HEAD)" = "$CHECKER_COMMIT"
+      - name: Fetch the registry at one commit, and put the statement and the six answers into the goal
+        run: |
+          set -euo pipefail
+          git init -q registry
+          git -C registry fetch -q --depth 1 https://github.com/daniel-munro/leaps-in-bounds.git "$REGISTRY_COMMIT"
+          git -C registry checkout -q FETCH_HEAD
+          test "$(git -C registry rev-parse HEAD)" = "$REGISTRY_COMMIT"
+          python3 -I trial/compose.py registry/formal trial/leaps-goal
+      - name: Install the goal's Lean release and let the sandbox start
+        working-directory: checker
+        timeout-minutes: 8
+        run: bash judge/setup.sh ../trial/leaps-goal
+      - name: Check the dependencies against the allow-list, then bring them in with their build cache
+        working-directory: checker
+        run: bash judge/deps.sh ../trial/leaps-goal
+      - name: The machine
+        run: |
+          nproc; free -m | head -n 2; uname -r
+          cat "$PG_CGROUP/memory.max"
+      - name: One answer through the judge
+        env:
+          PROBLEM: ${{ matrix.problem }}
+          EXPECT: ${{ matrix.expect }}
+        run: python3 trial/leaps_runs.py checker trial/leaps-goal "$PROBLEM" "$RUNNER_TEMP/probe-$PROBLEM.json"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: probe-${{ matrix.problem }}
+          path: ${{ runner.temp }}/probe-${{ matrix.problem }}.json
+          if-no-files-found: warn
+          retention-days: 14

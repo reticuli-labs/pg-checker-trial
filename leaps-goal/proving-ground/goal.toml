@@ -1,0 +1,7 @@
+title = "A probe: Lean files in module style through the judge"
+licence = "MIT"
+statements = "Pilot.Statements"
+roots = ["plain", "modstyle", "mod_sorry", "mod_axiom", "mod_axiom_public", "plain_axiom"]
+permitted_axioms = ["propext", "Quot.sound", "Classical.choice"]
+may_import = ["Pilot", "LeapsInBounds", "Mathlib"]
+report_to = ""
