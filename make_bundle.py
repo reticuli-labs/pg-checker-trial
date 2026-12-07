@@ -5,7 +5,12 @@ problem's manifest in this checkout ask for it. A measurement's set-up: the main
 library's files and runs nothing of the author's.
 
 - every module of the library becomes Proofs.<PROBLEM>.<its name>, and each import line that names a module of the
-  library is renamed with it; nothing else in a file changes;
+  library is renamed with it;
+- every instance declared WITHOUT a name is given one, `namedHere_<module>_<line>`. Why: Lean 4.36.0 names such an
+  instance after its class, and adds the first part of the module's name only when the class comes from a module
+  with another first part. As published, every module's name has one part, so the names differ. Below an answer's
+  module they all begin with `Proofs`, two sibling modules' instances get one name, and no module can import both
+  (the first run of this workflow was rejected for that, `build_failed`). Nothing else in a file changes;
 - the answer's file states the problem's theorem and closes it with the library's last theorem;
 - the bundle is made by the checker's own function, read back by the checker's own reader with the form screen on,
   and written to OUT;
@@ -29,7 +34,8 @@ order = json.loads(files["order.json"])
 assert len(order) == 796 == len(set(order)) and order[-1] == "FoldedTail" and all(re.fullmatch(r"[A-Za-z][A-Za-z0-9_]*", x) for x in order)
 names = set(order); prefix = "Proofs.%s." % problem
 IMPORT = re.compile(r"^import ([A-Za-z0-9_.]+)$")
-modules = {}; renamed = 0; kept = {}
+INSTANCE = re.compile(r"^(\s*(?:@\[[^\]]*\]\s*)?(?:(?:private|local|scoped|protected)\s+)*instance\b)(\s*\(priority\s*:=[^)]*\))?(.*)$")
+modules = {}; renamed = 0; kept = {}; given = 0; had = 0
 for mod in order:
     lines = files[mod + ".lean"].decode("utf-8").split("\n")
     for i, line in enumerate(lines):
@@ -38,6 +44,13 @@ for mod in order:
             assert m, ("an import line of a shape this tool does not know", mod, line[:80])
             if m.group(1) in names: lines[i] = "import " + prefix + m.group(1); renamed += 1
             else: kept[m.group(1)] = kept.get(m.group(1), 0) + 1
+            continue
+        x = INSTANCE.match(line)
+        if x:
+            rest = x.group(3).lstrip()
+            if re.match(r"[A-Za-z_]", rest): had += 1   # a name follows the keyword
+            else:
+                lines[i] = "%s%s namedHere_%s_%d %s" % (x.group(1), x.group(2) or "", mod, i + 1, rest); given += 1
     modules[prefix + mod] = "\n".join(lines)
 answer = ("import TargetSums.Statements\nimport %sFoldedTail\n\ntheorem TargetSums.%s : TargetSums.%s.Statement := by\n"
           "  intro p lower _ _\n  exact TargetSums.folded_stock_tail p (by omega)\n") % (prefix, problem, problem)
@@ -50,7 +63,9 @@ man = goal / "proving-ground" / "problems" / (problem + ".toml")
 text = man.read_text(encoding="utf-8")
 assert "[answer]" not in text, "the manifest asks for an answer's form already"
 man.write_text(text.rstrip("\n") + "\n\n[answer]\nmodules = 800\nbudget_seconds = 18000\n", encoding="utf-8")
+assert (given, had) == (1126, 1), ("the instances are not the ones counted in the published library", given, had)
 print("modules %d | import lines renamed %d | imports left as they were %s" % (len(modules), renamed, kept))
+print("instances given a name %d | instances that had one %d" % (given, had))
 print("Lean bytes as published %d | renamed %d | bundle %d bytes (limit %d) | largest module %d bytes (limit %d)" % (
     sum(len(files[x + ".lean"]) for x in order), sum(len(v.encode()) for v in modules.values()), len(raw), judge.MAX_BUNDLE,
     max(len(v.encode()) for v in modules.values()), judge.MAX_ANSWER))

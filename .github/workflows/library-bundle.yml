@@ -2,8 +2,10 @@
 # sent: one bundle, its modules named below the answer's own module. The judge's scripts are those of the checker's
 # branch `large-answers` (pull request 25 there), unchanged. The goal is target-sums at the commit the library was
 # offered against, with ONE change in this run's copy: the problem's manifest is given the table `[answer]`, which
-# the goal itself does not have. Nothing here is a verdict of Proving Ground. The token can only read this
-# repository; no step holds a secret.
+# the goal itself does not have. The library's files get TWO changes in this run's copy, both made by make_bundle.py
+# and explained there: its modules are named below the answer's module, and each instance declared without a name is
+# given one (the first run, without that, was rejected in its build). Nothing here is a verdict of Proving Ground.
+# The token can only read this repository; no step holds a secret.
 name: library-bundle
 
 on:
