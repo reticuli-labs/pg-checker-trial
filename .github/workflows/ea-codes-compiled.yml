@@ -1,0 +1,57 @@
+# A measurement, not a verdict. The same question as ea-codes-cost (is a given set of Pauli operators an
+# entanglement-assisted stabiliser code of a given distance), checked the other way: the goal's library holds a
+# checker and the proof, read by Lean's kernel, that what the checker accepts is a code; a given code is then a
+# file of numbers, and the checker runs on it as a compiled program inside the judge's sandbox.
+#
+# compiled_runs.py builds the library and the program and runs seven cases, three of which must be refused.
+#
+# Every file that is built or run here is this repository's own. The token can read this repository; no step
+# holds a secret.
+name: ea-codes-compiled
+
+on:
+  push:
+    branches: [ea-codes-compiled]
+
+permissions:
+  contents: read
+
+env:
+  CHECKER_COMMIT: 0913249c858cde20c12b73ce36df618cf3c2a989
+  AXIOMS: '["propext", "Quot.sound", "Classical.choice"]'
+
+jobs:
+  compiled:
+    name: a compiled checker on given codes
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+        with: { path: trial, persist-credentials: false }
+      - name: Fetch the checker at the head of its pull request for large answers
+        run: |
+          set -euo pipefail
+          git init -q checker
+          git -C checker fetch -q --depth 1 https://github.com/colpg/proving-ground-checker.git "$CHECKER_COMMIT"
+          git -C checker checkout -q FETCH_HEAD
+          test "$(git -C checker rev-parse HEAD)" = "$CHECKER_COMMIT"
+      - name: Install the goal's Lean release and let the sandbox start
+        working-directory: checker
+        timeout-minutes: 8
+        run: bash judge/setup.sh ../trial/ea-goal
+      - name: Check the dependencies against the allow-list
+        working-directory: checker
+        run: bash judge/deps.sh ../trial/ea-goal
+      - name: The machine
+        run: |
+          nproc; free -m | head -n 2; uname -r
+          cat "$PG_CGROUP/memory.max"
+      - name: Build the library and the program, then run the program on each certificate
+        run: python3 trial/compiled_runs.py checker trial/ea-goal "$RUNNER_TEMP/compiled.json"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: compiled
+          path: ${{ runner.temp }}/compiled.json
+          if-no-files-found: warn
+          retention-days: 14

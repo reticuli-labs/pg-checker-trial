@@ -4,6 +4,11 @@ defaultTargets = ["EACodes"]
 [[lean_lib]]
 name = "EACodes"
 
+# The compiled checker. Its soundness is proved in EACodes/Check.lean.
+[[lean_exe]]
+name = "eacheck"
+root = "Main"
+
 [[lean_lib]]
 name = "Problems"
 globs = ["Problems.+"]
