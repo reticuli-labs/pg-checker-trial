@@ -1,0 +1,44 @@
+# A probe, not a verdict. What does the judge that ships with Lean 4.36.0 say about its own options: can it be told
+# to run one of its checkers and not the others? Nothing is judged: no answer and no export is read.
+# The token can only read this repository; no step holds a secret.
+name: comparator-help
+
+on:
+  push:
+    branches: [comparator-help]
+
+permissions:
+  contents: read
+
+jobs:
+  help:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with: { repository: colpg/proving-ground-checker, ref: pin-12, path: checker, persist-credentials: false }
+      - name: Install Lean 4.36.0 the way the judge does (no sandbox here)
+        timeout-minutes: 8
+        run: PG_SKIP_SANDBOX_FIX=1 bash checker/judge/setup.sh 4.36.0
+      - name: What the judge says of its options
+        run: |
+          lean --version
+          mkdir empty && cd empty
+          for a in "comparator --help" "comparator -h" "help comparator" "--help"; do
+            echo "===== lake $a"
+            if timeout 60 lake $a > out.txt 2>&1 < /dev/null; then echo "EXIT 0"; else echo "EXIT nonzero"; fi
+            head -n 120 out.txt | cut -c1-400
+          done
+      - name: The release's programs, and the option words inside the one that judges
+        run: |
+          ls -la /opt/lean-4.36.0/bin | cut -c1-160
+          for f in /opt/lean-4.36.0/bin/*; do
+            if [ -f "$f" ] && grep -a -q -e "--challenge-from-export" "$f"; then
+              echo "===== option words in $f"
+              strings -n 4 "$f" | grep -E "^--[a-z][a-z-]+" | sort -u | head -n 200
+              echo "===== lines in $f that name a checker"
+              strings -n 4 "$f" | grep -i -E "paranoid|lean4lean|nanoda|con-leche|con-ron|Lean default|kernel" | sort -u | head -n 120 | cut -c1-300
+            fi
+          done
+          echo "===== shared libraries that hold the option"
+          grep -a -l -r -e "--challenge-from-export" /opt/lean-4.36.0/lib 2>/dev/null | head -n 20 || true
